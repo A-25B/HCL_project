@@ -1,0 +1,149 @@
+// ============================================================================
+// Student Performance & Attendance Dashboard (v2.1) — Enterprise DAX Library
+// Author     : Anuj Kumar Yadav (Roll No: 2500320100244)
+// Repository : https://github.com/A-25B/HCL_project
+// Total      : 22 Production Measures
+// Import Target Tables:
+//   - student_summary_results (Current Term 2026-S4 Fact)
+//   - student_results_all_terms (Multi-Term Fact: 2025-S3 & 2026-S4)
+//   - merged_subject_performance (Subject Grain Fact: 1,200 rows)
+//   - low_attendance_list (Detention Queue)
+//   - dim_student (1:* on student_id)
+//   - dim_subject (1:* on subject_code)
+//   - ThresholdParam (What-If Parameter: 60 to 85 step 1, default 75)
+// ============================================================================
+
+// ---------- 1. CORE KPI MEASURES ----------
+Total Students =
+DISTINCTCOUNT(student_summary_results[student_id])
+
+Passed Students =
+CALCULATE(
+    COUNTROWS(student_summary_results),
+    student_summary_results[result_status] = "PASS"
+)
+
+Eligible Pass Rate % =
+DIVIDE([Passed Students], [Total Students], 0)
+
+Academic Pass Rate % =
+DIVIDE(
+    CALCULATE(
+        COUNTROWS(student_summary_results),
+        student_summary_results[absent_subjects] = 0,
+        student_summary_results[failed_subjects] = 0,
+        student_summary_results[overall_pct] >= 40
+    ),
+    [Total Students], 0
+)
+
+Detention Gap (pp) =
+([Academic Pass Rate %] - [Eligible Pass Rate %]) * 100
+
+Avg Overall Score % =
+AVERAGE(student_summary_results[overall_pct])
+
+Avg Attendance % =
+AVERAGE(student_summary_results[attendance_pct])
+
+Avg GPA (10-Pt Scale) =
+AVERAGE(student_summary_results[grade_points])
+
+// ---------- 2. ATTENDANCE & DETENTION ALERTS ----------
+Low Attendance Count (<75%) =
+CALCULATE(
+    COUNTROWS(student_summary_results),
+    student_summary_results[attendance_pct] < 75
+)
+
+Detained Despite Passing Marks =
+CALCULATE(
+    COUNTROWS(student_summary_results),
+    student_summary_results[result_status] = "DETAINED (LOW ATTENDANCE)"
+)
+
+Medical Leave Recoverable =
+CALCULATE(
+    COUNTROWS(student_summary_results),
+    student_summary_results[ml_recovered_flag] = "Y"
+)
+
+Pass Rate With Medical Leave % =
+DIVIDE(
+    CALCULATE(
+        COUNTROWS(student_summary_results),
+        student_summary_results[result_status_with_ml] = "PASS"
+    ),
+    [Total Students], 0
+)
+
+ML Recovery Lift (pp) =
+([Pass Rate With Medical Leave %] - [Eligible Pass Rate %]) * 100
+
+// ---------- 3. RISK, ABSENTEEISM & SUBJECT BOTTLENECKS ----------
+High Risk Student Count =
+CALCULATE(
+    COUNTROWS(student_summary_results),
+    student_summary_results[risk_tier] = "HIGH"
+)
+
+Avg Composite Risk Score =
+AVERAGE(student_summary_results[risk_score])
+
+Fail Academic Count =
+CALCULATE(
+    COUNTROWS(student_summary_results),
+    student_summary_results[result_status] = "FAIL"
+)
+
+Fail Absent Count =
+CALCULATE(
+    COUNTROWS(student_summary_results),
+    student_summary_results[result_status] = "FAIL (ABSENT)"
+)
+
+Subject Pass Rate % =
+DIVIDE(
+    CALCULATE(
+        COUNTROWS(merged_subject_performance),
+        merged_subject_performance[subject_status] = "PASS"
+    ),
+    COUNTROWS(merged_subject_performance), 0
+)
+
+// ---------- 4. LONGITUDINAL, RANKING & WHAT-IF SIMULATION ----------
+Sem3 Avg Score % =
+CALCULATE(
+    AVERAGE(student_results_all_terms[overall_pct]),
+    student_results_all_terms[term_id] = "2025-S3"
+)
+
+Term Over Term Growth (pp) =
+[Avg Overall Score %] - [Sem3 Avg Score %]
+
+Live Merit Rank =
+IF(
+    SELECTEDVALUE(student_summary_results[result_status]) = "PASS",
+    RANKX(
+        FILTER(ALL(student_summary_results), student_summary_results[result_status] = "PASS"),
+        [Avg Overall Score %],
+        ,
+        DESC,
+        SKIP
+    ),
+    BLANK()
+)
+
+What-If Eligible Pass Rate % =
+VAR SelectedThreshold = SELECTEDVALUE(ThresholdParam[Threshold], 75)
+RETURN
+DIVIDE(
+    CALCULATE(
+        COUNTROWS(student_summary_results),
+        student_summary_results[absent_subjects] = 0,
+        student_summary_results[failed_subjects] = 0,
+        student_summary_results[overall_pct] >= 40,
+        student_summary_results[attendance_pct] >= SelectedThreshold
+    ),
+    [Total Students], 0
+)

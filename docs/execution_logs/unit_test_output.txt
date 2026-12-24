@@ -1,0 +1,25 @@
+test_01_absent_tokens_all_recognized (test_pipeline.TestStudentPerformancePipeline.test_01_absent_tokens_all_recognized) ... ok
+test_02_out_of_range_marks_clamped (test_pipeline.TestStudentPerformancePipeline.test_02_out_of_range_marks_clamped) ... ok
+test_03_percent_suffix_sanitized (test_pipeline.TestStudentPerformancePipeline.test_03_percent_suffix_sanitized) ... ok
+test_04_corrupt_non_numeric_safe (test_pipeline.TestStudentPerformancePipeline.test_04_corrupt_non_numeric_safe) ... ok
+test_05_grade_boundaries (test_pipeline.TestStudentPerformancePipeline.test_05_grade_boundaries) ... ok
+test_06_single_subject_fail_overrides_high_avg (test_pipeline.TestStudentPerformancePipeline.test_06_single_subject_fail_overrides_high_avg) ... ok
+test_07_absent_overrides_high_avg (test_pipeline.TestStudentPerformancePipeline.test_07_absent_overrides_high_avg) ... ok
+test_08_low_attendance_detains_passing_student (test_pipeline.TestStudentPerformancePipeline.test_08_low_attendance_detains_passing_student) ... ok
+test_09_row_lineage_reconciliation (test_pipeline.TestStudentPerformancePipeline.test_09_row_lineage_reconciliation) ... ok
+test_10_exact_student_and_subject_cardinality (test_pipeline.TestStudentPerformancePipeline.test_10_exact_student_and_subject_cardinality) ... ok
+test_11_no_duplicates_remain (test_pipeline.TestStudentPerformancePipeline.test_11_no_duplicates_remain) ... ok
+test_12_no_whitespace_or_lowercase_keys (test_pipeline.TestStudentPerformancePipeline.test_12_no_whitespace_or_lowercase_keys) ... ok
+test_13_attendance_capped_at_100 (test_pipeline.TestStudentPerformancePipeline.test_13_attendance_capped_at_100) ... ok
+test_14_orphans_and_corrupt_token_quarantined (test_pipeline.TestStudentPerformancePipeline.test_14_orphans_and_corrupt_token_quarantined) ... ok
+test_15_tie_ranks_competition_vs_dense (test_pipeline.TestStudentPerformancePipeline.test_15_tie_ranks_competition_vs_dense) ... ok
+test_16_medical_leave_recovery_flag (test_pipeline.TestStudentPerformancePipeline.test_16_medical_leave_recovery_flag) ... ok
+test_17_risk_score_bounds_and_tiers (test_pipeline.TestStudentPerformancePipeline.test_17_risk_score_bounds_and_tiers) ... ok
+test_18_sqlite_warehouse_fk_and_row_count (test_pipeline.TestStudentPerformancePipeline.test_18_sqlite_warehouse_fk_and_row_count) ... ok
+test_19_sha256_checksums_present (test_pipeline.TestStudentPerformancePipeline.test_19_sha256_checksums_present) ... ok
+test_20_exact_department_balance_and_no_null_grades (test_pipeline.TestStudentPerformancePipeline.test_20_exact_department_balance_and_no_null_grades) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.011s
+
+OK

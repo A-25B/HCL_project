@@ -1,0 +1,49 @@
+{
+  "name": "HCL Executive Analytics Theme v2.1 (Anuj Kumar Yadav - 2500320100244)",
+  "dataColors": [
+    "#0B2A6B",
+    "#0E9F6E",
+    "#2563EB",
+    "#D97706",
+    "#DC2626",
+    "#7C3AED",
+    "#0891B2",
+    "#475569"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#0F172A",
+  "tableAccent": "#0B2A6B",
+  "good": "#0E9F6E",
+  "neutral": "#D97706",
+  "bad": "#DC2626",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 13,
+      "color": "#0F172A"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Bold",
+      "fontSize": 24,
+      "color": "#0B2A6B"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 10,
+      "color": "#FFFFFF"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 9,
+      "color": "#475569"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "border": [{"show": true, "color": {"solid": {"color": "#E2E8F0"}}, "radius": 6}],
+        "background": [{"show": true, "color": {"solid": {"color": "#FFFFFF"}}}]
+      }
+    }
+  }
+}

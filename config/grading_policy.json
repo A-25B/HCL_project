@@ -1,0 +1,37 @@
+{
+  "policy_version": "2.1.0",
+  "project_owner": "Anuj Kumar Yadav",
+  "roll_number": "2500320100244",
+  "github_repo": "https://github.com/A-25B/HCL_project",
+  "academic_year": "2025-26",
+  "current_term_id": "2026-S4",
+  "previous_term_id": "2025-S3",
+  "max_internal_marks": 30.0,
+  "max_external_marks": 70.0,
+  "max_subject_marks": 100.0,
+  "subject_pass_mark": 40.0,
+  "overall_pass_pct": 40.0,
+  "attendance_threshold_pct": 75.0,
+  "early_warn_attendance_pct": 80.0,
+  "absent_tokens": ["AB", "ABSENT", "A", "NA", "N/A", "NONE", "", "-1", "NULL"],
+  "grade_scale": [
+    {"grade_code": "A+", "min_pct": 90.0, "max_pct": 100.0, "grade_points": 10, "description": "Outstanding"},
+    {"grade_code": "A",  "min_pct": 80.0, "max_pct": 89.99, "grade_points": 9,  "description": "Excellent"},
+    {"grade_code": "B+", "min_pct": 70.0, "max_pct": 79.99, "grade_points": 8,  "description": "Very Good"},
+    {"grade_code": "B",  "min_pct": 60.0, "max_pct": 69.99, "grade_points": 7,  "description": "Good"},
+    {"grade_code": "C",  "min_pct": 50.0, "max_pct": 59.99, "grade_points": 6,  "description": "Above Average"},
+    {"grade_code": "D",  "min_pct": 40.0, "max_pct": 49.99, "grade_points": 5,  "description": "Pass"},
+    {"grade_code": "F",  "min_pct": 0.0,  "max_pct": 39.99, "grade_points": 0,  "description": "Fail / Detained"}
+  ],
+  "risk_weights": {
+    "attendance_gap": 0.40,
+    "academic_gap": 0.35,
+    "fail_absent_penalty": 0.15,
+    "term_decline_penalty": 0.10
+  },
+  "risk_thresholds": {
+    "high_score": 55.0,
+    "medium_score": 25.0
+  },
+  "what_if_thresholds": [60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85]
+}

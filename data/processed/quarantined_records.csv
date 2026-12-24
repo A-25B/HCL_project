@@ -1,0 +1,4 @@
+run_id,source_table,natural_key,raw_payload,reason
+RUN-20261224-054232,raw_student_marks.csv,STU999|CS401|2026-S4,"{""student_id"": ""STU999"", ""subject_code"": ""CS401"", ""term_id"": ""2026-S4"", ""internal_marks"": ""21"", ""external_marks"": ""49"", ""marks_obtained"": ""70"", ""exam_date"": ""2026-05-18""}",ORPHAN_STUDENT_ID_NOT_IN_DIM_STUDENT
+RUN-20261224-054232,raw_student_marks.csv,STU998|CS403|2026-S4,"{""student_id"": ""STU998"", ""subject_code"": ""CS403"", ""term_id"": ""2026-S4"", ""internal_marks"": ""18"", ""external_marks"": ""39"", ""marks_obtained"": ""57"", ""exam_date"": ""2026-05-18""}",ORPHAN_STUDENT_ID_NOT_IN_DIM_STUDENT
+RUN-20261224-054232,raw_student_marks.csv,STU155|CS404|2026-S4,"{""student_id"": ""STU155"", ""subject_code"": ""CS404"", ""term_id"": ""2026-S4"", ""internal_marks"": ""0"", ""external_marks"": ""0"", ""marks_obtained"": ""ERR"", ""exam_date"": ""2026-05-18""}",CORRUPT_NON_NUMERIC_TOKEN:ERR

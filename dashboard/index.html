@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Performance & Attendance BI Dashboard — Anuj Kumar Yadav (2500320100244)</title>
+<style>
+  :root { --navy:#0B2A6B; --teal:#0E9F6E; --amber:#D97706; --red:#DC2626; --purple:#7C3AED; --bg:#F1F5F9; --card:#FFFFFF; --line:#E2E8F0; --text:#0F172A; --muted:#475569; }
+  * { box-sizing:border-box; margin:0; padding:0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { background:var(--bg); color:var(--text); padding:20px; }
+  .wrap { max-width:1260px; margin:0 auto; }
+  header { background:linear-gradient(120deg,#081534,#0B2A6B); color:#fff; padding:20px 24px; border-radius:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px; }
+  header h1 { font-size:20px; letter-spacing:-0.2px; }
+  header p { font-size:12px; color:#BFDBFE; margin-top:4px; }
+  header a { color:#7DD3FC; text-decoration:none; }
+  .controls { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 18px; display:flex; flex-wrap:wrap; gap:18px; align-items:center; margin-bottom:16px; }
+  .ctrl { display:flex; align-items:center; gap:8px; font-size:13px; font-weight:600; color:var(--muted); }
+  select, button { padding:6px 10px; border:1px solid #CBD5E1; border-radius:6px; font-size:13px; background:#fff; color:var(--text); cursor:pointer; }
+  button.primary { background:var(--navy); color:#fff; border-color:var(--navy); font-weight:600; }
+  .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:16px; }
+  .kpi { background:var(--card); border:1px solid var(--line); border-top:4px solid var(--navy); border-radius:10px; padding:14px 16px; }
+  .kpi.teal { border-top-color:var(--teal); } .kpi.amber { border-top-color:var(--amber); } .kpi.red { border-top-color:var(--red); }
+  .kpi .lbl { font-size:11px; text-transform:uppercase; letter-spacing:0.6px; color:var(--muted); font-weight:700; }
+  .kpi .val { font-size:26px; font-weight:800; margin:6px 0 2px; }
+  .kpi .sub { font-size:12px; color:var(--muted); }
+  .grid { display:grid; grid-template-columns:1.25fr 1fr; gap:14px; margin-bottom:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; }
+  .card h2 { font-size:14px; margin-bottom:10px; color:var(--navy); }
+  table { width:100%; border-collapse:collapse; font-size:12px; }
+  th { background:var(--navy); color:#fff; text-align:left; padding:7px 8px; position:sticky; top:0; }
+  td { padding:6px 8px; border-bottom:1px solid var(--line); }
+  tr:hover { background:#F8FAFC; cursor:pointer; }
+  .badge { padding:2px 7px; border-radius:999px; font-size:10px; font-weight:700; display:inline-block; }
+  .PASS { background:#D1FAE5; color:#065F46; }
+  .DETAINED { background:#FEF3C7; color:#92400E; }
+  .FAIL { background:#FEE2E2; color:#991B1B; }
+  .ABSENT { background:#EDE9FE; color:#5B21B6; }
+  .scroll { max-height:360px; overflow:auto; border:1px solid var(--line); border-radius:8px; }
+  .modal-bg { display:none; position:fixed; inset:0; background:rgba(15,23,42,0.55); align-items:center; justify-content:center; z-index:99; }
+  .modal { background:#fff; width:420px; max-width:92vw; border-radius:12px; padding:20px; box-shadow:0 20px 45px rgba(0,0,0,0.25); }
+  .modal h3 { color:var(--navy); margin-bottom:10px; }
+  .modal .row { display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid var(--line); font-size:13px; }
+  @media (max-width:900px) { .kpis { grid-template-columns:repeat(2,1fr); } .grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Student Performance &amp; Attendance Analytics Dashboard (v2.1)</h1>
+      <p>Submitted by <strong>Anuj Kumar Yadav</strong> (Roll No: <strong>2500320100244</strong>) &bull; Term 2026-S4 &bull; Offline Interactive HTML5/SVG BI</p>
+    </div>
+    <div>
+      <a href="https://github.com/A-25B/HCL_project" target="_blank">github.com/A-25B/HCL_project &#8599;</a>
+    </div>
+  </header>
+
+  <div class="controls">
+    <div class="ctrl">Dept:
+      <select id="fDept"><option value="ALL">All Departments</option><option>CSE</option><option>ECE</option><option>IT</option></select>
+    </div>
+    <div class="ctrl">Section:
+      <select id="fSec"><option value="ALL">All Sections</option><option>A</option><option>B</option></select>
+    </div>
+    <div class="ctrl">What-If Attendance Rule:
+      <input type="range" id="fThr" min="60" max="85" value="75" step="1">
+      <strong id="thrLbl" style="color:var(--navy)">75%</strong>
+    </div>
+    <div class="ctrl">
+      <label style="cursor:pointer"><input type="checkbox" id="fML"> Apply Approved Medical Leave</label>
+    </div>
+    <button class="primary" onclick="exportCSV()" style="margin-left:auto">Export Filtered CSV</button>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi teal"><div class="lbl">Eligible Pass Rate</div><div class="val" id="kPass">--</div><div class="sub" id="kPassSub">--</div></div>
+    <div class="kpi amber"><div class="lbl">Detained (&lt; Threshold)</div><div class="val" id="kDet">--</div><div class="sub" id="kDetSub">--</div></div>
+    <div class="kpi"><div class="lbl">Avg Overall Score</div><div class="val" id="kAvg">--</div><div class="sub" id="kAvgSub">--</div></div>
+    <div class="kpi red"><div class="lbl">High-Risk Students</div><div class="val" id="kRisk">--</div><div class="sub" id="kRiskSub">--</div></div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Attendance Compliance vs Overall Marks Quadrant (click any dot to drill down)</h2>
+      <svg id="scatter" viewBox="0 0 640 310" style="width:100%;height:auto;background:#FAFCFF;border:1px solid #E2E8F0;border-radius:8px"></svg>
+    </div>
+    <div class="card">
+      <h2>Live Student Register &amp; Status (<span id="rowCount">0</span> shown)</h2>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>ID</th><th>Name</th><th>Dept</th><th>Marks%</th><th>Att%</th><th>Status</th></tr></thead>
+          <tbody id="tblBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="modalBg" onclick="this.style.display='none'">
+  <div class="modal" onclick="event.stopPropagation()">
+    <h3 id="mTitle">Student Detail</h3>
+    <div id="mBody"></div>
+    <div style="text-align:right;margin-top:14px"><button class="primary" onclick="document.getElementById('modalBg').style.display='none'">Close</button></div>
+  </div>
+</div>
+
+<script>
+const RAW = [{"id": "STU101", "name": "Omkar Kulkarni", "dept": "CSE", "sec": "A", "marks": 468.0, "pct": 93.6, "att": 96.67, "att_ml": 96.67, "ml": 0, "abs": 0, "fail": 0, "risk": 0.0, "tier": "LOW", "delta": 28.8, "grade": "A+"}, {"id": "STU141", "name": "Kunal Agarwal", "dept": "ECE", "sec": "A", "marks": 468.0, "pct": 93.6, "att": 92.5, "att_ml": 92.5, "ml": 0, "abs": 0, "fail": 0, "risk": 0.0, "tier": "LOW", "delta": 29.0, "grade": "A+"}, {"id": "STU181", "name": "Himanshu Malhotra", "dept": "IT", "sec": "A", "marks": 450.0, "pct": 90.0, "att": 94.17, "att_ml": 94.17, "ml": 0, "abs": 0, "fail": 0, "risk": 0.0, "tier": "LOW", "delta": 20.4, "grade": "A+"}, {"id": "STU102", "name": "Deepak Yadav", "dept": "CSE", "sec": "A", "marks": 450.0, "pct": 90.0, "att": 89.17, "att_ml": 89.17, "ml": 0, "abs": 0, "fail": 0, "risk": 0.0, "tier": "LOW", "delta": 18.0, "grade": "A+"}, {"id": "STU182", "name": "Sneha Joshi", "dept": "IT", "sec": "A", "marks": 436.0, "pct": 87.2, "att": 93.33, "att_ml": 93.33, "ml": 0, "abs": 0, "fail": 0, "risk": 0.0, "tier": "LOW", "delta": 42.0, "grade": "A"}, {"id": "STU122", "name": "Riya Sharma", "dept": "CSE", "sec": "B", "marks": 436.0, "pct": 87.2, "att": 88.33, "att_ml": 88.33, "ml": 0, "abs": 0, "fail": 0, "risk": 0.0, "tier": "LOW", "delta": 20.4, "grade": "A"}, {"id": "STU130", "name": "Swati Bose", "dept": "CSE", "sec": "B", "marks": 413.0, "pct": 82.6, "att": 87.5, "att_ml": 87.5, "ml": 0, "abs": 0, "fail": 0, "risk": 0.0, "tier": "LOW", "delta": 1.4, "grade": "A"}, {"id": "STU210", "name": "Kartik Sharma", "dept": "IT", "sec": "B", "marks": 409.0, "pct": 81.8, "att": 85.83, "att_ml": 85.83, "ml": 0, "abs": 0, "fail": 0, "risk": 0.0, "tier": "LOW", "delta": 3.6, "grade": "A"}, {"id": "STU197", "name": "Swati Kulkarni", "dept": "IT", "sec": "A", "marks": 405.0, "pct": 81.0, "att": 81.67, "att_ml": 83.33, "ml": 2, "abs": 0, "fail": 0, "risk": 4.44, "tier": "LOW", "delta": 1.8, "grade": "A"}, {"id": "STU204", "name": "Farhan Malhotra", "dept": "IT", "sec": "B", "marks": 403.0, "pct": 80.6, "att": 95.83, "att_ml": 96.67, "ml": 1, "abs": 0, "fail": 0, "risk": 0.0, "tier": "LOW", "delta": 5.2, "grade": "A"}, {"id": "STU116", "name": "Saanvi Kulkarni", "dept": "CSE", "sec": "A", "marks": 402.0, "pct": 80.4, "att": 91.67, "att_ml": 91.67, "ml": 0, "abs": 0, "fail": 0, "risk": 0.0, "tier": "LOW", "delta": 4.0, "grade": "A"}, {"id": "STU218", "name": "Karan Iyer", "dept": "IT", "sec": "B", "marks": 401.0, "pct": 80.2, "att": 78.33, "att_ml": 79.17, "ml": 1, "abs": 0, "fail": 0, "risk": 8.89, "tier": "LOW", "delta": 4.4, "grade": "A"}, {"id": "STU161", "name": "Ira Gupta", "dept": "ECE", "sec": "B", "marks": 401.0, "pct": 80.2, "att": 76.67, "att_ml": 76.67, "ml": 0, "abs": 0, "fail": 0, "risk": 11.11, "tier": "LOW", "delta": 3.6, "grade": "A"}, {"id": "STU110", "name": "Dev Sharma", "dept": "CSE", "sec": "A", "marks": 400.0, "pct": 80.0, "att": 90.83, "att_ml": 90.83, "ml": 0, "abs": 0, "fail": 0, "risk": 0.0, "tier": "LOW", "delta": 19.0, "grade": "A"}, {"id": "STU207", "name": "Chirag Menon", "dept": "IT", "sec": "B", "marks": 400.0, "pct": 80.0, "att": 86.67, "att_ml": 86.67, "ml": 0, "abs": 0, "fail": 0, "risk": 0.0, "tier": "LOW", "delta": 3.8, "grade": "A"}, {"id": "STU123", "name": "Kiara Verma", "dept": "CSE", "sec": "B", "marks": 398.0, "pct": 79.6, "att": 99.17, "att_ml": 99.17, "ml": 0, "abs": 0, "fail": 0, "risk": 0.0, "tier": "LOW", "delta": 3.8, "grade": "B+"}, {"id": "STU146", "name": "Udit Yadav", "dept": "ECE", "sec": "A", "marks": 398.0, "pct": 79.6, "att": 85.83, "att_ml": 86.67, "ml": 1, "abs": 0, "fail": 0, "risk": 0.0, "tier": "LOW", "delta": 4.2, "grade": "B+"}, {"id": "STU183", "name": "Qasim Singh", "dept": "IT", "sec": "A", "marks": 397.0, "pct": 79.4, "att": 93.33, "att_ml": 93.33, "ml": 0, "abs": 0, "fail": 0, "risk": 0.0, "tier": "LOW", "delta": 5.4, "grade": "B+"}, {"id": "STU215", "name": "Neha Nair", "dept": "IT", "sec": "B", "marks": 397.0, "pct": 79.4, "att": 81.67, "att_ml": 81.67, "ml": 0, "abs": 0, "fail": 0, "risk": 4.44, "tier": "LOW", "delta": 3.0, "grade": "B+"}, {"id": "STU138", "name": "Kritika Yadav", "dept": "CSE", "sec": "B", "marks": 396.0, "pct": 79.2, "att": 79.17, "att_ml": 79.17, "ml": 0, "abs": 0, "fail": 0, "risk": 7.77, "tier": "LOW", "delta": 3.2, "grade": "B+"}, {"id": "STU114", "name": "Vaishali Dubey", "dept": "CSE", "sec": "A", "marks": 394.0, "pct": 78.8, "att": 96.67, "att_ml": 96.67, "ml": 0, "abs": 0, "fail": 0, "risk": 0.2, "tier": "LOW", "delta": -0.4, "grade": "B+"}, {"id": "STU150", "name": "Rohan Sharma", "dept": "ECE", "sec": "A", "marks": 393.0, "pct": 78.6, "att": 99.17, "att_ml": 100.0, "ml": 1, "abs": 0, "fail": 0, "risk": 0.0, "tier": "LOW", "delta": 1.6, "grade": "B+"}, {"id": "STU194", "name": "Swati Bansal", "dept": "IT", "sec": "A", "marks": 393.0, "pct": 78.6, "att": 99.17, "att_ml": 100.0, "ml": 1, "abs": 0, "fail": 0, "risk": 0.0, "tier": "LOW", "delta": 3.8, "grade": "B+"}, {"id": "STU179", "name": "Manish Desai", "dept": "ECE", "sec": "B", "marks": 393.0, "pct": 78.6, "att": 89.17, "att_ml": 90.83, "ml": 2, "abs": 0, "fail": 0, "risk": 0.1, "tier": "LOW", "delta": -0.2, "grade": "B+"}, {"id": "STU148", "name": "Shreya Mehta", "dept": "ECE", "sec": "A", "marks": 391.0, "pct": 78.2, "att": 91.67, "att_ml": 91.67, "ml": 0, "abs": 0, "fail": 0, "risk": 0.0, "tier": "LOW", "delta": 7.0, "grade": "B+"}, {"id": "STU134", "name": "Ayaan Kapoor", "dept": "CSE", "sec": "B", "marks": 391.0, "pct": 78.2, "att": 83.33, "att_ml": 83.33, "ml": 0, "abs": 0, "fail": 0, "risk": 2.23, "tier": "LOW", "delta": 1.6, "grade": "B+"}, {"id": "STU117", "name": "Aarav Kumar", "dept": "CSE", "sec": "A", "marks": 391.0, "pct": 78.2, "att": 82.5, "att_ml": 82.5, "ml": 0, "abs": 0, "fail": 0, "risk": 3.33, "tier": "LOW", "delta": 4.2, "grade": "B+"}, {"id": "STU177", "name": "Priya Kumar", "dept": "ECE", "sec": "B", "marks": 390.0, "pct": 78.0, "att": 76.67, "att_ml": 79.17, "ml": 3, "abs": 0, "fail": 0, "risk": 11.11, "tier": "LOW", "delta": 2.2, "grade": "B+"}, {"id": "STU219", "name": "Aadhya Singh", "dept": "IT", "sec": "B", "marks": 388.0, "pct": 77.6, "att": 96.67, "att_ml": 96.67, "ml": 0, "abs": 0, "fail": 0, "risk": 0.0, "tier": "LOW", "delta": 0.4, "grade": "B+"}, {"id": "STU206", "name": "Harsh Menon", "dept": "IT", "sec": "B", "marks": 386.0, "pct": 77.2, "att": 98.33, "att_ml": 98.33, "ml": 0, "abs": 0, "fail": 0, "risk": 0.0, "tier": "LOW", "delta": 2.6, "grade": "B+"}, {"id": "STU142", "name": "Kabir Dubey", "dept": "ECE", "sec": "A", "marks": 384.0, "pct": 76.8, "att": 85.0, "att_ml": 86.67, "ml": 2, "abs": 0, "fail": 0, "risk": 0.0, "tier": "LOW", "delta": 5.4, "grade": "B+"}, {"id": "STU124", "name": "Priya Bhat", "dept": "CSE", "sec": "B", "marks": 383.0, "pct": 76.6, "att": 95.0, "att_ml": 96.67, "ml": 2, "abs": 0, "fail": 0, "risk": 0.0, "tier": "LOW", "delta": 2.6, "grade": "B+"}, {"id": "STU136", "name": "Harsh Desai", "dept": "CSE", "sec": "B", "marks": 380.0, "pct": 76.0, "att": 95.83, "att_ml": 95.83, "ml": 0, "abs": 0, "fail": 0, "risk": 0.0, "tier": "LOW", "delta": 1.6, "grade": "B+"}, {"id": "STU211", "name": "Nikhil Gupta", "dept": "IT", "sec": "B", "marks": 380.0, "pct": 76.0, "att": 91.67, "att_ml": 91.67, "ml": 0, "abs": 0, "fail": 0, "risk": 0.0, "tier": "LOW", "delta": 1.4, "grade": "B+"}, {"id": "STU208", "name": "Pooja Singh", "dept": "IT", "sec": "B", "marks": 379.0, "pct": 75.8, "att": 86.67, "att_ml": 86.67, "ml": 0, "abs": 0, "fail": 0, "risk": 0.0, "tier": "LOW", "delta": 4.8, "grade": "B+"}, {"id": "STU154", "name": "Gauri Joshi", "dept": "ECE", "sec": "A", "marks": 373.0, "pct": 74.6, "att": 99.17, "att_ml": 99.17, "ml": 0, "abs": 0, "fail": 0, "risk": 0.0, "tier": "LOW", "delta": 2.4, "grade": "B+"}, {"id": "STU187", "name": "Udit Pillai", "dept": "IT", "sec": "A", "marks": 373.0, "pct": 74.6, "att": 82.5, "att_ml": 82.5, "ml": 0, "abs": 0, "fail": 0, "risk": 3.33, "tier": "LOW", "delta": 1.8, "grade": "B+"}, {"id": "STU167", "name": "Rohan Chauhan", "dept": "ECE", "sec": "B", "marks": 372.0, "pct": 74.4, "att": 85.0, "att_ml": 85.0, "ml": 0, "abs": 0, "fail": 0, "risk": 0.0, "tier": "LOW", "delta": 5.0, "grade": "B+"}, {"id": "STU175", "name": "Abhishek Singh", "dept": "ECE", "sec": "B", "marks": 371.0, "pct": 74.2, "att": 91.67, "att_ml": 94.17, "ml": 3, "abs": 0, "fail": 0, "risk": 0.0, "tier": "LOW", "delta": 0.6, "grade": "B+"}, {"id": "STU129", "name": "Abhishek Kulkarni", "dept": "CSE", "sec": "B", "marks": 370.0, "pct": 74.0, "att": 98.33, "att_ml": 98.33, "ml": 0, "abs": 0, "fail": 0, "risk": 0.3, "tier": "LOW", "delta": -0.6, "grade": "B+"}, {"id": "STU118", "name": "Esha Kumar", "dept": "CSE", "sec": "A", "marks": 370.0, "pct": 74.0, "att": 95.83, "att_ml": 98.33, "ml": 3, "abs": 0, "fail": 0, "risk": 0.0, "tier": "LOW", "delta": 2.4, "grade": "B+"}, {"id": "STU214", "name": "Sai Pillai", "dept": "IT", "sec": "B", "marks": 370.0, "pct": 74.0, "att": 81.67, "att_ml": 83.33, "ml": 2, "abs": 0, "fail": 0, "risk": 4.44, "tier": "LOW", "delta": 3.4, "grade": "B+"}, {"id": "STU151", "name": "Aadhya Kumar", "dept": "ECE", "sec": "A", "marks": 369.0, "pct": 73.8, "att": 85.0, "att_ml": 85.0, "ml": 0, "abs": 0, "fail": 0, "risk": 0.0, "tier": "LOW", "delta": 3.4, "grade": "B+"}, {"id": "STU165", "name": "Aadhya Kulkarni", "dept": "ECE", "sec": "B", "marks": 368.0, "pct": 73.6, "att": 77.5, "att_ml": 80.0, "ml": 3, "abs": 0, "fail": 0, "risk": 10.0, "tier": "LOW", "delta": 1.0, "grade": "B+"}, {"id": "STU180", "name": "Krishna Joshi", "dept": "ECE", "sec": "B", "marks": 366.0, "pct": 73.2, "att": 90.83, "att_ml": 90.83, "ml": 0, "abs": 0, "fail": 0, "risk": 0.0, "tier": "LOW", "delta": 1.8, "grade": "B+"}, {"id": "STU172", "name": "Swati Gupta", "dept": "ECE", "sec": "B", "marks": 362.0, "pct": 72.4, "att": 90.0, "att_ml": 90.83, "ml": 1, "abs": 0, "fail": 0, "risk": 0.0, "tier": "LOW", "delta": 5.2, "grade": "B+"}, {"id": "STU169", "name": "Mohit Chauhan", "dept": "ECE", "sec": "B", "marks": 361.0, "pct": 72.2, "att": 92.5, "att_ml": 92.5, "ml": 0, "abs": 0, "fail": 0, "risk": 0.0, "tier": "LOW", "delta": 3.8, "grade": "B+"}, {"id": "STU213", "name": "Kunal Menon", "dept": "IT", "sec": "B", "marks": 361.0, "pct": 72.2, "att": 78.33, "att_ml": 79.17, "ml": 1, "abs": 0, "fail": 0, "risk": 8.89, "tier": "LOW", "delta": 0.2, "grade": "B+"}, {"id": "STU111", "name": "Arjun Malhotra", "dept": "CSE", "sec": "A", "marks": 360.0, "pct": 72.0, "att": 95.0, "att_ml": 95.0, "ml": 0, "abs": 0, "fail": 0, "risk": 0.0, "tier": "LOW", "delta": 2.0, "grade": "B+"}, {"id": "STU173", "name": "Nandini Kulkarni", "dept": "ECE", "sec": "B", "marks": 358.0, "pct": 71.6, "att": 95.83, "att_ml": 97.5, "ml": 2, "abs": 0, "fail": 0, "risk": 0.0, "tier": "LOW", "delta": 4.0, "grade": "B+"}, {"id": "STU160", "name": "Kartik Singh", "dept": "ECE", "sec": "A", "marks": 357.0, "pct": 71.4, "att": 84.17, "att_ml": 84.17, "ml": 0, "abs": 0, "fail": 0, "risk": 1.11, "tier": "LOW", "delta": 4.8, "grade": "B+"}, {"id": "STU140", "name": "Karan Joshi", "dept": "CSE", "sec": "B", "marks": 356.0, "pct": 71.2, "att": 90.83, "att_ml": 90.83, "ml": 0, "abs": 0, "fail": 0, "risk": 0.0, "tier": "LOW", "delta": 3.2, "grade": "B+"}, {"id": "STU174", "name": "Siddharth Desai", "dept": "ECE", "sec": "B", "marks": 355.0, "pct": 71.0, "att": 87.5, "att_ml": 87.5, "ml": 0, "abs": 0, "fail": 0, "risk": 1.4, "tier": "LOW", "delta": -2.8, "grade": "B+"}, {"id": "STU162", "name": "Aditi Bose", "dept": "ECE", "sec": "B", "marks": 355.0, "pct": 71.0, "att": 86.67, "att_ml": 86.67, "ml": 0, "abs": 0, "fail": 0, "risk": 0.0, "tier": "LOW", "delta": 4.6, "grade": "B+"}, {"id": "STU121", "name": "Sahil Iyer", "dept": "CSE", "sec": "B", "marks": 354.0, "pct": 70.8, "att": 92.5, "att_ml": 92.5, "ml": 0, "abs": 0, "fail": 0, "risk": 0.0, "tier": "LOW", "delta": 2.8, "grade": "B+"}, {"id": "STU137", "name": "Riya Iyer", "dept": "CSE", "sec": "B", "marks": 353.0, "pct": 70.6, "att": 93.33, "att_ml": 93.33, "ml": 0, "abs": 0, "fail": 0, "risk": 0.0, "tier": "LOW", "delta": 1.2, "grade": "B+"}, {"id": "STU192", "name": "Tarun Kulkarni", "dept": "IT", "sec": "A", "marks": 352.0, "pct": 70.4, "att": 82.5, "att_ml": 84.17, "ml": 2, "abs": 0, "fail": 0, "risk": 3.33, "tier": "LOW", "delta": 3.6, "grade": "B+"}, {"id": "STU198", "name": "Shreya Pandey", "dept": "IT", "sec": "A", "marks": 352.0, "pct": 70.4, "att": 78.33, "att_ml": 80.83, "ml": 3, "abs": 0, "fail": 0, "risk": 8.89, "tier": "LOW", "delta": 1.0, "grade": "B+"}, {"id": "STU164", "name": "Tarun Pillai", "dept": "ECE", "sec": "B", "marks": 351.0, "pct": 70.2, "att": 91.67, "att_ml": 91.67, "ml": 0, "abs": 0, "fail": 0, "risk": 0.0, "tier": "LOW", "delta": 6.8, "grade": "B+"}, {"id": "STU189", "name": "Dev Joshi", "dept": "IT", "sec": "A", "marks": 347.0, "pct": 69.4, "att": 80.0, "att_ml": 80.0, "ml": 0, "abs": 0, "fail": 0, "risk": 7.19, "tier": "LOW", "delta": 2.2, "grade": "B"}, {"id": "STU105", "name": "Sahil Bhat", "dept": "CSE", "sec": "A", "marks": 346.0, "pct": 69.2, "att": 82.5, "att_ml": 82.5, "ml": 0, "abs": 0, "fail": 0, "risk": 4.03, "tier": "LOW", "delta": 2.6, "grade": "B"}, {"id": "STU139", "name": "Dev Verma", "dept": "CSE", "sec": "B", "marks": 345.0, "pct": 69.0, "att": 93.33, "att_ml": 95.0, "ml": 2, "abs": 0, "fail": 0, "risk": 0.88, "tier": "LOW", "delta": 3.2, "grade": "B"}, {"id": "STU220", "name": "Manish Patel", "dept": "IT", "sec": "B", "marks": 345.0, "pct": 69.0, "att": 88.33, "att_ml": 90.0, "ml": 2, "abs": 0, "fail": 0, "risk": 0.88, "tier": "LOW", "delta": 4.0, "grade": "B"}, {"id": "STU159", "name": "Mohit Sharma", "dept": "ECE", "sec": "A", "marks": 337.0, "pct": 67.4, "att": 94.17, "att_ml": 96.67, "ml": 3, "abs": 0, "fail": 0, "risk": 2.27, "tier": "LOW", "delta": 1.8, "grade": "B"}, {"id": "STU107", "name": "Manish Kapoor", "dept": "CSE", "sec": "A", "marks": 336.0, "pct": 67.2, "att": 89.17, "att_ml": 91.67, "ml": 3, "abs": 0, "fail": 0, "risk": 2.45, "tier": "LOW", "delta": 1.6, "grade": "B"}, {"id": "STU132", "name": "Deepak Pillai", "dept": "CSE", "sec": "B", "marks": 335.0, "pct": 67.0, "att": 84.17, "att_ml": 84.17, "ml": 0, "abs": 0, "fail": 0, "risk": 3.73, "tier": "LOW", "delta": 1.4, "grade": "B"}, {"id": "STU120", "name": "Sai Mishra", "dept": "CSE", "sec": "A", "marks": 333.0, "pct": 66.6, "att": 100.0, "att_ml": 100.0, "ml": 0, "abs": 0, "fail": 0, "risk": 5.98, "tier": "LOW", "delta": -6.0, "grade": "B"}, {"id": "STU131", "name": "Rohan Mishra", "dept": "CSE", "sec": "B", "marks": 330.0, "pct": 66.0, "att": 78.33, "att_ml": 78.33, "ml": 0, "abs": 0, "fail": 0, "risk": 12.39, "tier": "LOW", "delta": 8.4, "grade": "B"}, {"id": "STU176", "name": "Samarth Mishra", "dept": "ECE", "sec": "B", "marks": 326.0, "pct": 65.2, "att": 97.5, "att_ml": 99.17, "ml": 2, "abs": 0, "fail": 0, "risk": 4.2, "tier": "LOW", "delta": 5.2, "grade": "B"}, {"id": "STU195", "name": "Yash Mehta", "dept": "IT", "sec": "A", "marks": 323.0, "pct": 64.6, "att": 95.83, "att_ml": 97.5, "ml": 2, "abs": 0, "fail": 0, "risk": 4.73, "tier": "LOW", "delta": 1.6, "grade": "B"}, {"id": "STU216", "name": "Himanshu Yadav", "dept": "IT", "sec": "B", "marks": 322.0, "pct": 64.4, "att": 83.33, "att_ml": 85.0, "ml": 2, "abs": 0, "fail": 0, "risk": 7.13, "tier": "LOW", "delta": 3.2, "grade": "B"}, {"id": "STU201", "name": "Gaurav Agarwal", "dept": "IT", "sec": "B", "marks": 322.0, "pct": 64.4, "att": 77.5, "att_ml": 77.5, "ml": 0, "abs": 0, "fail": 0, "risk": 14.9, "tier": "LOW", "delta": 7.0, "grade": "B"}, {"id": "STU103", "name": "Sneha Mehta", "dept": "CSE", "sec": "A", "marks": 321.0, "pct": 64.2, "att": 84.17, "att_ml": 85.83, "ml": 2, "abs": 0, "fail": 0, "risk": 6.18, "tier": "LOW", "delta": 4.0, "grade": "B"}, {"id": "STU127", "name": "Yash Verma", "dept": "CSE", "sec": "B", "marks": 320.0, "pct": 64.0, "att": 86.67, "att_ml": 89.17, "ml": 3, "abs": 0, "fail": 0, "risk": 5.25, "tier": "LOW", "delta": 1.8, "grade": "B"}, {"id": "STU157", "name": "Kritika Kulkarni", "dept": "ECE", "sec": "A", "marks": 317.0, "pct": 63.4, "att": 80.0, "att_ml": 80.83, "ml": 1, "abs": 0, "fail": 0, "risk": 12.44, "tier": "LOW", "delta": 3.0, "grade": "B"}, {"id": "STU200", "name": "Mohit Desai", "dept": "IT", "sec": "A", "marks": 316.0, "pct": 63.2, "att": 76.67, "att_ml": 78.33, "ml": 2, "abs": 0, "fail": 0, "risk": 17.06, "tier": "LOW", "delta": 7.0, "grade": "B"}, {"id": "STU153", "name": "Aarav Pandey", "dept": "ECE", "sec": "A", "marks": 315.0, "pct": 63.0, "att": 87.5, "att_ml": 89.17, "ml": 2, "abs": 0, "fail": 0, "risk": 6.12, "tier": "LOW", "delta": 3.6, "grade": "B"}, {"id": "STU125", "name": "Tarun Kapoor", "dept": "CSE", "sec": "B", "marks": 311.0, "pct": 62.2, "att": 94.17, "att_ml": 96.67, "ml": 3, "abs": 0, "fail": 0, "risk": 7.72, "tier": "LOW", "delta": -1.8, "grade": "B"}, {"id": "STU143", "name": "Sahil Mehta", "dept": "ECE", "sec": "A", "marks": 307.0, "pct": 61.4, "att": 92.5, "att_ml": 92.5, "ml": 0, "abs": 0, "fail": 0, "risk": 7.53, "tier": "LOW", "delta": 0.2, "grade": "B"}, {"id": "STU147", "name": "Muskan Mishra", "dept": "ECE", "sec": "A", "marks": 299.0, "pct": 59.8, "att": 84.17, "att_ml": 85.0, "ml": 1, "abs": 0, "fail": 0, "risk": 10.03, "tier": "LOW", "delta": 3.4, "grade": "C"}, {"id": "STU185", "name": "Gauri Mehta", "dept": "IT", "sec": "A", "marks": 297.0, "pct": 59.4, "att": 85.0, "att_ml": 85.0, "ml": 0, "abs": 0, "fail": 0, "risk": 9.68, "tier": "LOW", "delta": -0.8, "grade": "C"}, {"id": "STU202", "name": "Ishaan Pillai", "dept": "IT", "sec": "B", "marks": 292.0, "pct": 58.4, "att": 89.17, "att_ml": 89.17, "ml": 0, "abs": 0, "fail": 0, "risk": 10.15, "tier": "LOW", "delta": 6.4, "grade": "C"}, {"id": "STU186", "name": "Sahil Nair", "dept": "IT", "sec": "A", "marks": 291.0, "pct": 58.2, "att": 89.17, "att_ml": 90.83, "ml": 2, "abs": 0, "fail": 0, "risk": 10.32, "tier": "LOW", "delta": 2.8, "grade": "C"}, {"id": "STU184", "name": "Pooja Bhat", "dept": "IT", "sec": "A", "marks": 285.0, "pct": 57.0, "att": 92.5, "att_ml": 92.5, "ml": 0, "abs": 0, "fail": 0, "risk": 11.38, "tier": "LOW", "delta": 3.6, "grade": "C"}, {"id": "STU156", "name": "Farhan Dubey", "dept": "ECE", "sec": "A", "marks": 284.0, "pct": 56.8, "att": 80.0, "att_ml": 80.0, "ml": 0, "abs": 0, "fail": 0, "risk": 18.22, "tier": "LOW", "delta": 2.4, "grade": "C"}, {"id": "STU193", "name": "Deepak Agarwal", "dept": "IT", "sec": "A", "marks": 278.0, "pct": 55.6, "att": 90.0, "att_ml": 90.0, "ml": 0, "abs": 0, "fail": 0, "risk": 12.6, "tier": "LOW", "delta": 5.2, "grade": "C"}, {"id": "STU112", "name": "Muskan Chauhan", "dept": "CSE", "sec": "A", "marks": 271.0, "pct": 54.2, "att": 96.67, "att_ml": 97.5, "ml": 1, "abs": 0, "fail": 0, "risk": 13.82, "tier": "LOW", "delta": 2.8, "grade": "C"}, {"id": "STU170", "name": "Rahul Kumar", "dept": "ECE", "sec": "B", "marks": 268.0, "pct": 53.6, "att": 96.67, "att_ml": 99.17, "ml": 3, "abs": 0, "fail": 0, "risk": 14.35, "tier": "LOW", "delta": 1.8, "grade": "C"}, {"id": "STU190", "name": "Kiara Bhat", "dept": "IT", "sec": "A", "marks": 233.0, "pct": 46.6, "att": 83.33, "att_ml": 85.0, "ml": 2, "abs": 0, "fail": 0, "risk": 22.7, "tier": "LOW", "delta": 0.0, "grade": "D"}, {"id": "STU109", "name": "Ira Mehta", "dept": "CSE", "sec": "A", "marks": 200.0, "pct": 40.0, "att": 84.17, "att_ml": 84.17, "ml": 0, "abs": 0, "fail": 0, "risk": 37.36, "tier": "MEDIUM", "delta": -35.6, "grade": "D"}, {"id": "STU115", "name": "Sai Patel", "dept": "CSE", "sec": "A", "marks": 269.0, "pct": 53.8, "att": 95.83, "att_ml": 95.83, "ml": 0, "abs": 1, "fail": 0, "risk": 28.57, "tier": "HIGH", "delta": -13.8, "grade": "F"}, {"id": "STU149", "name": "Ira Malhotra", "dept": "ECE", "sec": "A", "marks": 223.0, "pct": 44.6, "att": 93.33, "att_ml": 93.33, "ml": 0, "abs": 1, "fail": 0, "risk": 39.72, "tier": "HIGH", "delta": -27.8, "grade": "F"}, {"id": "STU171", "name": "Akash Mehta", "dept": "ECE", "sec": "B", "marks": 269.0, "pct": 53.8, "att": 91.67, "att_ml": 91.67, "ml": 0, "abs": 0, "fail": 1, "risk": 21.68, "tier": "HIGH", "delta": 0.2, "grade": "F"}, {"id": "STU113", "name": "Neha Kapoor", "dept": "CSE", "sec": "A", "marks": 283.0, "pct": 56.6, "att": 90.0, "att_ml": 90.0, "ml": 0, "abs": 0, "fail": 1, "risk": 27.13, "tier": "HIGH", "delta": -15.8, "grade": "F"}, {"id": "STU135", "name": "Dev Pillai", "dept": "CSE", "sec": "B", "marks": 317.0, "pct": 63.4, "att": 89.17, "att_ml": 89.17, "ml": 0, "abs": 0, "fail": 1, "risk": 16.48, "tier": "HIGH", "delta": -6.4, "grade": "F"}, {"id": "STU203", "name": "Krishna Pandey", "dept": "IT", "sec": "B", "marks": 253.0, "pct": 50.6, "att": 89.17, "att_ml": 89.17, "ml": 0, "abs": 1, "fail": 0, "risk": 24.47, "tier": "HIGH", "delta": 1.8, "grade": "F"}, {"id": "STU144", "name": "Ishaan Bhat", "dept": "ECE", "sec": "A", "marks": 214.0, "pct": 42.8, "att": 88.33, "att_ml": 88.33, "ml": 0, "abs": 0, "fail": 1, "risk": 41.3, "tier": "HIGH", "delta": -34.6, "grade": "F"}, {"id": "STU106", "name": "Kiara Mishra", "dept": "CSE", "sec": "A", "marks": 300.0, "pct": 60.0, "att": 86.67, "att_ml": 86.67, "ml": 0, "abs": 1, "fail": 0, "risk": 26.05, "tier": "HIGH", "delta": -19.6, "grade": "F"}, {"id": "STU188", "name": "Priya Kulkarni", "dept": "IT", "sec": "A", "marks": 253.0, "pct": 50.6, "att": 86.67, "att_ml": 87.5, "ml": 1, "abs": 0, "fail": 1, "risk": 34.47, "tier": "HIGH", "delta": -22.6, "grade": "F"}, {"id": "STU152", "name": "Ayaan Pillai", "dept": "ECE", "sec": "A", "marks": 287.0, "pct": 57.4, "att": 85.83, "att_ml": 86.67, "ml": 1, "abs": 0, "fail": 1, "risk": 27.62, "tier": "HIGH", "delta": -18.2, "grade": "F"}, {"id": "STU155", "name": "Nandini Saxena", "dept": "ECE", "sec": "A", "marks": 273.0, "pct": 54.6, "att": 85.83, "att_ml": 85.83, "ml": 0, "abs": 0, "fail": 1, "risk": 20.98, "tier": "HIGH", "delta": 0.6, "grade": "F"}, {"id": "STU168", "name": "Sneha Sharma", "dept": "ECE", "sec": "B", "marks": 285.0, "pct": 57.0, "att": 85.0, "att_ml": 85.0, "ml": 0, "abs": 1, "fail": 0, "risk": 25.48, "tier": "HIGH", "delta": -13.2, "grade": "F"}, {"id": "STU191", "name": "Akash Reddy", "dept": "IT", "sec": "A", "marks": 262.0, "pct": 52.4, "att": 81.67, "att_ml": 81.67, "ml": 0, "abs": 1, "fail": 0, "risk": 30.74, "tier": "HIGH", "delta": -6.8, "grade": "F"}, {"id": "STU209", "name": "Pranav Nair", "dept": "IT", "sec": "B", "marks": 277.0, "pct": 55.4, "att": 80.83, "att_ml": 82.5, "ml": 2, "abs": 0, "fail": 1, "risk": 31.93, "tier": "HIGH", "delta": -12.2, "grade": "F"}, {"id": "STU217", "name": "Yash Kulkarni", "dept": "IT", "sec": "B", "marks": 288.0, "pct": 57.6, "att": 79.17, "att_ml": 79.17, "ml": 0, "abs": 0, "fail": 1, "risk": 29.02, "tier": "HIGH", "delta": -5.8, "grade": "F"}, {"id": "STU128", "name": "Ananya Bhat", "dept": "CSE", "sec": "B", "marks": 314.0, "pct": 62.8, "att": 77.5, "att_ml": 77.5, "ml": 0, "abs": 1, "fail": 0, "risk": 32.0, "tier": "HIGH", "delta": -16.4, "grade": "F"}, {"id": "STU158", "name": "Vikram Chopra", "dept": "ECE", "sec": "A", "marks": 371.0, "pct": 74.2, "att": 74.17, "att_ml": 76.67, "ml": 3, "abs": 0, "fail": 0, "risk": 16.14, "tier": "HIGH", "delta": -3.4, "grade": "F"}, {"id": "STU199", "name": "Gaurav Nair", "dept": "IT", "sec": "A", "marks": 265.0, "pct": 53.0, "att": 74.17, "att_ml": 75.83, "ml": 2, "abs": 0, "fail": 0, "risk": 39.31, "tier": "HIGH", "delta": -23.0, "grade": "F"}, {"id": "STU145", "name": "Priya Mishra", "dept": "ECE", "sec": "A", "marks": 350.0, "pct": 70.0, "att": 73.33, "att_ml": 75.0, "ml": 2, "abs": 0, "fail": 0, "risk": 15.56, "tier": "HIGH", "delta": 12.8, "grade": "F"}, {"id": "STU163", "name": "Aditi Kulkarni", "dept": "ECE", "sec": "B", "marks": 394.0, "pct": 78.8, "att": 73.33, "att_ml": 76.67, "ml": 4, "abs": 0, "fail": 0, "risk": 16.16, "tier": "HIGH", "delta": -1.2, "grade": "F"}, {"id": "STU212", "name": "Abhishek Saxena", "dept": "IT", "sec": "B", "marks": 385.0, "pct": 77.0, "att": 72.5, "att_ml": 75.83, "ml": 4, "abs": 0, "fail": 0, "risk": 16.67, "tier": "HIGH", "delta": 12.4, "grade": "F"}, {"id": "STU133", "name": "Jahnvi Bose", "dept": "CSE", "sec": "B", "marks": 299.0, "pct": 59.8, "att": 71.67, "att_ml": 75.0, "ml": 4, "abs": 0, "fail": 0, "risk": 30.6, "tier": "HIGH", "delta": -7.8, "grade": "F"}, {"id": "STU166", "name": "Vikram Bose", "dept": "ECE", "sec": "B", "marks": 245.0, "pct": 49.0, "att": 70.83, "att_ml": 70.83, "ml": 0, "abs": 0, "fail": 0, "risk": 47.17, "tier": "HIGH", "delta": -19.8, "grade": "F"}, {"id": "STU126", "name": "Saanvi Pandey", "dept": "CSE", "sec": "B", "marks": 155.0, "pct": 31.0, "att": 70.0, "att_ml": 70.0, "ml": 0, "abs": 0, "fail": 5, "risk": 79.12, "tier": "HIGH", "delta": -35.0, "grade": "F"}, {"id": "STU104", "name": "Kartik Patel", "dept": "CSE", "sec": "A", "marks": 426.0, "pct": 85.2, "att": 69.17, "att_ml": 69.17, "ml": 0, "abs": 0, "fail": 0, "risk": 21.11, "tier": "HIGH", "delta": 18.0, "grade": "F"}, {"id": "STU205", "name": "Riya Rao", "dept": "IT", "sec": "B", "marks": 304.0, "pct": 60.8, "att": 67.5, "att_ml": 69.17, "ml": 2, "abs": 0, "fail": 0, "risk": 31.38, "tier": "HIGH", "delta": 3.4, "grade": "F"}, {"id": "STU108", "name": "Ira Agarwal", "dept": "CSE", "sec": "A", "marks": 410.0, "pct": 82.0, "att": 65.0, "att_ml": 66.67, "ml": 2, "abs": 0, "fail": 0, "risk": 26.67, "tier": "HIGH", "delta": 12.0, "grade": "F"}, {"id": "STU196", "name": "Ishaan Bansal", "dept": "IT", "sec": "A", "marks": 385.0, "pct": 77.0, "att": 63.33, "att_ml": 66.67, "ml": 4, "abs": 0, "fail": 0, "risk": 28.89, "tier": "HIGH", "delta": 10.4, "grade": "F"}, {"id": "STU119", "name": "Ayaan Patel", "dept": "CSE", "sec": "A", "marks": 359.0, "pct": 71.8, "att": 60.83, "att_ml": 60.83, "ml": 0, "abs": 0, "fail": 0, "risk": 32.23, "tier": "HIGH", "delta": 5.0, "grade": "F"}, {"id": "STU178", "name": "Siddharth Chopra", "dept": "ECE", "sec": "B", "marks": 402.0, "pct": 80.4, "att": 58.33, "att_ml": 58.33, "ml": 0, "abs": 0, "fail": 0, "risk": 35.56, "tier": "HIGH", "delta": 6.4, "grade": "F"}];
+let CURRENT = [];
+
+function evalStatus(r, thr, useML) {
+  const att = useML ? r.att_ml : r.att;
+  if (r.abs > 0) return "FAIL (ABSENT)";
+  if (r.fail > 0 || r.pct < 40) return "FAIL";
+  if (att < thr) return "DETAINED";
+  return "PASS";
+}
+
+function badgeClass(s) {
+  if (s === "PASS") return "PASS";
+  if (s === "DETAINED") return "DETAINED";
+  if (s === "FAIL (ABSENT)") return "ABSENT";
+  return "FAIL";
+}
+
+function colorFor(s) {
+  if (s === "PASS") return "#0E9F6E";
+  if (s === "DETAINED") return "#D97706";
+  if (s === "FAIL (ABSENT)") return "#7C3AED";
+  return "#DC2626";
+}
+
+function openModal(r, st, att) {
+  document.getElementById("mTitle").textContent = `${r.id} — ${r.name}`;
+  const items = [
+    ["Department / Section", `${r.dept}-${r.sec}`],
+    ["Total Marks", `${r.marks} / 500 (${r.pct.toFixed(2)}%)`],
+    ["Effective Attendance", `${att.toFixed(2)}% (Raw ${r.att.toFixed(2)}% | ML +${r.ml} cls)`],
+    ["Evaluated Status", st],
+    ["Absent / Failed Subjects", `${r.abs} / ${r.fail}`],
+    ["Composite Risk Score", `${r.risk.toFixed(1)} (${r.tier})`],
+    ["Sem-3 → Sem-4 Delta", r.delta === null ? "—" : `${r.delta >= 0 ? "+" : ""}${r.delta.toFixed(2)} pp`],
+  ];
+  document.getElementById("mBody").innerHTML = items.map(([k,v]) => `<div class="row"><span style="color:#475569">${k}</span><strong>${v}</strong></div>`).join("");
+  document.getElementById("modalBg").style.display = "flex";
+}
+
+function render() {
+  const dept = document.getElementById("fDept").value;
+  const sec = document.getElementById("fSec").value;
+  const thr = Number(document.getElementById("fThr").value);
+  const useML = document.getElementById("fML").checked;
+  document.getElementById("thrLbl").textContent = thr + "%";
+
+  CURRENT = RAW.filter(r => (dept === "ALL" || r.dept === dept) && (sec === "ALL" || r.sec === sec))
+               .map(r => ({ ...r, effAtt: useML ? r.att_ml : r.att, st: evalStatus(r, thr, useML) }));
+
+  const n = CURRENT.length || 1;
+  const pass = CURRENT.filter(r => r.st === "PASS").length;
+  const det = CURRENT.filter(r => r.st === "DETAINED").length;
+  const acad = CURRENT.filter(r => r.abs === 0 && r.fail === 0 && r.pct >= 40).length;
+  const avgS = CURRENT.reduce((a,b) => a + b.pct, 0) / n;
+  const avgA = CURRENT.reduce((a,b) => a + b.effAtt, 0) / n;
+  const hi = CURRENT.filter(r => r.tier === "HIGH").length;
+
+  document.getElementById("kPass").textContent = (pass / n * 100).toFixed(1) + "%";
+  document.getElementById("kPassSub").textContent = `${pass}/${CURRENT.length} Passed (Acad: ${(acad/n*100).toFixed(1)}%)`;
+  document.getElementById("kDet").textContent = det;
+  document.getElementById("kDetSub").textContent = `Threshold: ${thr}% | ML: ${useML ? "ON" : "OFF"}`;
+  document.getElementById("kAvg").textContent = avgS.toFixed(1) + "%";
+  document.getElementById("kAvgSub").textContent = `Avg Att: ${avgA.toFixed(1)}%`;
+  document.getElementById("kRisk").textContent = hi;
+  document.getElementById("kRiskSub").textContent = `Low Att (<${thr}%): ${CURRENT.filter(r => r.effAtt < thr).length}`;
+  document.getElementById("rowCount").textContent = CURRENT.length;
+
+  // Render Table
+  const sorted = [...CURRENT].sort((a,b) => b.pct - a.pct);
+  document.getElementById("tblBody").innerHTML = sorted.map(r => `
+    <tr onclick='openModal(${JSON.stringify(r)}, "${r.st}", ${r.effAtt})'>
+      <td><strong>${r.id}</strong></td><td>${r.name}</td><td>${r.dept}-${r.sec}</td>
+      <td>${r.pct.toFixed(1)}%</td><td>${r.effAtt.toFixed(1)}%</td>
+      <td><span class="badge ${badgeClass(r.st)}">${r.st}</span></td>
+    </tr>`).join("");
+
+  // Render SVG Scatter
+  const svg = document.getElementById("scatter");
+  const W=640, H=310, P=42;
+  const sx = a => P + (Math.max(55, Math.min(100, a)) - 55) / 45 * (W - P - 18);
+  const sy = m => (H - P) - (Math.max(25, Math.min(100, m)) - 25) / 75 * (H - P - 18);
+  const tx = sx(thr);
+  let out = `<rect x="${P}" y="18" width="${Math.max(0, tx-P)}" height="${H-P-18}" fill="#FEF3C7" opacity="0.45"/>`;
+  [60,70,80,90,100].forEach(v => {
+    const gx = sx(v);
+    out += `<line x1="${gx}" y1="18" x2="${gx}" y2="${H-P}" stroke="#E2E8F0"/>`;
+    out += `<text x="${gx}" y="${H-P+16}" font-size="10" text-anchor="middle" fill="#475569">${v}%</text>`;
+  });
+  [40,60,80,100].forEach(v => {
+    const gy = sy(v);
+    out += `<line x1="${P}" y1="${gy}" x2="${W-18}" y2="${gy}" stroke="#E2E8F0"/>`;
+    out += `<text x="${P-6}" y="${gy+3}" font-size="10" text-anchor="end" fill="#475569">${v}%</text>`;
+  });
+  out += `<line x1="${tx}" y1="18" x2="${tx}" y2="${H-P}" stroke="#DC2626" stroke-dasharray="5,4" stroke-width="1.6"/>`;
+  out += `<line x1="${P}" y1="${sy(40)}" x2="${W-18}" y2="${sy(40)}" stroke="#475569" stroke-dasharray="2,3" stroke-width="1.2"/>`;
+  out += `<text x="${tx+4}" y="30" font-size="10" fill="#DC2626" font-weight="bold">${thr}% Rule</text>`;
+  CURRENT.forEach((r, idx) => {
+    out += `<circle cx="${sx(r.effAtt)}" cy="${sy(r.pct)}" r="5" fill="${colorFor(r.st)}" stroke="#fff" stroke-width="1" style="cursor:pointer" data-idx="${idx}"><title>${r.id} ${r.name} | Marks: ${r.pct.toFixed(1)}% | Att: ${r.effAtt.toFixed(1)}% | ${r.st}</title></circle>`;
+  });
+  svg.innerHTML = out;
+  svg.querySelectorAll("circle").forEach(c => {
+    c.addEventListener("click", () => {
+      const r = CURRENT[Number(c.getAttribute("data-idx"))];
+      openModal(r, r.st, r.effAtt);
+    });
+  });
+}
+
+function exportCSV() {
+  const hdr = ["student_id","student_name","department","section","total_marks","overall_pct","effective_att_pct","status","risk_score","risk_tier"];
+  const rows = CURRENT.map(r => [r.id, `"${r.name}"`, r.dept, r.sec, r.marks, r.pct, r.effAtt, `"${r.st}"`, r.risk, r.tier].join(","));
+  const blob = new Blob([hdr.join(",") + "\n" + rows.join("\n")], {type:"text/csv"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "filtered_student_results_anuj_2500320100244.csv";
+  a.click();
+}
+
+["fDept","fSec","fThr","fML"].forEach(id => document.getElementById(id).addEventListener("input", render));
+render();
+</script>
+</body>
+</html>

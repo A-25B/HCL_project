@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Student Performance & Attendance Analytics Warehouse — Anuj Kumar Yadav (2500320100244)</title>
+<style>
+    @page { size: A4; margin: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #0F172A; font-size: 9px; line-height: 1.38; background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .page { width: 210mm; height: 297mm; position: relative; overflow: hidden; page-break-after: always; padding: 14mm 12mm 12mm 12mm; }
+    .page:last-child { page-break-after: auto; }
+    .cover { background: linear-gradient(155deg, #07132E 0%, #0B214F 48%, #0F2E72 78%, #103A94 100%); color: #fff; padding: 26mm 18mm 18mm 18mm; display: flex; flex-direction: column; justify-content: space-between; }
+    .cover-kicker { display: inline-block; border: 1px solid rgba(147,197,253,0.45); background: rgba(15,23,42,0.45); color: #93C5FD; font-size: 8.5px; font-weight: 700; letter-spacing: 1px; padding: 5px 12px; border-radius: 999px; margin-bottom: 16px; }
+    .cover h1 { font-size: 32px; line-height: 1.1; font-weight: 900; letter-spacing: -0.6px; margin-bottom: 14px; }
+    .cover-sub { font-size: 12.2px; line-height: 1.5; color: #CBD5E1; max-width: 96%; margin-bottom: 16px; }
+    .cover-sub strong { color: #FFFFFF; }
+    .tech-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 22px; }
+    .tpill { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.22); color: #E2E8F0; font-size: 8.8px; font-weight: 600; padding: 5px 10px; border-radius: 6px; }
+    .ckpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; margin-bottom: 18px; }
+    .ckpi { background: rgba(15,23,42,0.52); border: 1px solid rgba(148,163,184,0.28); border-radius: 9px; padding: 12px; border-top: 3px solid #38BDF8; }
+    .ckpi.g { border-top-color: #10B981; } .ckpi.a { border-top-color: #F59E0B; } .ckpi.p { border-top-color: #A78BFA; }
+    .ckpi .lbl { font-size: 7.4px; letter-spacing: 0.7px; color: #94A3B8; font-weight: 700; text-transform: uppercase; }
+    .ckpi .val { font-size: 24px; font-weight: 900; margin: 5px 0 3px; color: #fff; }
+    .ckpi .sub { font-size: 7.8px; color: #CBD5E1; line-height: 1.3; }
+    .seal { background: rgba(6,78,59,0.48); border: 1.2px solid #10B981; border-radius: 9px; padding: 11px 14px; display: flex; justify-content: space-between; align-items: center; }
+    .seal strong { color: #6EE7B7; font-size: 9.5px; }
+    .seal .desc { font-size: 8.2px; color: #D1FAE5; margin-top: 2px; }
+    .seal .badge { font-size: 12px; font-weight: 900; color: #6EE7B7; white-space: nowrap; }
+    .meta-box { background: rgba(15,23,42,0.58); border: 1px solid rgba(148,163,184,0.28); border-radius: 10px; padding: 16px 18px; }
+    .meta-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 16px; }
+    .meta-lbl { font-size: 7.3px; letter-spacing: 0.7px; color: #93C5FD; font-weight: 700; text-transform: uppercase; margin-bottom: 2px; }
+    .meta-val { font-size: 10.5px; font-weight: 700; color: #fff; }
+    .meta-link { color: #7DD3FC; text-decoration: none; border-bottom: 1px solid rgba(125,211,252,0.6); font-size: 10.2px; font-weight: 700; }
+
+    .pg-hdr { position: absolute; top: 6mm; left: 12mm; right: 12mm; display: flex; justify-content: space-between; font-size: 7px; font-weight: 700; letter-spacing: 0.5px; color: #475569; border-bottom: 1px solid #E2E8F0; padding-bottom: 3px; }
+    .pg-hdr span:last-child { color: #0B2A6B; }
+    .pg-ftr { position: absolute; bottom: 5.5mm; left: 12mm; right: 12mm; display: flex; justify-content: space-between; font-size: 6.9px; color: #64748B; border-top: 1px solid #E2E8F0; padding-top: 3px; }
+
+    .sec-title { display: flex; align-items: center; gap: 8px; border-bottom: 2px solid #0B2A6B; padding-bottom: 4px; margin: 4px 0 8px; }
+    .sec-num { background: #0B2A6B; color: #fff; font-size: 9px; font-weight: 800; padding: 2px 7px; border-radius: 4px; }
+    .sec-title h2 { font-size: 14.5px; font-weight: 800; color: #0F172A; letter-spacing: -0.2px; }
+    h3 { font-size: 9.8px; color: #0B2A6B; font-weight: 800; margin: 8px 0 4px; }
+    p { margin-bottom: 5px; color: #1E293B; }
+    .toc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 16px; margin-bottom: 8px; }
+    .toc-item { display: flex; justify-content: space-between; padding: 3px 6px; border-bottom: 1px dashed #CBD5E1; font-size: 8.2px; text-decoration: none; color: #0F172A; font-weight: 600; }
+    .toc-item span:last-child { color: #0B2A6B; font-weight: 700; }
+
+    table { width: 100%; border-collapse: collapse; margin: 4px 0 6px; font-size: 7.2px; }
+    th { background: #0B2A6B; color: #fff; text-align: left; padding: 4px 5px; font-weight: 700; border: 0.5px solid #0B2A6B; }
+    td { padding: 3.1px 5px; border-bottom: 0.6px solid #E2E8F0; vertical-align: middle; }
+    tbody tr:nth-child(even) { background: #F8FAFC; }
+    .row-warn td { background: #FFFBEB !important; }
+    table.tight td { padding: 2.35px 4px; font-size: 6.7px; }
+    table.tight th { padding: 3.2px 4px; font-size: 6.7px; }
+    table.reg td { padding: 2.95px 4px; font-size: 6.85px; }
+    table.reg th { padding: 3.5px 4px; font-size: 6.85px; }
+
+    .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-size: 6.7px; }
+    .sm { font-size: 6.1px; }
+    .code { background: #0B1528; color: #E2E8F0; border-radius: 6px; padding: 8px 10px; font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-size: 6.45px; line-height: 1.32; white-space: pre-wrap; word-break: break-word; overflow: hidden; margin: 4px 0 6px; border: 1px solid #1E293B; }
+    .term-hdr { background: #1E293B; color: #93C5FD; font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-size: 6.6px; font-weight: 700; padding: 3px 9px; border-radius: 6px 6px 0 0; margin-top: 4px; }
+    .term-body { background: #09131F; color: #A7F3D0; font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-size: 6.35px; line-height: 1.32; padding: 7px 9px; border-radius: 0 0 6px 6px; white-space: pre-wrap; margin-bottom: 6px; }
+
+    .pill { display: inline-block; padding: 1.2px 5px; border-radius: 999px; font-size: 6.0px; font-weight: 800; white-space: nowrap; }
+    .p-pass { background: #D1FAE5; color: #065F46; }
+    .p-det { background: #FEF3C7; color: #92400E; }
+    .p-fail { background: #FEE2E2; color: #991B1B; }
+    .p-abs { background: #EDE9FE; color: #5B21B6; }
+    .sev-low { background: #DBEAFE; color: #1E40AF; }
+    .sev-med { background: #FEF3C7; color: #92400E; }
+    .sev-high { background: #FEE2E2; color: #991B1B; }
+    .edge-tag { background: #EFF6FF; color: #1D4ED8; font-weight: 700; padding: 1px 4px; border-radius: 3px; font-size: 6.1px; }
+
+    .cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 5px 0 7px; }
+    .cards4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 5px 0 7px; }
+    .cards2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 5px 0 7px; }
+    .box { background: #F8FAFC; border: 1px solid #CBD5E1; border-left: 3px solid #0B2A6B; border-radius: 5px; padding: 6px 8px; font-size: 7.4px; }
+    .box.teal { border-left-color: #0E9F6E; background: #F0FDF4; }
+    .box.amber { border-left-color: #D97706; background: #FFFBEB; }
+    .box.red { border-left-color: #DC2626; background: #FEF2F2; }
+    .box h4 { font-size: 8.1px; color: #0F172A; margin-bottom: 3px; font-weight: 800; }
+    .mini-kpi { background: #FFFFFF; border: 1px solid #CBD5E1; border-top: 3px solid #0B2A6B; border-radius: 6px; padding: 6px 9px; }
+    .mini-kpi.teal { border-top-color: #0E9F6E; } .mini-kpi.amber { border-top-color: #D97706; } .mini-kpi.red { border-top-color: #DC2626; } .mini-kpi.purple { border-top-color: #7C3AED; }
+    .mini-kpi .lbl { font-size: 6.5px; color: #64748B; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; }
+    .mini-kpi .val { font-size: 15px; font-weight: 900; color: #0F172A; margin: 2px 0; }
+    .mini-kpi .sub { font-size: 6.6px; color: #475569; }
+    .fig { border: 1px solid #E2E8F0; border-radius: 7px; padding: 5px; background: #fff; margin: 5px 0 6px; }
+    .fig img { width: 100%; height: auto; display: block; border-radius: 4px; }
+    .fig-cap { font-size: 6.9px; color: #475569; font-style: italic; text-align: center; margin-top: 3px; }
+    .txt-teal { color: #065F46; } .txt-red { color: #B91C1C; } .muted { color: #64748B; }
+    ul { padding-left: 14px; font-size: 7.4px; } li { margin-bottom: 2px; }
+    .code-inline { background: #EFF6FF; color: #0B2A6B; font-family: "SFMono-Regular", Menlo, monospace; font-size: 7px; padding: 0.5px 3px; border-radius: 3px; }
+    </style>
+</head>
+<body>
+
+<!-- ============================= PAGE 1: COVER ============================= -->
+<div class="page cover">
+  <div>
+    <div class="cover-kicker">HR &amp; EDUCATION ANALYTICS &bull; END-TO-END DATA ENGINEERING &amp; BI CAPSTONE (V2.1)</div>
+    <h1>Student Performance and<br>Attendance Analytics Warehouse</h1>
+    <p class="cover-sub">
+      An auditable, production-grade pipeline uniting <strong>CLI Python ETL</strong>, an <strong>Oracle 19c/21c 9-Table Star Schema &amp; PL/SQL Package</strong>, live <strong>SQLite Parity Verification</strong>, <strong>Statistical Hypothesis Testing (with Effect Sizes &amp; 95% CIs)</strong>, a <strong>Power BI 22-DAX Suite</strong>, and an <strong>Interactive Offline BI Dashboard</strong>.
+    </p>
+    <div class="tech-pills">
+      <span class="tpill">Python 3.13.5 &bull; Pandas &bull; SciPy</span>
+      <span class="tpill">Oracle 19c/21c &bull; PL/SQL Package</span>
+      <span class="tpill">SQLite 3.45.3 Live Parity Engine</span>
+      <span class="tpill">20/20 Automated Unit Tests</span>
+      <span class="tpill">Power BI &bull; 22 DAX Measures</span>
+      <span class="tpill">Interactive HTML5 / SVG BI</span>
+    </div>
+
+    <div class="ckpis">
+      <div class="ckpi">
+        <div class="lbl">SCALE &amp; COVERAGE</div>
+        <div class="val">120</div>
+        <div class="sub">Students &bull; 3 Depts &bull; 2 Terms<br>120&times;5&times;2 = 1,200 Exam Rows</div>
+      </div>
+      <div class="ckpi g">
+        <div class="lbl">ELIGIBLE PASS RATE</div>
+        <div class="val">75.0%</div>
+        <div class="sub">90/120 Passed (Acad: 85.8%)<br>w/ Med Leave: 80.0%</div>
+      </div>
+      <div class="ckpi a">
+        <div class="lbl">DETENTION IMPACT</div>
+        <div class="val">13</div>
+        <div class="sub">Detained Despite Passing<br>6 Recoverable via ML</div>
+      </div>
+      <div class="ckpi p">
+        <div class="lbl">QUALITY &amp; AUDIT</div>
+        <div class="val">120/120</div>
+        <div class="sub">Python &harr; SQL Exact Parity<br>25/25 Hand-Check MATCH</div>
+      </div>
+    </div>
+
+    <div class="seal">
+      <div>
+        <strong>&#10004; AUTOMATED VERIFICATION SEAL &bull; SHA-256: ec9f99f1c416b1b1&hellip;</strong>
+        <div class="desc">Executed end-to-end with zero foreign-key violations, zero parity mismatches, and strict row-lineage reconciliation.</div>
+      </div>
+      <div class="badge">PASS &bull; 20/20</div>
+    </div>
+  </div>
+
+  <div class="meta-box">
+    <div class="meta-grid">
+      <div>
+        <div class="meta-lbl">SUBMITTED BY</div>
+        <div class="meta-val">Anuj Kumar Yadav</div>
+      </div>
+      <div>
+        <div class="meta-lbl">ROLL NUMBER</div>
+        <div class="meta-val">2500320100244</div>
+      </div>
+      <div>
+        <div class="meta-lbl">COURSE / PLATFORM</div>
+        <div class="meta-val">HCLTech Career Shaper LMS</div>
+      </div>
+      <div>
+        <div class="meta-lbl">EVALUATION TERM</div>
+        <div class="meta-val">2025-S3 &amp; 2026-S4 (Sem-3/4)</div>
+      </div>
+      <div>
+        <div class="meta-lbl">REPORT VERSION</div>
+        <div class="meta-val">v2.1 &mdash; Final Audited Release</div>
+      </div>
+      <div>
+        <div class="meta-lbl">ETL RUN ID (UTC)</div>
+        <div class="meta-val" style="font-size:9px">RUN-20261224-054232</div>
+      </div>
+    </div>
+    <div style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(148,163,184,0.28)">
+      <div class="meta-lbl">SOURCE CODE REPOSITORY (GITHUB &mdash; CLICKABLE LINK)</div>
+      <a class="meta-link" href="https://github.com/A-25B/HCL_project">https://github.com/A-25B/HCL_project</a>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PAGE 2: TOC, RUBRIC & EXEC SUMMARY ==================== -->
+<div class="page">
+  <div class="pg-hdr"><span>STUDENT PERFORMANCE &amp; ATTENDANCE ANALYTICS WAREHOUSE &bull; V2.1</span><span>ANUJ KUMAR YADAV &bull; ROLL NO: 2500320100244</span></div>
+  <div class="sec-title"><span class="sec-num">00</span><h2>Table of Contents &amp; Deliverable Traceability</h2></div>
+  <div class="toc-grid">
+    <a class="toc-item" href="#sec1"><span>01. Executive Summary, Stakeholders &amp; KPIs</span><span>Sec 1 &bull; p.2</span></a>
+    <a class="toc-item" href="#sec7"><span>07. 25-Student Hand-Check &amp; Low-Att Queue</span><span>Sec 7 &bull; p.10</span></a>
+    <a class="toc-item" href="#sec2"><span>02. End-to-End Architecture &amp; Star Schema</span><span>Sec 2 &bull; p.3</span></a>
+    <a class="toc-item" href="#sec8"><span>08. Statistical Analysis, Effect Sizes &amp; Curves</span><span>Sec 8 &bull; p.11</span></a>
+    <a class="toc-item" href="#sec3"><span>03. Dataset Profile &amp; 30-Anomaly DQ Audit</span><span>Sec 3 &bull; p.4</span></a>
+    <a class="toc-item" href="#sec9"><span>09. Power BI Canvas, 22 DAX &amp; Web BI</span><span>Sec 9 &bull; p.14</span></a>
+    <a class="toc-item" href="#sec4"><span>04. Production Python ETL &amp; 20 Unit Tests</span><span>Sec 4 &bull; p.5</span></a>
+    <a class="toc-item" href="#sec10"><span>10. Strategic Insights, Roadmap &amp; Limitations</span><span>Sec 10 &bull; p.15</span></a>
+    <a class="toc-item" href="#sec5"><span>05. Oracle 19c/21c Warehouse &amp; PL/SQL Pkg</span><span>Sec 5 &bull; p.7</span></a>
+    <a class="toc-item" href="#sec11"><span>11. Deployment, Data Dictionary &amp; Demo Script</span><span>Sec 11 &bull; p.15</span></a>
+    <a class="toc-item" href="#sec6"><span>06. Live SQL Execution &amp; 120/120 Parity</span><span>Sec 6 &bull; p.9</span></a>
+    <a class="toc-item" href="#appa"><span>App. A: Complete 120-Student Register</span><span>App A &bull; p.16</span></a>
+  </div>
+
+  <h3>Rubric &amp; Quality Traceability Matrix (All Requirements Implemented &amp; Verified)</h3>
+  <table class="tight">
+    <thead><tr><th>Rubric Deliverable</th><th>Status</th><th>Concrete Artifact &amp; Verification Proof</th><th>Key Highlight</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Problem Statement &amp; KPIs</strong></td><td><span class="pill p-pass">COMPLETE</span></td><td>Sec 1: Business rules, stakeholder map, 12 formal KPI definitions &amp; SLAs</td><td>Multi-term + ML What-If</td></tr>
+      <tr><td><strong>Architecture &amp; Star Schema</strong></td><td><span class="pill p-pass">COMPLETE</span></td><td>Sec 2: Vector pipeline &amp; 9-table ER diagram matching <span class="code-inline">01_ddl_star_schema.sql</span></td><td>100% DDL-to-Diagram Parity</td></tr>
+      <tr><td><strong>Data-Quality Audit Report</strong></td><td><span class="pill p-pass">COMPLETE</span></td><td>Sec 3: Row reconciliation + complete log of all 30 detected/resolved anomalies</td><td>Zero silent data loss</td></tr>
+      <tr><td><strong>Python Cleaning &amp; Testing</strong></td><td><span class="pill p-pass">COMPLETE</span></td><td>Sec 4: CLI <span class="code-inline">clean_and_merge.py</span>, policy JSON, SHA-256 + 20/20 unit tests</td><td>Zero hardcoded paths</td></tr>
+      <tr><td><strong>Oracle SQL &amp; PL/SQL Engine</strong></td><td><span class="pill p-pass">COMPLETE</span></td><td>Sec 5: 9-table DDL, idempotent <span class="code-inline">MERGE</span>, <span class="code-inline">PKG_STUDENT_GRADING</span>, 5 views, .ctl</td><td>Autonomous audit logging</td></tr>
+      <tr><td><strong>Executed SQL &amp; Parity Proof</strong></td><td><span class="pill p-pass">COMPLETE</span></td><td>Sec 6: Live SQLite 3.45.3 mirror logs; <span class="code-inline">RANK/DENSE_RANK/LAG</span></td><td>120/120 Exact Match (0 diff)</td></tr>
+      <tr><td><strong>Hand-Check &amp; Low-Att Audit</strong></td><td><span class="pill p-pass">COMPLETE</span></td><td>Sec 7: 25-student manual edge-case audit + 14-student detention queue</td><td>25/25 MATCH + 6 ML recovers</td></tr>
+      <tr><td><strong>Statistical &amp; BI Analytics</strong></td><td><span class="pill p-pass">COMPLETE</span></td><td>Sec 8&ndash;9: 8 charts, Pearson/ANOVA/t-test + effect sizes, 22 DAX, Web BI</td><td>Offline interactive HTML BI</td></tr>
+      <tr><td><strong>Insights, README &amp; Demo</strong></td><td><span class="pill p-pass">COMPLETE</span></td><td>Sec 10&ndash;11: 30-60-90 plan, limitations, data dictionary, 3-min demo script</td><td>Quantified ROI (+6 passes)</td></tr>
+    </tbody>
+  </table>
+
+  <div class="sec-title" id="sec1"><span class="sec-num">01</span><h2>Executive Summary, Stakeholders &amp; KPI Definitions</h2></div>
+  <p><strong>Business Problem:</strong> University departments frequently store internal marks, external exam scores, and attendance in fragmented spreadsheets. Manual consolidation introduces duplicate records, inconsistent absent markers (<span class="code-inline">AB</span>, <span class="code-inline">ABSENT</span>, <span class="code-inline">A</span>, blanks, <span class="code-inline">-1</span>, <span class="code-inline">NA</span>), malformed strings (<span class="code-inline">70%</span>, <span class="code-inline">ERR</span>), out-of-range scores (<span class="code-inline">108</span>, <span class="code-inline">-12</span>), missed 75% detention checks, and rank-tie disputes. This solution replaces manual processing with an automated, policy-driven, auditable analytics warehouse.</p>
+
+  <div class="cards3">
+    <div class="box"><h4>Absent Marks Policy</h4>Tokens <span class="code-inline">AB, ABSENT, A, NA, N/A, NONE, "", -1, NULL</span> map to <span class="code-inline">is_absent='Y'</span> with 0 effective marks. Any absence forces <strong>Grade F / FAIL (ABSENT)</strong> regardless of average.</div>
+    <div class="box teal"><h4>Pass &amp; Attendance Mandate</h4>Minimum <strong>40/100</strong> per subject &amp; overall. Scoring &lt;40 in any single subject triggers <strong>FAIL</strong>. Attendance <strong>&lt;75.00%</strong> detains academically passing students (<strong>DETAINED</strong>).</div>
+    <div class="box amber"><h4>Tie-Aware Ranking &amp; Grades</h4>Eligible PASS students receive <span class="code-inline">RANK()</span> (1,1,3), <span class="code-inline">DENSE_RANK()</span> (1,1,2), and deterministic <span class="code-inline">ROW_NUMBER()</span> tie-broken by attendance DESC, then ID ASC.</div>
+  </div>
+
+  <h3>Stakeholder &amp; Decision-Rights Matrix</h3>
+  <table class="tight">
+    <thead><tr><th>Stakeholder Role</th><th>Primary Question Answered</th><th>Consumed Artifact</th><th>Decision Cadence</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Head of Department (HOD)</strong></td><td>How many detainees qualify for medical-leave recovery?</td><td>Executive Canvas &amp; ML What-If Queue</td><td>End-of-Term / Policy Review</td></tr>
+      <tr><td><strong>Faculty Advisors</strong></td><td>Which students are HIGH risk (&lt;80% att or declining marks)?</td><td>Interactive Web BI Drill-Down &amp; Risk Index</td><td>Bi-Weekly Counseling</td></tr>
+      <tr><td><strong>Examination Cell</strong></td><td>Are merit ties resolved deterministically with zero errors?</td><td><span class="code-inline">VW_CLASS_RESULTS</span> &amp; Quarantine Dead-Letter</td><td>Result Publication Gate</td></tr>
+      <tr><td><strong>Data Engineering / IT</strong></td><td>Did nightly ETL satisfy row-lineage &amp; parity SLAs?</td><td><span class="code-inline">ETL_AUDIT_LOG</span> &amp; 20/20 Automated Tests</td><td>Per Pipeline Run</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Formal KPI Framework (12 Tracked Metrics)</h3>
+  <table class="tight">
+    <thead><tr><th>KPI Name</th><th>Formula / Computation Logic</th><th>Current</th><th>Target</th><th>Grain</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Eligible Pass Rate %</strong></td><td class="mono">COUNT(status='PASS') / Total &times; 100</td><td><strong>75.00%</strong></td><td>&ge; 80.0%</td><td>Class/Dept</td></tr>
+      <tr><td><strong>Academic Pass Rate %</strong></td><td class="mono">COUNT(abs=0 &amp; fail=0 &amp; pct&ge;40) / Total</td><td><strong>85.83%</strong></td><td>&ge; 85.0%</td><td>Class/Dept</td></tr>
+      <tr><td><strong>Detention Gap (pp)</strong></td><td class="mono">Academic Pass % &minus; Eligible Pass %</td><td><strong>10.83 pp</strong></td><td>&le; 5.0 pp</td><td>Class/Dept</td></tr>
+      <tr><td><strong>ML-Adjusted Pass Rate %</strong></td><td class="mono">COUNT(status_with_ml='PASS') / Total</td><td><strong>80.00%</strong></td><td>&ge; 80.0%</td><td>Policy Sim</td></tr>
+      <tr><td><strong>Average Overall Score %</strong></td><td class="mono">AVG(total_marks / 500 &times; 100)</td><td><strong>69.17%</strong></td><td>&ge; 70.0%</td><td>Student/Dept</td></tr>
+      <tr><td><strong>Term-over-Term Growth</strong></td><td class="mono">AVG(Sem4_pct &minus; Sem3_pct) via LAG()</td><td><strong>+1.26 pp</strong></td><td>&ge; +1.0 pp</td><td>Longitudinal</td></tr>
+      <tr><td><strong>Average Attendance %</strong></td><td class="mono">AVG(LEAST(attended, total) / total)</td><td><strong>86.08%</strong></td><td>&ge; 85.0%</td><td>Student/Dept</td></tr>
+      <tr><td><strong>Low-Attendance Count</strong></td><td class="mono">COUNT(attendance_pct &lt; 75.0%)</td><td><strong>14</strong></td><td>0</td><td>Student</td></tr>
+      <tr><td><strong>ML Recoverable Count</strong></td><td class="mono">COUNT(ml_recovered_flag = 'Y')</td><td><strong>6</strong></td><td>Review</td><td>HOD Queue</td></tr>
+      <tr><td><strong>High-Risk Student Count</strong></td><td class="mono">COUNT(risk_tier = 'HIGH')</td><td><strong>30</strong></td><td>&le; 15</td><td>Early-Warn</td></tr>
+      <tr><td><strong>Subject Pass Rate %</strong></td><td class="mono">COUNT(marks&ge;40 &amp; is_absent='N') / 120</td><td><strong>93.3&ndash;99.2%</strong></td><td>&ge; 95.0%</td><td>Subject</td></tr>
+      <tr><td><strong>Python&harr;SQL Parity %</strong></td><td class="mono">Exact match across 10 fields, n=120</td><td><strong>100.0%</strong></td><td>100.0%</td><td>Audit Gate</td></tr>
+    </tbody>
+  </table>
+  <div class="pg-ftr"><span>Python ETL &bull; Oracle 19c/21c PL/SQL &bull; SQLite 120/120 Parity &bull; Power BI &amp; Interactive Web BI</span><span>Page 2 of 18</span></div>
+</div>
+
+<!-- ==================== PAGE 3: ARCHITECTURE & STAR SCHEMA ==================== -->
+<div class="page">
+  <div class="pg-hdr"><span>STUDENT PERFORMANCE &amp; ATTENDANCE ANALYTICS WAREHOUSE &bull; V2.1</span><span>ANUJ KUMAR YADAV &bull; ROLL NO: 2500320100244</span></div>
+  <div class="sec-title" id="sec2"><span class="sec-num">02</span><h2>End-to-End Architecture &amp; Star-Schema Data Model</h2></div>
+  <p>The platform strictly separates ingestion, deterministic cleaning, relational warehousing, automated verification, and interactive BI consumption. Every table, primary key, foreign key, and check constraint below maps <strong>1:1</strong> to <span class="code-inline">sql/01_ddl_star_schema.sql</span> &mdash; eliminating schema drift between documentation and production DDL.</p>
+
+  <h3>2.1 Automated Data Engineering &amp; Analytics Pipeline</h3>
+  <div class="fig">
+    <svg viewBox="0 0 920 190" style="width:100%;height:auto;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563EB"/>
+        </marker>
+      </defs>
+      <!-- Stage 1 -->
+      <rect x="14" y="18" width="146" height="118" rx="8" fill="#FFFFFF" stroke="#0B2A6B" stroke-width="1.4"/>
+      <rect x="14" y="18" width="146" height="24" rx="8" fill="#0B2A6B"/>
+      <rect x="14" y="34" width="146" height="8" fill="#0B2A6B"/>
+      <text x="87" y="34" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="700">1. RAW SOURCES</text>
+      <text x="87" y="60" text-anchor="middle" fill="#0F172A" font-size="8.5" font-weight="700">raw_student_marks.csv</text>
+      <text x="87" y="72" text-anchor="middle" fill="#475569" font-size="7.5">1,207 rows &bull; dirty tokens</text>
+      <text x="87" y="92" text-anchor="middle" fill="#0F172A" font-size="8.5" font-weight="700">raw_student_attendance.csv</text>
+      <text x="87" y="104" text-anchor="middle" fill="#475569" font-size="7.5">243 rows &bull; &gt;100% cap</text>
+      <text x="87" y="122" text-anchor="middle" fill="#475569" font-size="7.5">Master Roster + Subjects</text>
+      <!-- Arrow -->
+      <line x1="160" y1="77" x2="184" y2="77" stroke="#2563EB" stroke-width="2" marker-end="url(#arr)"/>
+      <!-- Stage 2 -->
+      <rect x="188" y="18" width="170" height="118" rx="8" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.4"/>
+      <rect x="188" y="18" width="170" height="24" rx="8" fill="#0284C7"/>
+      <rect x="188" y="34" width="170" height="8" fill="#0284C7"/>
+      <text x="273" y="34" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="700">2. PYTHON ETL (CLI)</text>
+      <text x="273" y="57" text-anchor="middle" fill="#0F172A" font-size="8.6" font-weight="700">clean_and_merge.py</text>
+      <text x="200" y="72" fill="#334155" font-size="7.5">&bull; TRIM/UPPER &amp; Dedup Keys</text>
+      <text x="200" y="84" fill="#334155" font-size="7.5">&bull; Absent / Bounds / % Parser</text>
+      <text x="200" y="96" fill="#334155" font-size="7.5">&bull; SHA-256 + Policy JSON</text>
+      <text x="200" y="108" fill="#334155" font-size="7.5">&bull; Row Reconciliation Assert</text>
+      <text x="273" y="125" text-anchor="middle" fill="#0284C7" font-size="7.2" font-weight="700">config/grading_policy.json</text>
+      <!-- Dead letter pill -->
+      <rect x="188" y="149" width="170" height="24" rx="5" fill="#FEE2E2" stroke="#DC2626" stroke-width="1"/>
+      <text x="273" y="164" text-anchor="middle" fill="#991B1B" font-size="7.3" font-weight="700">Dead-Letter: quarantined_records.csv (3)</text>
+      <line x1="273" y1="136" x2="273" y2="147" stroke="#DC2626" stroke-width="1.3" stroke-dasharray="3,2"/>
+      <!-- Arrow -->
+      <line x1="358" y1="77" x2="382" y2="77" stroke="#2563EB" stroke-width="2" marker-end="url(#arr)"/>
+      <!-- Stage 3 -->
+      <rect x="386" y="18" width="166" height="118" rx="8" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="1.4"/>
+      <rect x="386" y="18" width="166" height="24" rx="8" fill="#0E9F6E"/>
+      <rect x="386" y="34" width="166" height="8" fill="#0E9F6E"/>
+      <text x="469" y="34" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="700">3. ORACLE 19c / 21c DW</text>
+      <text x="469" y="57" text-anchor="middle" fill="#0F172A" font-size="8.6" font-weight="700">9-Table Star Schema</text>
+      <text x="398" y="72" fill="#334155" font-size="7.5">&bull; Idempotent MERGE Loads</text>
+      <text x="398" y="84" fill="#334155" font-size="7.5">&bull; PKG_STUDENT_GRADING</text>
+      <text x="398" y="96" fill="#334155" font-size="7.5">&bull; Autonomous Audit Log</text>
+      <text x="398" y="108" fill="#334155" font-size="7.5">&bull; RANK / DENSE_RANK / LAG</text>
+      <text x="469" y="125" text-anchor="middle" fill="#065F46" font-size="7.2" font-weight="700">5 Reporting Views + 6 Indexes</text>
+      <!-- SQLite Mirror pill -->
+      <rect x="386" y="149" width="166" height="24" rx="5" fill="#D1FAE5" stroke="#0E9F6E" stroke-width="1"/>
+      <text x="469" y="164" text-anchor="middle" fill="#065F46" font-size="7.2" font-weight="700">SQLite Mirror &bull; 120/120 Parity &bull; 20 Tests</text>
+      <line x1="469" y1="136" x2="469" y2="147" stroke="#0E9F6E" stroke-width="1.3" stroke-dasharray="3,2"/>
+      <!-- Arrow -->
+      <line x1="552" y1="77" x2="576" y2="77" stroke="#2563EB" stroke-width="2" marker-end="url(#arr)"/>
+      <!-- Stage 4 -->
+      <rect x="580" y="18" width="154" height="118" rx="8" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.4"/>
+      <rect x="580" y="18" width="154" height="24" rx="8" fill="#7C3AED"/>
+      <rect x="580" y="34" width="154" height="8" fill="#7C3AED"/>
+      <text x="657" y="34" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="700">4. STATS &amp; AUDIT</text>
+      <text x="657" y="57" text-anchor="middle" fill="#0F172A" font-size="8.6" font-weight="700">scipy + Hand-Check</text>
+      <text x="592" y="72" fill="#334155" font-size="7.5">&bull; Pearson r, R², 95% CI</text>
+      <text x="592" y="84" fill="#334155" font-size="7.5">&bull; ANOVA (η²) &amp; Welch (d)</text>
+      <text x="592" y="96" fill="#334155" font-size="7.5">&bull; What-If Policy Curve</text>
+      <text x="592" y="108" fill="#334155" font-size="7.5">&bull; 25-Row Manual Audit</text>
+      <text x="657" y="125" text-anchor="middle" fill="#5B21B6" font-size="7.2" font-weight="700">240-DPI Visual Suite (8)</text>
+      <!-- Arrow -->
+      <line x1="734" y1="77" x2="758" y2="77" stroke="#2563EB" stroke-width="2" marker-end="url(#arr)"/>
+      <!-- Stage 5 -->
+      <rect x="762" y="18" width="144" height="118" rx="8" fill="#FFFFFF" stroke="#D97706" stroke-width="1.4"/>
+      <rect x="762" y="18" width="144" height="24" rx="8" fill="#D97706"/>
+      <rect x="762" y="34" width="144" height="8" fill="#D97706"/>
+      <text x="834" y="34" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="700">5. BI DELIVERY</text>
+      <text x="834" y="60" text-anchor="middle" fill="#0F172A" font-size="8.6" font-weight="700">Power BI Kit</text>
+      <text x="834" y="72" text-anchor="middle" fill="#475569" font-size="7.5">22 DAX + JSON Theme</text>
+      <text x="834" y="92" text-anchor="middle" fill="#0F172A" font-size="8.6" font-weight="700">Interactive Web BI</text>
+      <text x="834" y="104" text-anchor="middle" fill="#475569" font-size="7.5">Live Slicers &amp; Drill-Down</text>
+      <text x="834" y="122" text-anchor="middle" fill="#B45309" font-size="7.4" font-weight="700">dashboard/index.html</text>
+    </svg>
+    <div class="fig-cap">Figure 1: End-to-end architecture &mdash; dirty multi-term CSVs &rarr; policy-driven Python ETL &rarr; Oracle 19c/21c Star Schema &rarr; live SQLite parity &rarr; dual BI delivery.</div></div>
+
+  <h3>2.2 Enterprise 9-Table Star Schema (Exact DDL Match)</h3>
+  <div class="fig">
+    <svg viewBox="0 0 920 305" style="width:100%;height:auto;background:#FFFFFF;border:1px solid #CBD5E1;border-radius:8px">
+      <!-- Connecting lines -->
+      <line x1="255" y1="62" x2="318" y2="62" stroke="#0B2A6B" stroke-width="1.5"/>
+      <line x1="255" y1="95" x2="318" y2="175" stroke="#0B2A6B" stroke-width="1.5"/>
+      <line x1="255" y1="168" x2="318" y2="90" stroke="#0B2A6B" stroke-width="1.5"/>
+      <line x1="255" y1="185" x2="318" y2="195" stroke="#0B2A6B" stroke-width="1.5"/>
+      <line x1="600" y1="62" x2="664" y2="62" stroke="#0E9F6E" stroke-width="1.5"/>
+      <line x1="600" y1="182" x2="664" y2="182" stroke="#D97706" stroke-width="1.5"/>
+      <!-- Cardinality labels -->
+      <text x="262" y="57" font-size="8" fill="#0B2A6B" font-weight="700">1</text>
+      <text x="307" y="57" font-size="8" fill="#0B2A6B" font-weight="700">N</text>
+      <text x="607" y="57" font-size="8" fill="#0E9F6E" font-weight="700">N</text>
+      <text x="653" y="57" font-size="8" fill="#0E9F6E" font-weight="700">1</text>
+      <text x="607" y="177" font-size="8" fill="#D97706" font-weight="700">N</text>
+      <text x="653" y="177" font-size="8" fill="#D97706" font-weight="700">1</text>
+
+      <!-- DIM_STUDENT -->
+      <rect x="16" y="16" width="239" height="106" rx="5" fill="#F8FAFC" stroke="#0B2A6B" stroke-width="1.3"/>
+      <rect x="16" y="16" width="239" height="22" rx="5" fill="#0B2A6B"/>
+      <rect x="16" y="30" width="239" height="8" fill="#0B2A6B"/>
+      <text x="135" y="31" text-anchor="middle" fill="#fff" font-size="8.6" font-weight="700">DIM_STUDENT (120 rows)</text>
+      <text x="24" y="52" font-size="7.5" fill="#0F172A"><tspan font-weight="700">PK</tspan> student_id VARCHAR2(15)</text>
+      <text x="24" y="65" font-size="7.5" fill="#334155">student_name VARCHAR2(100)</text>
+      <text x="24" y="78" font-size="7.5" fill="#334155">department (CSE, ECE, IT) &bull; section (A, B)</text>
+      <text x="24" y="91" font-size="7.5" fill="#334155">batch_year &bull; faculty_advisor VARCHAR2(100)</text>
+      <text x="24" y="104" font-size="7.5" fill="#334155">email UNIQUE VARCHAR2(150)</text>
+
+      <!-- DIM_EXAM_TERM -->
+      <rect x="16" y="138" width="239" height="88" rx="5" fill="#F8FAFC" stroke="#0B2A6B" stroke-width="1.3"/>
+      <rect x="16" y="138" width="239" height="22" rx="5" fill="#0B2A6B"/>
+      <rect x="16" y="152" width="239" height="8" fill="#0B2A6B"/>
+      <text x="135" y="153" text-anchor="middle" fill="#fff" font-size="8.6" font-weight="700">DIM_EXAM_TERM (2 rows)</text>
+      <text x="24" y="174" font-size="7.5" fill="#0F172A"><tspan font-weight="700">PK</tspan> term_id VARCHAR2(15)</text>
+      <text x="24" y="187" font-size="7.5" fill="#334155">academic_year (2025-26) &bull; semester</text>
+      <text x="24" y="200" font-size="7.5" fill="#334155">term_start_date, term_end_date DATE</text>
+      <text x="24" y="213" font-size="7.5" fill="#334155">is_current_term CHAR(1) ('Y','N')</text>
+
+      <!-- FACT_SUBJECT_MARKS -->
+      <rect x="318" y="16" width="282" height="106" rx="5" fill="#FFFBEB" stroke="#DC2626" stroke-width="1.4"/>
+      <rect x="318" y="16" width="282" height="22" rx="5" fill="#DC2626"/>
+      <rect x="318" y="30" width="282" height="8" fill="#DC2626"/>
+      <text x="459" y="31" text-anchor="middle" fill="#fff" font-size="8.6" font-weight="700">FACT_SUBJECT_MARKS (1,200 rows)</text>
+      <text x="326" y="52" font-size="7.5" fill="#0F172A"><tspan font-weight="700">PK</tspan> mark_id IDENTITY &bull; <tspan font-weight="700">UK</tspan>(stu, sub, term)</text>
+      <text x="326" y="65" font-size="7.5" fill="#334155">internal [0..30] &bull; external [0..70] &bull; marks [0..100]</text>
+      <text x="326" y="78" font-size="7.5" fill="#334155">is_absent ('Y','N') &bull; subject_status</text>
+      <text x="326" y="91" font-size="7.5" fill="#334155">dq_flag VARCHAR2(60) &bull; exam_date DATE</text>
+      <text x="326" y="108" font-size="7.2" fill="#991B1B" font-style="italic">Grain: 1 row per Student &times; Subject &times; Term</text>
+
+      <!-- FACT_STUDENT_RESULTS -->
+      <rect x="318" y="138" width="282" height="96" rx="5" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.4"/>
+      <rect x="318" y="138" width="282" height="22" rx="5" fill="#1D4ED8"/>
+      <rect x="318" y="152" width="282" height="8" fill="#1D4ED8"/>
+      <text x="459" y="153" text-anchor="middle" fill="#fff" font-size="8.6" font-weight="700">FACT_STUDENT_RESULTS (240 rows)</text>
+      <text x="326" y="174" font-size="7.5" fill="#0F172A"><tspan font-weight="700">PK</tspan> result_id &bull; <tspan font-weight="700">FK</tspan> student, term, grade_code</text>
+      <text x="326" y="187" font-size="7.5" fill="#334155">total_marks, overall_pct, att_pct, att_pct_with_ml</text>
+      <text x="326" y="200" font-size="7.5" fill="#334155">result_status, ml_recovered_flag, risk_score/tier</text>
+      <text x="326" y="213" font-size="7.5" fill="#334155">overall_rank, dense_rank, row_num, dept_rank</text>
+      <text x="326" y="226" font-size="7.2" fill="#1E40AF" font-style="italic">Grain: 1 row per Student &times; Term</text>
+
+      <!-- DIM_SUBJECT -->
+      <rect x="664" y="16" width="240" height="100" rx="5" fill="#ECFDF5" stroke="#0E9F6E" stroke-width="1.3"/>
+      <rect x="664" y="16" width="240" height="22" rx="5" fill="#0E9F6E"/>
+      <rect x="664" y="30" width="240" height="8" fill="#0E9F6E"/>
+      <text x="784" y="31" text-anchor="middle" fill="#fff" font-size="8.6" font-weight="700">DIM_SUBJECT (5 rows)</text>
+      <text x="672" y="52" font-size="7.5" fill="#0F172A"><tspan font-weight="700">PK</tspan> subject_code VARCHAR2(15)</text>
+      <text x="672" y="65" font-size="7.5" fill="#334155">subject_name VARCHAR2(100)</text>
+      <text x="672" y="78" font-size="7.5" fill="#334155">max_marks (100) &bull; credits (3 or 4)</text>
+      <text x="672" y="91" font-size="7.5" fill="#334155">subject_lead VARCHAR2(100)</text>
+
+      <!-- DIM_GRADE_SCALE -->
+      <rect x="664" y="138" width="240" height="88" rx="5" fill="#FFFBEB" stroke="#D97706" stroke-width="1.3"/>
+      <rect x="664" y="138" width="240" height="22" rx="5" fill="#D97706"/>
+      <rect x="664" y="152" width="240" height="8" fill="#D97706"/>
+      <text x="784" y="153" text-anchor="middle" fill="#fff" font-size="8.6" font-weight="700">DIM_GRADE_SCALE (7 rows)</text>
+      <text x="672" y="174" font-size="7.5" fill="#0F172A"><tspan font-weight="700">PK</tspan> grade_code (A+ .. F)</text>
+      <text x="672" y="187" font-size="7.5" fill="#334155">min_pct, max_pct NUMBER(5,2)</text>
+      <text x="672" y="200" font-size="7.5" fill="#334155">grade_points (10..0) &bull; description</text>
+
+      <!-- FACT_ATTENDANCE -->
+      <rect x="16" y="246" width="424" height="46" rx="5" fill="#F0F9FF" stroke="#0284C7" stroke-width="1.2"/>
+      <text x="26" y="264" font-size="8" fill="#0369A1" font-weight="700">FACT_ATTENDANCE (240 rows) &bull; FK (student_id, term_id)</text>
+      <text x="26" y="278" font-size="7.3" fill="#334155">total_classes, classes_attended, medical_leave_approved, attendance_pct(_with_ml), flag, classes_short</text>
+
+      <!-- GOVERNANCE -->
+      <rect x="458" y="246" width="446" height="46" rx="5" fill="#FEF2F2" stroke="#991B1B" stroke-width="1.2"/>
+      <text x="468" y="264" font-size="8" fill="#991B1B" font-weight="700">GOVERNANCE: ETL_AUDIT_LOG &amp; QUARANTINE_RECORDS</text>
+      <text x="468" y="278" font-size="7.3" fill="#334155">PRAGMA AUTONOMOUS_TRANSACTION preserves audit logs on rollback &bull; Dead-letter captures 3 rejects</text>
+    </svg>
+    <div class="fig-cap">Figure 2: Star-Schema ER diagram: 4 Dimensions, 3 Facts (1,200 marks + 240 results + 240 attendance rows), and 2 Governance tables.</div></div>
+
+  <div class="cards2" style="margin-top:8px">
+    <div class="box">
+      <h4>Why This Schema Scales to Enterprise</h4>
+      <ul>
+        <li><strong>Single-direction filtering</strong> in Power BI eliminates ambiguous bidirectional joins.</li>
+        <li><strong>Canonical master join</strong> prevents typo rows (e.g., wrong department label) from splitting student totals.</li>
+        <li><strong>Multi-term grain</strong> enables <span class="code-inline">LAG() / LEAD()</span> longitudinal student progression across semesters.</li>
+        <li><strong>Deterministic keys</strong> enforce <span class="code-inline">UNIQUE(student_id, subject_code, term_id)</span> at the database level.</li>
+      </ul>
+    </div>
+    <div class="box teal">
+      <h4>Governance, Auditability &amp; Integrity Controls</h4>
+      <ul>
+        <li><strong>ETL_AUDIT_LOG</strong> uses <span class="code-inline">PRAGMA AUTONOMOUS_TRANSACTION</span> so failure logs survive rollbacks.</li>
+        <li><strong>QUARANTINE_RECORDS</strong> routes orphan keys &amp; corrupt tokens instead of silently dropping records.</li>
+        <li><strong>6 composite indexes</strong> optimize term slicing, risk sorting, and merit-rank lookups.</li>
+        <li><strong>SHA-256 checksums</strong> fingerprint raw inputs and processed outputs for tamper-evident audits.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="pg-ftr"><span>Python ETL &bull; Oracle 19c/21c PL/SQL &bull; SQLite 120/120 Parity &bull; Power BI &amp; Interactive Web BI</span><span>Page 3 of 18</span></div>
+</div>
+
+<!-- ==================== PAGE 4: DQ AUDIT REPORT (30 ANOMALIES) ==================== -->
+<div class="page">
+  <div class="pg-hdr"><span>STUDENT PERFORMANCE &amp; ATTENDANCE ANALYTICS WAREHOUSE &bull; V2.1</span><span>ANUJ KUMAR YADAV &bull; ROLL NO: 2500320100244</span></div>
+  <div class="sec-title" id="sec3"><span class="sec-num">03</span><h2>Dataset Profile &amp; Complete Data-Quality Audit Report</h2></div>
+  <p>Two multi-term raw CSV feeds were ingested using strict string typing (<span class="code-inline">dtype=str, keep_default_na=False</span>) to prevent silent Pandas type coercion. Automated assertions verify <strong>100% row-lineage balance</strong> between raw input, duplicates removed, dead-letter quarantines, and clean warehouse rows.</p>
+
+  <div class="cards4">
+    <div class="mini-kpi"><div class="lbl">RAW MARKS &rarr; CLEAN</div><div class="val">1,207 &rarr; 1,200</div><div class="sub">5 dups removed &bull; 2 orphans quarantined</div></div>
+    <div class="mini-kpi teal"><div class="lbl">RAW ATT &rarr; CLEAN</div><div class="val">243 &rarr; 240</div><div class="sub">3 dups removed &bull; 1 over-cap fixed</div></div>
+    <div class="mini-kpi amber"><div class="lbl">TOTAL ANOMALIES</div><div class="val">30</div><div class="sub">30 logged &bull; 30 resolved</div></div>
+    <div class="mini-kpi red"><div class="lbl">RECONCILIATION</div><div class="val">PASS</div><div class="sub">0 silent drops &bull; 100% FK integrity</div></div>
+  </div>
+
+  <h3>3.1 Complete Anomaly Lineage Log (Every Detected &amp; Resolved Record)</h3>
+  <table class="tight">
+    <thead><tr><th>#</th><th>Natural Record Key</th><th>Check / Category</th><th>Raw Value</th><th>Resolved Clean Value</th><th>Rule Action</th><th>Sev.</th></tr></thead>
+    <tbody><tr><td>1</td><td class='mono'>STU105|CS401|2026-S4</td><td>Whitespace/Casing</td><td class='mono'>&#x27; stu105 &#x27;</td><td>STU105</td><td class='mono'>TRIM_UPPER</td><td><span class="pill sev-low">LOW</span></td></tr><tr><td>2</td><td class='mono'>STU107|CS402|2026-S4</td><td>Whitespace/Casing</td><td class='mono'>&#x27;stu107 &#x27;</td><td>STU107</td><td class='mono'>TRIM_UPPER</td><td><span class="pill sev-low">LOW</span></td></tr><tr><td>3</td><td class='mono'>STU123|CS403|2026-S4</td><td>Whitespace/Casing</td><td class='mono'>&#x27; STU123&#x27;</td><td>STU123</td><td class='mono'>TRIM_UPPER</td><td><span class="pill sev-low">LOW</span></td></tr><tr><td>4</td><td class='mono'>STU142|CS404|2026-S4</td><td>Whitespace/Casing</td><td class='mono'>&#x27; stu142&#x27;</td><td>STU142</td><td class='mono'>TRIM_UPPER</td><td><span class="pill sev-low">LOW</span></td></tr><tr><td>5</td><td class='mono'>STU161|CS405|2026-S4</td><td>Whitespace/Casing</td><td class='mono'>&#x27;stu161 &#x27;</td><td>STU161</td><td class='mono'>TRIM_UPPER</td><td><span class="pill sev-low">LOW</span></td></tr><tr><td>6</td><td class='mono'>STU183|CS401|2026-S4</td><td>Whitespace/Casing</td><td class='mono'>&#x27; STU183 &#x27;</td><td>STU183</td><td class='mono'>TRIM_UPPER</td><td><span class="pill sev-low">LOW</span></td></tr><tr><td>7</td><td class='mono'>STU195|CS402|2026-S4</td><td>Whitespace/Casing</td><td class='mono'>&#x27;stu195&#x27;</td><td>STU195</td><td class='mono'>TRIM_UPPER</td><td><span class="pill sev-low">LOW</span></td></tr><tr><td>8</td><td class='mono'>STU210|CS403|2026-S4</td><td>Whitespace/Casing</td><td class='mono'>&#x27; STU210&#x27;</td><td>STU210</td><td class='mono'>TRIM_UPPER</td><td><span class="pill sev-low">LOW</span></td></tr><tr><td>9</td><td class='mono'>STU101|CS401|2025-S3</td><td>Duplicate Row</td><td class='mono'>marks=71</td><td>REMOVED</td><td class='mono'>DEDUP_KEEP_FIRST</td><td><span class="pill sev-med">MEDIUM</span></td></tr><tr><td>10</td><td class='mono'>STU103|CS401|2026-S4</td><td>Duplicate Row</td><td class='mono'>marks=71</td><td>REMOVED</td><td class='mono'>DEDUP_KEEP_FIRST</td><td><span class="pill sev-med">MEDIUM</span></td></tr><tr><td>11</td><td class='mono'>STU112|CS401|2025-S3</td><td>Duplicate Row</td><td class='mono'>marks=57</td><td>REMOVED</td><td class='mono'>DEDUP_KEEP_FIRST</td><td><span class="pill sev-med">MEDIUM</span></td></tr><tr><td>12</td><td class='mono'>STU165|CS401|2025-S3</td><td>Duplicate Row</td><td class='mono'>marks=74</td><td>REMOVED</td><td class='mono'>DEDUP_KEEP_FIRST</td><td><span class="pill sev-med">MEDIUM</span></td></tr><tr><td>13</td><td class='mono'>STU182|CS401|2026-S4</td><td>Duplicate Row</td><td class='mono'>marks=88</td><td>REMOVED</td><td class='mono'>DEDUP_KEEP_FIRST</td><td><span class="pill sev-med">MEDIUM</span></td></tr><tr><td>14</td><td class='mono'>STU999|CS401|2026-S4</td><td>Orphan Student</td><td class='mono'>marks=70</td><td>QUARANTINED</td><td class='mono'>MOVE_TO_DEAD_LETTER</td><td><span class="pill sev-high">HIGH</span></td></tr><tr><td>15</td><td class='mono'>STU998|CS403|2026-S4</td><td>Orphan Student</td><td class='mono'>marks=57</td><td>QUARANTINED</td><td class='mono'>MOVE_TO_DEAD_LETTER</td><td><span class="pill sev-high">HIGH</span></td></tr><tr><td>16</td><td class='mono'>STU106|CS402|2026-S4</td><td>ABSENT</td><td class='mono'>&#x27;AB&#x27;</td><td>0 (absent=Y)</td><td class='mono'>absent_token(AB)</td><td><span class="pill sev-med">MEDIUM</span></td></tr><tr><td>17</td><td class='mono'>STU115|CS403|2026-S4</td><td>ABSENT</td><td class='mono'>&#x27;ABSENT&#x27;</td><td>0 (absent=Y)</td><td class='mono'>absent_token(ABSENT)</td><td><span class="pill sev-med">MEDIUM</span></td></tr><tr><td>18</td><td class='mono'>STU128|CS404|2026-S4</td><td>ABSENT</td><td class='mono'>&#x27;&#x27;</td><td>0 (absent=Y)</td><td class='mono'>absent_token(EMPTY)</td><td><span class="pill sev-med">MEDIUM</span></td></tr><tr><td>19</td><td class='mono'>STU131|CS403|2026-S4</td><td>CLAMPED</td><td class='mono'>&#x27;108&#x27;</td><td>100 (absent=N)</td><td class='mono'>out_of_range_high(108-&gt;100)</td><td><span class="pill sev-high">HIGH</span></td></tr><tr><td>20</td><td class='mono'>STU144|CS403|2026-S4</td><td>CLAMPED</td><td class='mono'>&#x27;-12&#x27;</td><td>0 (absent=N)</td><td class='mono'>out_of_range_neg(-12-&gt;0)</td><td><span class="pill sev-high">HIGH</span></td></tr><tr><td>21</td><td class='mono'>STU149|CS405|2026-S4</td><td>ABSENT</td><td class='mono'>&#x27;-1&#x27;</td><td>0 (absent=Y)</td><td class='mono'>absent_token(-1)</td><td><span class="pill sev-med">MEDIUM</span></td></tr><tr><td>22</td><td class='mono'>STU155|CS404|2026-S4</td><td>INVALID_TOKEN</td><td class='mono'>&#x27;ERR&#x27;</td><td>0 (absent=N)</td><td class='mono'>corrupt_non_numeric(ERR)</td><td><span class="pill sev-high">HIGH</span></td></tr><tr><td>23</td><td class='mono'>STU168|CS402|2026-S4</td><td>ABSENT</td><td class='mono'>&#x27;NA&#x27;</td><td>0 (absent=Y)</td><td class='mono'>absent_token(NA)</td><td><span class="pill sev-med">MEDIUM</span></td></tr><tr><td>24</td><td class='mono'>STU174|CS405|2026-S4</td><td>SANITIZED</td><td class='mono'>&#x27;70%&#x27;</td><td>70 (absent=N)</td><td class='mono'>stripped_percent_sign(70%-&gt;70)</td><td><span class="pill sev-med">MEDIUM</span></td></tr><tr><td>25</td><td class='mono'>STU191|CS403|2026-S4</td><td>ABSENT</td><td class='mono'>&#x27;N/A&#x27;</td><td>0 (absent=Y)</td><td class='mono'>absent_token(N/A)</td><td><span class="pill sev-med">MEDIUM</span></td></tr><tr><td>26</td><td class='mono'>STU203|CS404|2026-S4</td><td>ABSENT</td><td class='mono'>&#x27;A&#x27;</td><td>0 (absent=Y)</td><td class='mono'>absent_token(A)</td><td><span class="pill sev-med">MEDIUM</span></td></tr><tr><td>27</td><td class='mono'>STU101|2026-S4</td><td>Duplicate Row</td><td class='mono'>attended=116/120</td><td>REMOVED</td><td class='mono'>DEDUP_KEEP_FIRST</td><td><span class="pill sev-med">MEDIUM</span></td></tr><tr><td>28</td><td class='mono'>STU123|2026-S4</td><td>Duplicate Row</td><td class='mono'>attended=119/120</td><td>REMOVED</td><td class='mono'>DEDUP_KEEP_FIRST</td><td><span class="pill sev-med">MEDIUM</span></td></tr><tr><td>29</td><td class='mono'>STU166|2025-S3</td><td>Duplicate Row</td><td class='mono'>attended=100/115</td><td>REMOVED</td><td class='mono'>DEDUP_KEEP_FIRST</td><td><span class="pill sev-med">MEDIUM</span></td></tr><tr><td>30</td><td class='mono'>STU120|2026-S4</td><td>Attendance &gt; 100%</td><td class='mono'>124/120</td><td>120/120 (100.0%)</td><td class='mono'>CAP_TO_TOTAL_CLASSES</td><td><span class="pill sev-high">HIGH</span></td></tr></tbody>
+  </table>
+
+  <div class="box amber" style="margin-top:6px">
+    <h4>Policy Note on Corrupt &amp; Clamped Scores</h4>
+    Out-of-range marks (<span class="code-inline">STU131: 108 &rarr; 100</span>, <span class="code-inline">STU144: -12 &rarr; 0</span>) and corrupt non-numeric token (<span class="code-inline">STU155: 'ERR' &rarr; 0</span>) are <strong>never silently overwritten</strong> &mdash; every occurrence increments <span class="code-inline">dq_warning_count</span> in <span class="code-inline">FACT_STUDENT_RESULTS</span> and routes <span class="code-inline">STU155</span> plus orphan rows (<span class="code-inline">STU999</span>, <span class="code-inline">STU998</span>) to <span class="code-inline">quarantined_records.csv</span> for faculty sign-off.
+  </div>
+  <div class="pg-ftr"><span>Python ETL &bull; Oracle 19c/21c PL/SQL &bull; SQLite 120/120 Parity &bull; Power BI &amp; Interactive Web BI</span><span>Page 4 of 18</span></div>
+</div>
+
+<!-- ==================== PAGE 5: PYTHON ETL & LOG ==================== -->
+<div class="page">
+  <div class="pg-hdr"><span>STUDENT PERFORMANCE &amp; ATTENDANCE ANALYTICS WAREHOUSE &bull; V2.1</span><span>ANUJ KUMAR YADAV &bull; ROLL NO: 2500320100244</span></div>
+  <div class="sec-title" id="sec4"><span class="sec-num">04</span><h2>Production Python ETL Pipeline &amp; Automated Testing</h2></div>
+  <p><span class="code-inline">python/clean_and_merge.py</span> is a fully parameterized CLI tool (<span class="code-inline">--data-dir</span>, <span class="code-inline">--out-dir</span>, <span class="code-inline">--config</span>, <span class="code-inline">--log-dir</span>) with <strong>zero hardcoded paths</strong>. All thresholds, absent tokens, and risk weights are externalized in <span class="code-inline">config/grading_policy.json</span> so policy updates require zero code edits.</p>
+
+  <h3>4.1 Key Pipeline Excerpt &mdash; Exception-Safe Parser &amp; SHA-256 Fingerprinting (<span class="code-inline">clean_and_merge.py</span>)</h3>
+  <div class="code">&quot;&quot;&quot;
+Student Performance &amp; Attendance ETL Pipeline (v2.1)
+Author     : Anuj Kumar Yadav (Roll No: 2500320100244)
+Repository : https://github.com/A-25B/HCL_project
+
+Production-grade CLI pipeline using configurable grading policy, structured
+logging, exception-safe token parsing, full row-lineage reconciliation,
+SHA-256 dataset checksums, tie-aware merit ranking, what-if medical-leave
+simulation, and composite early-warning risk scoring.
+
+Usage:
+    python python/clean_and_merge.py \
+        --data-dir data/raw \
+        --out-dir data/processed \
+        --config config/grading_policy.json \
+        --log-dir logs
+&quot;&quot;&quot;
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import logging
+import math
+import os
+import re
+from datetime import datetime, timezone
+from typing import Any
+
+import numpy as np
+import pandas as pd
+
+
+def setup_logger(log_dir: str) -&gt; logging.Logger:
+    os.makedirs(log_dir, exist_ok=True)
+    logger = logging.getLogger(&quot;student_etl&quot;)
+    logger.setLevel(logging.INFO)
+    logger.handlers.clear()
+    fmt = logging.Formatter(&quot;%(asctime)s | %(levelname)-7s | %(message)s&quot;, &quot;%Y-%m-%d %H:%M:%S&quot;)
+    fh = logging.FileHandler(os.path.join(log_dir, &quot;etl_run.log&quot;), mode=&quot;w&quot;, encoding=&quot;utf-8&quot;)
+    fh.setFormatter(fmt)
+    sh = logging.StreamHandler()
+    sh.setFormatter(fmt)
+    logger.addHandler(fh)
+    logger.addHandler(sh)
+    return logger
+
+
+def load_policy(config_path: str) -&gt; dict[str, Any]:
+    with open(config_path, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:
+        return json.load(f)
+
+
+def sha256_file(path: str) -&gt; str:
+    h = hashlib.sha256()
+    with open(path, &quot;rb&quot;) as f:
+        for chunk in iter(lambda: f.read(65536), b&quot;&quot;):
+            h.update(chunk)
+... (504 more lines in repository file) ...</div>
+
+  <h3>4.2 Real Captured Execution Log (<span class="code-inline">logs/etl_run.log</span>)</h3>
+  <div class="term-hdr">TERMINAL &mdash; python3 python/clean_and_merge.py --data-dir data/raw --out-dir data/processed --config config/grading_policy.json</div>
+  <div class="term-body">2026-12-24 11:12:32 | INFO    | Starting ETL run RUN-20261224-054232 | policy v2.1.0 | owner=Anuj Kumar Yadav (2500320100244)
+2026-12-24 11:12:32 | INFO    | Loaded raw_marks=1207 rows, raw_attendance=243 rows
+2026-12-24 11:12:32 | INFO    | Reconciliation PASS | marks: 1207 -&gt; 1200 | att: 243 -&gt; 240 | anomalies=30 | quarantined=3
+2026-12-24 11:12:32 | INFO    | Current term (2026-S4): N=120 | PASS=90 (75.0%) | DETAINED=13 (ML recoverable=6) | FAIL=10 | ABSENT=7
+2026-12-24 11:12:32 | INFO    | SHA-256 summary_results=ec9f99f1c416b1b1</div>
+
+  <h3>4.3 Externalized SHA-256 Integrity Checksums (<span class="code-inline">summary_metrics.json</span>)</h3>
+  <table class="tight">
+    <thead><tr><th>Dataset Artifact</th><th>SHA-256 Digest (Tamper-Evident Audit Fingerprint)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>raw_student_marks.csv</strong></td><td class='mono'>056b9b7279feed4439f0195fb47ff85d48946c1d60faa4e9445241c28a816349</td></tr><tr><td><strong>raw_student_attendance.csv</strong></td><td class='mono'>ed62a6273480134fa5a970c7154727afb6057c0d3e75fbe80d707f39cec26f96</td></tr><tr><td><strong>student_summary_results.csv</strong></td><td class='mono'>ec9f99f1c416b1b1695e4057d9403902f47a4b1438861a270f436378ac4a6183</td></tr><tr><td><strong>merged_subject_performance.csv</strong></td><td class='mono'>4cb9d02f4cc25c168e1ecec0c7d1cd8845aab9eb163fcf5f471384f10587c879</td></tr>
+    </tbody>
+  </table>
+  <div class="pg-ftr"><span>Python ETL &bull; Oracle 19c/21c PL/SQL &bull; SQLite 120/120 Parity &bull; Power BI &amp; Interactive Web BI</span><span>Page 5 of 18</span></div>
+</div>
+
+<!-- ==================== PAGE 6: 20 UNIT TESTS + POLICY JSON ==================== -->
+<div class="page">
+  <div class="pg-hdr"><span>STUDENT PERFORMANCE &amp; ATTENDANCE ANALYTICS WAREHOUSE &bull; V2.1</span><span>ANUJ KUMAR YADAV &bull; ROLL NO: 2500320100244</span></div>
+  <h3>4.4 Real Automated Unit &amp; Integration Test Output (<span class="code-inline">tests/test_pipeline.py</span> &mdash; 20/20 PASS)</h3>
+  <div class="term-hdr">TERMINAL &mdash; python3 -m unittest discover -s tests -v</div>
+  <div class="term-body" style="font-size:6.15px">test_01_absent_tokens_all_recognized (test_pipeline.TestStudentPerformancePipeline.test_01_absent_tokens_all_recognized) ... ok
+test_02_out_of_range_marks_clamped (test_pipeline.TestStudentPerformancePipeline.test_02_out_of_range_marks_clamped) ... ok
+test_03_percent_suffix_sanitized (test_pipeline.TestStudentPerformancePipeline.test_03_percent_suffix_sanitized) ... ok
+test_04_corrupt_non_numeric_safe (test_pipeline.TestStudentPerformancePipeline.test_04_corrupt_non_numeric_safe) ... ok
+test_05_grade_boundaries (test_pipeline.TestStudentPerformancePipeline.test_05_grade_boundaries) ... ok
+test_06_single_subject_fail_overrides_high_avg (test_pipeline.TestStudentPerformancePipeline.test_06_single_subject_fail_overrides_high_avg) ... ok
+test_07_absent_overrides_high_avg (test_pipeline.TestStudentPerformancePipeline.test_07_absent_overrides_high_avg) ... ok
+test_08_low_attendance_detains_passing_student (test_pipeline.TestStudentPerformancePipeline.test_08_low_attendance_detains_passing_student) ... ok
+test_09_row_lineage_reconciliation (test_pipeline.TestStudentPerformancePipeline.test_09_row_lineage_reconciliation) ... ok
+test_10_exact_student_and_subject_cardinality (test_pipeline.TestStudentPerformancePipeline.test_10_exact_student_and_subject_cardinality) ... ok
+test_11_no_duplicates_remain (test_pipeline.TestStudentPerformancePipeline.test_11_no_duplicates_remain) ... ok
+test_12_no_whitespace_or_lowercase_keys (test_pipeline.TestStudentPerformancePipeline.test_12_no_whitespace_or_lowercase_keys) ... ok
+test_13_attendance_capped_at_100 (test_pipeline.TestStudentPerformancePipeline.test_13_attendance_capped_at_100) ... ok
+test_14_orphans_and_corrupt_token_quarantined (test_pipeline.TestStudentPerformancePipeline.test_14_orphans_and_corrupt_token_quarantined) ... ok
+test_15_tie_ranks_competition_vs_dense (test_pipeline.TestStudentPerformancePipeline.test_15_tie_ranks_competition_vs_dense) ... ok
+test_16_medical_leave_recovery_flag (test_pipeline.TestStudentPerformancePipeline.test_16_medical_leave_recovery_flag) ... ok
+test_17_risk_score_bounds_and_tiers (test_pipeline.TestStudentPerformancePipeline.test_17_risk_score_bounds_and_tiers) ... ok
+test_18_sqlite_warehouse_fk_and_row_count (test_pipeline.TestStudentPerformancePipeline.test_18_sqlite_warehouse_fk_and_row_count) ... ok
+test_19_sha256_checksums_present (test_pipeline.TestStudentPerformancePipeline.test_19_sha256_checksums_present) ... ok
+test_20_exact_department_balance_and_no_null_grades (test_pipeline.TestStudentPerformancePipeline.test_20_exact_department_balance_and_no_null_grades) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.011s
+
+OK</div>
+
+  <h3>4.5 Test Coverage Matrix (What Every Automated Guard Protects)</h3>
+  <table class="tight">
+    <thead><tr><th>Test Group</th><th>Tests</th><th>Business Rule / Contract Verified</th><th>Outcome</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Token Parsing &amp; Bounds</strong></td><td>test_01 &ndash; test_04</td><td>All 9 absent markers, 108/-12 clamping, 70% sanitization, ERR safety</td><td><span class="pill p-pass">4/4 PASS</span></td></tr>
+      <tr><td><strong>Grading &amp; Override Rules</strong></td><td>test_05 &ndash; test_08</td><td>A+..F boundaries, 1-subj fail, absent override, &lt;75% detention</td><td><span class="pill p-pass">4/4 PASS</span></td></tr>
+      <tr><td><strong>Lineage &amp; Hygiene</strong></td><td>test_09 &ndash; test_14</td><td>Row-lineage asserts, 120/240/1200 counts, dedup, TRIM/UPPER, 100% cap, quarantine</td><td><span class="pill p-pass">6/6 PASS</span></td></tr>
+      <tr><td><strong>Ranking, ML &amp; Risk</strong></td><td>test_15 &ndash; test_17</td><td>Exact #1/#3/#5 RANK vs DENSE_RANK ties, 6 ML recovers, risk score [0..100]</td><td><span class="pill p-pass">3/3 PASS</span></td></tr>
+      <tr><td><strong>Warehouse &amp; Governance</strong></td><td>test_18 &ndash; test_20</td><td>SQLite FK=0 &amp; 1,200 rows, SHA-256 digests, 40/40/40 dept balance</td><td><span class="pill p-pass">3/3 PASS</span></td></tr>
+    </tbody>
+  </table>
+
+  <h3>4.6 Externalized Policy Configuration (<span class="code-inline">config/grading_policy.json</span>)</h3>
+  <div class="code" style="font-size:6.25px">{
+  &quot;policy_version&quot;: &quot;2.1.0&quot;,
+  &quot;project_owner&quot;: &quot;Anuj Kumar Yadav&quot;,
+  &quot;roll_number&quot;: &quot;2500320100244&quot;,
+  &quot;github_repo&quot;: &quot;https://github.com/A-25B/HCL_project&quot;,
+  &quot;academic_year&quot;: &quot;2025-26&quot;,
+  &quot;current_term_id&quot;: &quot;2026-S4&quot;,
+  &quot;previous_term_id&quot;: &quot;2025-S3&quot;,
+  &quot;max_internal_marks&quot;: 30.0,
+  &quot;max_external_marks&quot;: 70.0,
+  &quot;max_subject_marks&quot;: 100.0,
+  &quot;subject_pass_mark&quot;: 40.0,
+  &quot;overall_pass_pct&quot;: 40.0,
+  &quot;attendance_threshold_pct&quot;: 75.0,
+  &quot;early_warn_attendance_pct&quot;: 80.0,
+  &quot;absent_tokens&quot;: [&quot;AB&quot;, &quot;ABSENT&quot;, &quot;A&quot;, &quot;NA&quot;, &quot;N/A&quot;, &quot;NONE&quot;, &quot;&quot;, &quot;-1&quot;, &quot;NULL&quot;],
+  &quot;grade_scale&quot;: [
+    {&quot;grade_code&quot;: &quot;A+&quot;, &quot;min_pct&quot;: 90.0, &quot;max_pct&quot;: 100.0, &quot;grade_points&quot;: 10, &quot;description&quot;: &quot;Outstanding&quot;},
+    {&quot;grade_code&quot;: &quot;A&quot;,  &quot;min_pct&quot;: 80.0, &quot;max_pct&quot;: 89.99, &quot;grade_points&quot;: 9,  &quot;description&quot;: &quot;Excellent&quot;},
+    {&quot;grade_code&quot;: &quot;B+&quot;, &quot;min_pct&quot;: 70.0, &quot;max_pct&quot;: 79.99, &quot;grade_points&quot;: 8,  &quot;description&quot;: &quot;Very Good&quot;},
+    {&quot;grade_code&quot;: &quot;B&quot;,  &quot;min_pct&quot;: 60.0, &quot;max_pct&quot;: 69.99, &quot;grade_points&quot;: 7,  &quot;description&quot;: &quot;Good&quot;},
+    {&quot;grade_code&quot;: &quot;C&quot;,  &quot;min_pct&quot;: 50.0, &quot;max_pct&quot;: 59.99, &quot;grade_points&quot;: 6,  &quot;description&quot;: &quot;Above Average&quot;},
+    {&quot;grade_code&quot;: &quot;D&quot;,  &quot;min_pct&quot;: 40.0, &quot;max_pct&quot;: 49.99, &quot;grade_points&quot;: 5,  &quot;description&quot;: &quot;Pass&quot;},
+    {&quot;grade_code&quot;: &quot;F&quot;,  &quot;min_pct&quot;: 0.0,  &quot;max_pct&quot;: 39.99, &quot;grade_points&quot;: 0,  &quot;description&quot;: &quot;Fail / Detained&quot;}
+  ],
+  &quot;risk_weights&quot;: {
+    &quot;attendance_gap&quot;: 0.40,
+    &quot;academic_gap&quot;: 0.35,
+    &quot;fail_absent_penalty&quot;: 0.15,
+    &quot;term_decline_penalty&quot;: 0.10
+  },
+  &quot;risk_thresholds&quot;: {
+... (5 more lines in repository file) ...</div>
+  <div class="pg-ftr"><span>Python ETL &bull; Oracle 19c/21c PL/SQL &bull; SQLite 120/120 Parity &bull; Power BI &amp; Interactive Web BI</span><span>Page 6 of 18</span></div>
+</div>
+
+<!-- ==================== PAGE 7: ORACLE DDL ==================== -->
+<div class="page">
+  <div class="pg-hdr"><span>STUDENT PERFORMANCE &amp; ATTENDANCE ANALYTICS WAREHOUSE &bull; V2.1</span><span>ANUJ KUMAR YADAV &bull; ROLL NO: 2500320100244</span></div>
+  <div class="sec-title" id="sec5"><span class="sec-num">05</span><h2>Oracle 19c / 21c Warehouse DDL &amp; PL/SQL Package</h2></div>
+  <p>The SQL layer provides four idempotent scripts plus SQL*Loader control files (<span class="code-inline">sql/loader/*.ctl</span>): (1) <span class="code-inline">01_ddl_star_schema.sql</span> defines all 9 tables, check constraints, and 6 indexes; (2) <span class="code-inline">02_seed_and_load.sql</span> uses safe <span class="code-inline">MERGE INTO</span> upserts and External Tables with <span class="code-inline">LEAST()</span> attendance clamping; (3) <span class="code-inline">03_pkg_student_grading.sql</span> encapsulates grading, risk scoring, autonomous audit logging, and set-based ranking; (4) <span class="code-inline">04_analytical_queries_and_views.sql</span> exposes 5 BI views and 5 analytical queries.</p>
+
+  <h3>5.1 Star-Schema DDL Excerpt (<span class="code-inline">sql/01_ddl_star_schema.sql</span>)</h3>
+  <div class="code">-- =============================================================================
+-- 01_ddl_star_schema.sql
+-- Target RDBMS : Oracle Database 19c / 21c
+-- Project      : Student Performance &amp; Attendance Analytics Warehouse (v2.1)
+-- Author       : Anuj Kumar Yadav (Roll No: 2500320100244)
+-- Repository   : https://github.com/A-25B/HCL_project
+-- Architecture : Enterprise Star Schema (4 Dimensions, 3 Facts, 2 Governance)
+-- =============================================================================
+
+-- Optional safe drop block for clean re-deployment (uncomment if rebuilding)
+-- BEGIN
+--     FOR t IN (SELECT table_name FROM user_tables WHERE table_name IN (
+--         &#x27;FACT_STUDENT_RESULTS&#x27;,&#x27;FACT_SUBJECT_MARKS&#x27;,&#x27;FACT_ATTENDANCE&#x27;,
+--         &#x27;QUARANTINE_RECORDS&#x27;,&#x27;ETL_AUDIT_LOG&#x27;,
+--         &#x27;DIM_GRADE_SCALE&#x27;,&#x27;DIM_EXAM_TERM&#x27;,&#x27;DIM_SUBJECT&#x27;,&#x27;DIM_STUDENT&#x27;)) LOOP
+--         EXECUTE IMMEDIATE &#x27;DROP TABLE &#x27; || t.table_name || &#x27; CASCADE CONSTRAINTS PURGE&#x27;;
+--     END LOOP;
+-- END;
+-- /
+
+-- -----------------------------------------------------------------------------
+-- 1. DIMENSION TABLES
+-- -----------------------------------------------------------------------------
+CREATE TABLE DIM_STUDENT (
+    student_id       VARCHAR2(15)   NOT NULL,
+    student_name     VARCHAR2(100)  NOT NULL,
+    department       VARCHAR2(20)   NOT NULL CHECK (department IN (&#x27;CSE&#x27;,&#x27;ECE&#x27;,&#x27;IT&#x27;)),
+    section          VARCHAR2(5)    NOT NULL CHECK (section IN (&#x27;A&#x27;,&#x27;B&#x27;)),
+    batch_year       VARCHAR2(10)   NOT NULL,
+    faculty_advisor  VARCHAR2(100)  NOT NULL,
+    email            VARCHAR2(150)  UNIQUE,
+    CONSTRAINT pk_dim_student PRIMARY KEY (student_id)
+);
+
+CREATE TABLE DIM_SUBJECT (
+    subject_code     VARCHAR2(15)   NOT NULL,
+    subject_name     VARCHAR2(100)  NOT NULL,
+    max_marks        NUMBER(5,2)    DEFAULT 100 NOT NULL CHECK (max_marks &gt; 0),
+    credits          NUMBER(2)      NOT NULL CHECK (credits BETWEEN 1 AND 6),
+    subject_lead     VARCHAR2(100)  NOT NULL,
+    CONSTRAINT pk_dim_subject PRIMARY KEY (subject_code)
+);
+
+CREATE TABLE DIM_EXAM_TERM (
+    term_id          VARCHAR2(15)   NOT NULL,
+    academic_year    VARCHAR2(15)   NOT NULL,
+    semester         VARCHAR2(15)   NOT NULL,
+    term_start_date  DATE           NOT NULL,
+    term_end_date    DATE           NOT NULL,
+    is_current_term  CHAR(1)        DEFAULT &#x27;N&#x27; NOT NULL CHECK (is_current_term IN (&#x27;Y&#x27;,&#x27;N&#x27;)),
+    CONSTRAINT pk_dim_exam_term PRIMARY KEY (term_id),
+    CONSTRAINT chk_term_dates CHECK (term_end_date &gt; term_start_date)
+);
+
+CREATE TABLE DIM_GRADE_SCALE (
+    grade_code       VARCHAR2(4)    NOT NULL,
+    min_pct          NUMBER(5,2)    NOT NULL CHECK (min_pct BETWEEN 0 AND 100),
+    max_pct          NUMBER(5,2)    NOT NULL CHECK (max_pct BETWEEN 0 AND 100),
+    grade_points     NUMBER(2)      NOT NULL CHECK (grade_points BETWEEN 0 AND 10),
+    description      VARCHAR2(40)   NOT NULL,
+    CONSTRAINT pk_dim_grade_scale PRIMARY KEY (grade_code),
+    CONSTRAINT chk_grade_range CHECK (max_pct &gt;= min_pct)
+... (109 more lines in repository file) ...</div>
+  <div class="pg-ftr"><span>Python ETL &bull; Oracle 19c/21c PL/SQL &bull; SQLite 120/120 Parity &bull; Power BI &amp; Interactive Web BI</span><span>Page 7 of 18</span></div>
+</div>
+
+<!-- ==================== PAGE 8: PL/SQL + VIEWS ==================== -->
+<div class="page">
+  <div class="pg-hdr"><span>STUDENT PERFORMANCE &amp; ATTENDANCE ANALYTICS WAREHOUSE &bull; V2.1</span><span>ANUJ KUMAR YADAV &bull; ROLL NO: 2500320100244</span></div>
+  <h3>5.2 Enterprise PL/SQL Package Excerpt (<span class="code-inline">sql/03_pkg_student_grading.sql</span>)</h3>
+  <div class="code" style="font-size:6.15px">-- =============================================================================
+-- 03_pkg_student_grading.sql
+-- Target RDBMS : Oracle Database 19c / 21c
+-- Author       : Anuj Kumar Yadav (Roll No: 2500320100244)
+-- Purpose      : Enterprise PL/SQL Package with Autonomous Transaction Audit
+--                Logging, Deterministic Grade &amp; Risk Engines, Set-Based Merge,
+--                Tie-Aware Ranking, and Full Exception Handling.
+-- =============================================================================
+
+CREATE OR REPLACE PACKAGE PKG_STUDENT_GRADING AS
+    FUNCTION FN_GET_LETTER_GRADE (
+        p_overall_pct     IN NUMBER,
+        p_absent_cnt      IN NUMBER,
+        p_fail_cnt        IN NUMBER,
+        p_attendance_pct  IN NUMBER,
+        p_att_threshold   IN NUMBER DEFAULT 75.0
+    ) RETURN VARCHAR2 DETERMINISTIC;
+
+    FUNCTION FN_GET_RESULT_STATUS (
+        p_overall_pct     IN NUMBER,
+        p_absent_cnt      IN NUMBER,
+        p_fail_cnt        IN NUMBER,
+        p_attendance_pct  IN NUMBER,
+        p_att_threshold   IN NUMBER DEFAULT 75.0
+    ) RETURN VARCHAR2 DETERMINISTIC;
+
+    FUNCTION FN_RISK_SCORE (
+        p_att_pct         IN NUMBER,
+        p_overall_pct     IN NUMBER,
+        p_absent_cnt      IN NUMBER,
+        p_fail_cnt        IN NUMBER,
+        p_prev_pct        IN NUMBER DEFAULT NULL
+    ) RETURN NUMBER DETERMINISTIC;
+
+    PROCEDURE LOG_AUDIT (
+        p_run_id          IN VARCHAR2,
+        p_stage_name      IN VARCHAR2,
+        p_term_id         IN VARCHAR2,
+        p_source_rows     IN NUMBER,
+        p_processed_rows  IN NUMBER,
+        p_rejected_rows   IN NUMBER,
+        p_status          IN VARCHAR2,
+        p_message         IN VARCHAR2
+    );
+
+    PROCEDURE PROC_CALCULATE_TERM_RESULTS (
+        p_term_id         IN VARCHAR2,
+        p_att_threshold   IN NUMBER DEFAULT 75.0
+    );
+END PKG_STUDENT_GRADING;
+/
+
+CREATE OR REPLACE PACKAGE BODY PKG_STUDENT_GRADING AS
+
+    FUNCTION FN_GET_LETTER_GRADE (
+        p_overall_pct     IN NUMBER,
+        p_absent_cnt      IN NUMBER,
+        p_fail_cnt        IN NUMBER,
+... (200 more lines in repository file) ...</div>
+
+  <h3>5.3 Reporting Views &amp; Window Queries (<span class="code-inline">sql/04_analytical_queries_and_views.sql</span>)</h3>
+  <div class="code" style="font-size:6.15px">-- =============================================================================
+-- 04_analytical_queries_and_views.sql
+-- Target RDBMS : Oracle Database 19c / 21c
+-- Author       : Anuj Kumar Yadav (Roll No: 2500320100244)
+-- Purpose      : 5 BI Reporting Views + 5 Analytical Window-Function Queries
+-- =============================================================================
+
+-- -----------------------------------------------------------------------------
+-- 1. FIVE REPORTING VIEWS
+-- -----------------------------------------------------------------------------
+CREATE OR REPLACE VIEW VW_CLASS_RESULTS AS
+SELECT
+    r.term_id, r.overall_rank, r.overall_dense_rank, r.overall_row_num, r.dept_rank,
+    s.student_id, s.student_name, s.department, s.section,
+    r.total_marks, r.overall_pct, r.attendance_pct, r.attendance_pct_with_ml,
+    r.grade_code, g.grade_points, r.result_status, r.result_status_with_ml,
+    r.ml_recovered_flag, r.risk_score, r.risk_tier
+FROM FACT_STUDENT_RESULTS r
+JOIN DIM_STUDENT s ON s.student_id = r.student_id
+JOIN DIM_GRADE_SCALE g ON g.grade_code = r.grade_code;
+
+CREATE OR REPLACE VIEW VW_DETENTION_ALERT_QUEUE AS
+SELECT
+    s.student_id, s.student_name, s.department, s.section, s.faculty_advisor,
+    a.term_id, a.classes_attended, a.total_classes, a.classes_short,
+    a.medical_leave_approved, a.attendance_pct, a.attendance_pct_with_ml,
+    r.overall_pct, r.result_status, r.result_status_with_ml, r.ml_recovered_flag
+FROM FACT_ATTENDANCE a
+JOIN DIM_STUDENT s ON s.student_id = a.student_id
+JOIN FACT_STUDENT_RESULTS r ON r.student_id = a.student_id AND r.term_id = a.term_id
+WHERE a.attendance_pct &lt; 75.0
+ORDER BY a.attendance_pct ASC, s.student_id ASC;
+
+CREATE OR REPLACE VIEW VW_DEPARTMENT_KPI_SUMMARY AS
+SELECT
+    r.term_id, s.department,
+    COUNT(*) AS total_students,
+    SUM(CASE WHEN r.result_status = &#x27;PASS&#x27; THEN 1 ELSE 0 END) AS pass_cnt,
+    ROUND(100.0 * SUM(CASE WHEN r.result_status = &#x27;PASS&#x27; THEN 1 ELSE 0 END) / COUNT(*), 2) AS eligible_pass_pct,
+    ROUND(100.0 * SUM(CASE WHEN r.result_status_with_ml = &#x27;PASS&#x27; THEN 1 ELSE 0 END) / COUNT(*), 2) AS ml_pass_pct,
+    ROUND(AVG(r.overall_pct), 2) AS avg_score_pct,
+    ROUND(AVG(r.attendance_pct), 2) AS avg_att_pct,
+    SUM(CASE WHEN r.attendance_pct &lt; 75.0 THEN 1 ELSE 0 END) AS low_att_cnt
+FROM FACT_STUDENT_RESULTS r
+JOIN DIM_STUDENT s ON s.student_id = r.student_id
+GROUP BY r.term_id, s.department;
+... (64 more lines in repository file) ...</div>
+
+  <div class="box teal">
+    <h4>Bug-Free Idempotency &amp; SQL*Loader Fixes Applied</h4>
+    (1) Dimension seeds use <span class="code-inline">MERGE INTO</span> so re-running never raises <span class="code-inline">ORA-00001</span>; (2) <span class="code-inline">LEAST(classes_attended, total_classes)</span> is applied uniformly across percentages, flags, and shortfalls; (3) Explicit <span class="code-inline">clean_marks.ctl</span> &amp; <span class="code-inline">clean_attendance.ctl</span> SQL*Loader control files are included in <span class="code-inline">sql/loader/</span>; (4) Set-based <span class="code-inline">WITH</span> CTEs eliminate slow row-by-row cursor loops.
+  </div>
+  <div class="pg-ftr"><span>Python ETL &bull; Oracle 19c/21c PL/SQL &bull; SQLite 120/120 Parity &bull; Power BI &amp; Interactive Web BI</span><span>Page 8 of 18</span></div>
+</div>
+
+<!-- ==================== PAGE 9: LIVE SQL PARITY ==================== -->
+<div class="page">
+  <div class="pg-hdr"><span>STUDENT PERFORMANCE &amp; ATTENDANCE ANALYTICS WAREHOUSE &bull; V2.1</span><span>ANUJ KUMAR YADAV &bull; ROLL NO: 2500320100244</span></div>
+  <div class="sec-title" id="sec6"><span class="sec-num">06</span><h2>Live SQL Execution Verification &amp; 120/120 Parity Proof</h2></div>
+  <p>To prove the relational design and analytical window queries run cleanly without an external Oracle license, <span class="code-inline">python/verify_sql_parity.py</span> builds a foreign-key-enforced <strong>SQLite 3.45.3 mirror</strong> (<span class="code-inline">data/warehouse.db</span>), recomputes every grade, medical-leave status, <span class="code-inline">RANK()</span>, <span class="code-inline">DENSE_RANK()</span>, <span class="code-inline">ROW_NUMBER()</span>, and department rank purely in SQL, and diffs every row against Python ETL output.</p>
+
+  <div class="cards4">
+    <div class="mini-kpi teal"><div class="lbl">FK VIOLATIONS</div><div class="val">0</div><div class="sub">PRAGMA foreign_key_check PASS</div></div>
+    <div class="mini-kpi"><div class="lbl">PYTHON &harr; SQL PARITY</div><div class="val">120 / 120</div><div class="sub">10 fields checked &bull; 0 mismatches</div></div>
+    <div class="mini-kpi amber"><div class="lbl">EXACT RANK TIES</div><div class="val">#1, #3, #5</div><div class="sub">Competition vs Dense Rank verified</div></div>
+    <div class="mini-kpi purple"><div class="lbl">ML RECOVERABLE</div><div class="val">6 Students</div><div class="sub">Pass rate 75.0% &rarr; 80.0% (+5.0 pp)</div></div>
+  </div>
+
+  <div class="term-hdr">TERMINAL &mdash; python3 python/verify_sql_parity.py (Real Captured SQL Query Outputs)</div>
+  <div class="term-body" style="font-size:5.75px;line-height:1.28">=== LIVE SQL WAREHOUSE VERIFICATION (SQLite 3.45.3 Mirror of Oracle 19c Star Schema) ===
+Author                 : Anuj Kumar Yadav (Roll No: 2500320100244)
+Database File          : data/warehouse.db
+Foreign Key Violations : 0 (PASS)
+Python &lt;-&gt; SQL Parity  : 120/120 EXACT MATCH across 10 fields | mismatches=0
+
+--- Q1: TIE-IN-RANK DETECTOR (RANK vs DENSE_RANK vs ROW_NUMBER) ---
+ overall_rank  overall_dense_rank  overall_row_num student_id      student_name department  total_marks  overall_pct  attendance_pct
+            1                   1                1     STU101    Omkar Kulkarni        CSE        468.0         93.6           96.67
+            1                   1                2     STU141     Kunal Agarwal        ECE        468.0         93.6           92.50
+            3                   2                3     STU181 Himanshu Malhotra         IT        450.0         90.0           94.17
+            3                   2                4     STU102      Deepak Yadav        CSE        450.0         90.0           89.17
+            5                   3                5     STU182       Sneha Joshi         IT        436.0         87.2           93.33
+            5                   3                6     STU122       Riya Sharma        CSE        436.0         87.2           88.33
+            7                   4                7     STU130        Swati Bose        CSE        413.0         82.6           87.50
+            8                   5                8     STU210     Kartik Sharma         IT        409.0         81.8           85.83
+            9                   6                9     STU197    Swati Kulkarni         IT        405.0         81.0           81.67
+           10                   7               10     STU204   Farhan Malhotra         IT        403.0         80.6           95.83
+
+--- Q2: DEPARTMENT SUMMARY (TERM 2026-S4) ---
+department  n  pass_cnt  pass_pct  ml_pass_pct  avg_score  avg_att  low_att
+       CSE 40        30      75.0         77.5      70.22    87.27        5
+       ECE 40        29      72.5         80.0      68.51    86.17        5
+        IT 40        31      77.5         82.5      68.78    84.81        4
+
+--- Q3: MEDICAL-LEAVE WHAT-IF RECOVERABLE STUDENTS ---
+student_id    student_name department  classes_attended  medical_leave_approved  raw_att  eff_att  overall_pct             result_status result_status_with_ml
+    STU158   Vikram Chopra        ECE                89                       3    74.17    76.67         74.2 DETAINED (LOW ATTENDANCE)                  PASS
+    STU199     Gaurav Nair         IT                89                       2    74.17    75.83         53.0 DETAINED (LOW ATTENDANCE)                  PASS
+    STU145    Priya Mishra        ECE                88                       2    73.33    75.00         70.0 DETAINED (LOW ATTENDANCE)                  PASS
+    STU163  Aditi Kulkarni        ECE                88                       4    73.33    76.67         78.8 DETAINED (LOW ATTENDANCE)                  PASS
+    STU212 Abhishek Saxena         IT                87                       4    72.50    75.83         77.0 DETAINED (LOW ATTENDANCE)                  PASS
+    STU133     Jahnvi Bose        CSE                86                       4    71.67    75.00         59.8 DETAINED (LOW ATTENDANCE)                  PASS
+
+--- Q4: SUBJECT ANALYTICS (TERM 2026-S4) ---
+subject_code                subject_name  enrolled_count  avg_int  avg_ext  avg_marks  pass_cnt  fail_cnt  absent_cnt  pass_rate_pct
+       CS401 Database Management Systems             120     21.8     51.1      72.86       119         1           0          99.17
+       CS402     Python &amp; Data Analytics             120     21.1     48.9      69.97       116         2           2          96.67
+       CS403           Operating Systems             120     19.4     45.3      64.73       112         6           2          93.33
+       CS404           Computer Networks             120     20.4     47.4      67.83       114         4           2          95.00
+       CS405  Engineering Mathematics IV             120     21.1     49.4      70.45       118         1           1          98.33
+
+--- Q5: TERM-OVER-TERM GROWTH (SEM-3 -&gt; SEM-4 via LAG) ---
+department  sem3_avg_pct  sem4_avg_pct  avg_growth_pp
+       CSE         69.68         70.22           0.55
+       ECE         68.09         68.51           0.41
+        IT         65.97         68.78           2.81</div>
+
+  <h3>6.1 Department Summary Matrix (Term 2026-S4, n = 120)</h3>
+  <table>
+    <thead><tr><th>Dept</th><th>N</th><th>Pass</th><th>Eligible Pass %</th><th>w/ Medical Leave</th><th>Avg Score %</th><th>Sem-3&rarr;4</th><th>Avg Att %</th><th>&lt;75% Att</th></tr></thead>
+    <tbody><tr><td><strong>CSE</strong></td><td>40</td><td>30</td><td><strong>75.0%</strong></td><td class="txt-teal"><strong>77.5% (+1)</strong></td><td>70.22%</td><td>+0.55 pp</td><td>87.27%</td><td>5</td></tr><tr><td><strong>ECE</strong></td><td>40</td><td>29</td><td><strong>72.5%</strong></td><td class="txt-teal"><strong>80.0% (+3)</strong></td><td>68.51%</td><td>+0.42 pp</td><td>86.17%</td><td>5</td></tr><tr><td><strong>IT</strong></td><td>40</td><td>31</td><td><strong>77.5%</strong></td><td class="txt-teal"><strong>82.5% (+2)</strong></td><td>68.78%</td><td>+2.81 pp</td><td>84.81%</td><td>4</td></tr></tbody>
+  </table>
+
+  <h3>6.2 Subject-Wise Internal / External Breakdown &amp; Bottleneck Analysis (n = 120 / Subject)</h3>
+  <table>
+    <thead><tr><th>Code</th><th>Subject Name</th><th>Internal /30</th><th>External /70</th><th>Avg Total</th><th>Pass</th><th>Fail</th><th>Absent</th><th>Pass Rate %</th></tr></thead>
+    <tbody><tr><td><strong>CS401</strong></td><td>Database Management Systems</td><td>21.8</td><td>51.1</td><td><strong>72.86</strong></td><td>119</td><td>1</td><td>0</td><td><strong>99.17%</strong></td></tr><tr><td><strong>CS402</strong></td><td>Python &amp; Data Analytics</td><td>21.1</td><td>48.9</td><td><strong>69.97</strong></td><td>116</td><td>2</td><td>2</td><td><strong>96.67%</strong></td></tr><tr class="row-warn"><td><strong>CS403</strong></td><td>Operating Systems</td><td>19.4</td><td>45.3</td><td><strong>64.73</strong></td><td>112</td><td>6</td><td>2</td><td><strong>93.33%</strong></td></tr><tr><td><strong>CS404</strong></td><td>Computer Networks</td><td>20.4</td><td>47.4</td><td><strong>67.83</strong></td><td>114</td><td>4</td><td>2</td><td><strong>95.00%</strong></td></tr><tr><td><strong>CS405</strong></td><td>Engineering Mathematics IV</td><td>21.1</td><td>49.4</td><td><strong>70.45</strong></td><td>118</td><td>1</td><td>1</td><td><strong>98.33%</strong></td></tr></tbody>
+  </table>
+  <div class="pg-ftr"><span>Python ETL &bull; Oracle 19c/21c PL/SQL &bull; SQLite 120/120 Parity &bull; Power BI &amp; Interactive Web BI</span><span>Page 9 of 18</span></div>
+</div>
+
+<!-- ==================== PAGE 10: 25 HAND-CHECK & LOW-ATT QUEUE ==================== -->
+<div class="page">
+  <div class="pg-hdr"><span>STUDENT PERFORMANCE &amp; ATTENDANCE ANALYTICS WAREHOUSE &bull; V2.1</span><span>ANUJ KUMAR YADAV &bull; ROLL NO: 2500320100244</span></div>
+  <div class="sec-title" id="sec7"><span class="sec-num">07</span><h2>25-Student Hand-Check Audit &amp; Low-Attendance Queue</h2></div>
+  <p>Every critical edge case was independently recalculated and audited against system output: Rank #1/#3/#5 ties, 80% &amp; 40% exact boundaries, all 7 absent tokens (<span class="code-inline">AB, ABSENT, BLANK, -1, NA, N/A, A</span>), detained high-scorers, ML recoveries, single-subject fail, dual fail, and sanitized outliers. Result: <strong>25 / 25 (100%) exact match</strong>.</p>
+
+  <table class="tight">
+    <thead><tr><th>ID</th><th>Student</th><th>Dept</th><th>Edge Case</th><th>Raw 5-Subj Marks</th><th>Tot</th><th>Score%</th><th>Att%</th><th>H/Sys</th><th>Status</th><th>Rank</th><th>Audit</th></tr></thead>
+    <tbody><tr><td><strong>STU101</strong></td><td>Omkar Kulkarni</td><td>CSE</td><td><span class='edge-tag'>Rank #1 Tie</span></td><td class='mono sm'>95, 94, 92, 93, 94</td><td><strong>468</strong></td><td>93.60%</td><td>96.67%</td><td><strong>A+ / A+</strong></td><td><span class="pill p-pass">PASS</span></td><td class='mono'>#1 (D#1)</td><td><span class='pill p-pass'>MATCH</span></td></tr><tr><td><strong>STU141</strong></td><td>Kunal Agarwal</td><td>ECE</td><td><span class='edge-tag'>Rank #1 Tie</span></td><td class='mono sm'>93, 95, 92, 94, 94</td><td><strong>468</strong></td><td>93.60%</td><td>92.50%</td><td><strong>A+ / A+</strong></td><td><span class="pill p-pass">PASS</span></td><td class='mono'>#1 (D#1)</td><td><span class='pill p-pass'>MATCH</span></td></tr><tr><td><strong>STU181</strong></td><td>Himanshu Malhotra</td><td>IT</td><td><span class='edge-tag'>Rank #3 Tie</span></td><td class='mono sm'>91, 90, 88, 91, 90</td><td><strong>450</strong></td><td>90.00%</td><td>94.17%</td><td><strong>A+ / A+</strong></td><td><span class="pill p-pass">PASS</span></td><td class='mono'>#3 (D#2)</td><td><span class='pill p-pass'>MATCH</span></td></tr><tr><td><strong>STU102</strong></td><td>Deepak Yadav</td><td>CSE</td><td><span class='edge-tag'>Rank #3 Tie</span></td><td class='mono sm'>90, 89, 89, 90, 92</td><td><strong>450</strong></td><td>90.00%</td><td>89.17%</td><td><strong>A+ / A+</strong></td><td><span class="pill p-pass">PASS</span></td><td class='mono'>#3 (D#2)</td><td><span class='pill p-pass'>MATCH</span></td></tr><tr><td><strong>STU182</strong></td><td>Sneha Joshi</td><td>IT</td><td><span class='edge-tag'>Rank #5 Tie</span></td><td class='mono sm'>88, 87, 86, 87, 88</td><td><strong>436</strong></td><td>87.20%</td><td>93.33%</td><td><strong>A / A</strong></td><td><span class="pill p-pass">PASS</span></td><td class='mono'>#5 (D#3)</td><td><span class='pill p-pass'>MATCH</span></td></tr><tr><td><strong>STU122</strong></td><td>Riya Sharma</td><td>CSE</td><td><span class='edge-tag'>Rank #5 Tie</span></td><td class='mono sm'>87, 88, 86, 89, 86</td><td><strong>436</strong></td><td>87.20%</td><td>88.33%</td><td><strong>A / A</strong></td><td><span class="pill p-pass">PASS</span></td><td class='mono'>#5 (D#3)</td><td><span class='pill p-pass'>MATCH</span></td></tr><tr><td><strong>STU110</strong></td><td>Dev Sharma</td><td>CSE</td><td><span class='edge-tag'>80% Boundary</span></td><td class='mono sm'>80, 80, 80, 80, 80</td><td><strong>400</strong></td><td>80.00%</td><td>90.83%</td><td><strong>A / A</strong></td><td><span class="pill p-pass">PASS</span></td><td class='mono'>#14 (D#10)</td><td><span class='pill p-pass'>MATCH</span></td></tr><tr><td><strong>STU109</strong></td><td>Ira Mehta</td><td>CSE</td><td><span class='edge-tag'>40% Boundary</span></td><td class='mono sm'>40, 40, 40, 40, 40</td><td><strong>200</strong></td><td>40.00%</td><td>84.17%</td><td><strong>D / D</strong></td><td><span class="pill p-pass">PASS</span></td><td class='mono'>#90 (D#70)</td><td><span class='pill p-pass'>MATCH</span></td></tr><tr><td><strong>STU106</strong></td><td>Kiara Mishra</td><td>CSE</td><td><span class='edge-tag'>Token: AB</span></td><td class='mono sm'>78, AB, 74, 72, 76</td><td><strong>300</strong></td><td>60.00%</td><td>86.67%</td><td><strong>F / F</strong></td><td><span class="pill p-abs">FAIL (ABSENT)</span></td><td class='mono'>—</td><td><span class='pill p-pass'>MATCH</span></td></tr><tr><td><strong>STU115</strong></td><td>Sai Patel</td><td>CSE</td><td><span class='edge-tag'>Token: ABSENT</span></td><td class='mono sm'>66, 69, ABSENT, 71, 63</td><td><strong>269</strong></td><td>53.80%</td><td>95.83%</td><td><strong>F / F</strong></td><td><span class="pill p-abs">FAIL (ABSENT)</span></td><td class='mono'>—</td><td><span class='pill p-pass'>MATCH</span></td></tr><tr><td><strong>STU128</strong></td><td>Ananya Bhat</td><td>CSE</td><td><span class='edge-tag'>Token: BLANK</span></td><td class='mono sm'>81, 78, 79, BLANK, 76</td><td><strong>314</strong></td><td>62.80%</td><td>77.50%</td><td><strong>F / F</strong></td><td><span class="pill p-abs">FAIL (ABSENT)</span></td><td class='mono'>—</td><td><span class='pill p-pass'>MATCH</span></td></tr><tr><td><strong>STU149</strong></td><td>Ira Malhotra</td><td>ECE</td><td><span class='edge-tag'>Token: -1</span></td><td class='mono sm'>55, 60, 52, 56, -1</td><td><strong>223</strong></td><td>44.60%</td><td>93.33%</td><td><strong>F / F</strong></td><td><span class="pill p-abs">FAIL (ABSENT)</span></td><td class='mono'>—</td><td><span class='pill p-pass'>MATCH</span></td></tr><tr><td><strong>STU168</strong></td><td>Sneha Sharma</td><td>ECE</td><td><span class='edge-tag'>Token: NA</span></td><td class='mono sm'>73, NA, 68, 69, 75</td><td><strong>285</strong></td><td>57.00%</td><td>85.00%</td><td><strong>F / F</strong></td><td><span class="pill p-abs">FAIL (ABSENT)</span></td><td class='mono'>—</td><td><span class='pill p-pass'>MATCH</span></td></tr><tr><td><strong>STU191</strong></td><td>Akash Reddy</td><td>IT</td><td><span class='edge-tag'>Token: N/A</span></td><td class='mono sm'>67, 64, N/A, 65, 66</td><td><strong>262</strong></td><td>52.40%</td><td>81.67%</td><td><strong>F / F</strong></td><td><span class="pill p-abs">FAIL (ABSENT)</span></td><td class='mono'>—</td><td><span class='pill p-pass'>MATCH</span></td></tr><tr><td><strong>STU203</strong></td><td>Krishna Pandey</td><td>IT</td><td><span class='edge-tag'>Token: A</span></td><td class='mono sm'>64, 61, 63, A, 65</td><td><strong>253</strong></td><td>50.60%</td><td>89.17%</td><td><strong>F / F</strong></td><td><span class="pill p-abs">FAIL (ABSENT)</span></td><td class='mono'>—</td><td><span class='pill p-pass'>MATCH</span></td></tr><tr><td><strong>STU104</strong></td><td>Kartik Patel</td><td>CSE</td><td><span class='edge-tag'>Detained 85%</span></td><td class='mono sm'>86, 85, 84, 88, 83</td><td><strong>426</strong></td><td>85.20%</td><td>69.17%</td><td><strong>F / F</strong></td><td><span class="pill p-det">DETAINED (&lt;75%)</span></td><td class='mono'>—</td><td><span class='pill p-pass'>MATCH</span></td></tr><tr><td><strong>STU108</strong></td><td>Ira Agarwal</td><td>CSE</td><td><span class='edge-tag'>Detained 81%</span></td><td class='mono sm'>83, 81, 80, 82, 84</td><td><strong>410</strong></td><td>82.00%</td><td>65.00%</td><td><strong>F / F</strong></td><td><span class="pill p-det">DETAINED (&lt;75%)</span></td><td class='mono'>—</td><td><span class='pill p-pass'>MATCH</span></td></tr><tr><td><strong>STU158</strong></td><td>Vikram Chopra</td><td>ECE</td><td><span class='edge-tag'>Borderline+ML</span></td><td class='mono sm'>75, 72, 78, 76, 70</td><td><strong>371</strong></td><td>74.20%</td><td>74.17%</td><td><strong>F / F</strong></td><td><span class="pill p-det">DETAINED (&lt;75%)</span></td><td class='mono'>—</td><td><span class='pill p-pass'>MATCH</span></td></tr><tr><td><strong>STU163</strong></td><td>Aditi Kulkarni</td><td>ECE</td><td><span class='edge-tag'>Borderline+ML</span></td><td class='mono sm'>79, 81, 77, 78, 79</td><td><strong>394</strong></td><td>78.80%</td><td>73.33%</td><td><strong>F / F</strong></td><td><span class="pill p-det">DETAINED (&lt;75%)</span></td><td class='mono'>—</td><td><span class='pill p-pass'>MATCH</span></td></tr><tr><td><strong>STU212</strong></td><td>Abhishek Saxena</td><td>IT</td><td><span class='edge-tag'>Borderline+ML</span></td><td class='mono sm'>78, 77, 75, 79, 76</td><td><strong>385</strong></td><td>77.00%</td><td>72.50%</td><td><strong>F / F</strong></td><td><span class="pill p-det">DETAINED (&lt;75%)</span></td><td class='mono'>—</td><td><span class='pill p-pass'>MATCH</span></td></tr><tr><td><strong>STU178</strong></td><td>Siddharth Chopra</td><td>ECE</td><td><span class='edge-tag'>Lowest Att</span></td><td class='mono sm'>85, 86, 74, 73, 84</td><td><strong>402</strong></td><td>80.40%</td><td>58.33%</td><td><strong>F / F</strong></td><td><span class="pill p-det">DETAINED (&lt;75%)</span></td><td class='mono'>—</td><td><span class='pill p-pass'>MATCH</span></td></tr><tr><td><strong>STU113</strong></td><td>Neha Kapoor</td><td>CSE</td><td><span class='edge-tag'>1-Subj Fail</span></td><td class='mono sm'>66, 63, 33, 59, 62</td><td><strong>283</strong></td><td>56.60%</td><td>90.00%</td><td><strong>F / F</strong></td><td><span class="pill p-fail">FAIL</span></td><td class='mono'>—</td><td><span class='pill p-pass'>MATCH</span></td></tr><tr><td><strong>STU126</strong></td><td>Saanvi Pandey</td><td>CSE</td><td><span class='edge-tag'>Dual Fail</span></td><td class='mono sm'>36, 32, 26, 30, 31</td><td><strong>155</strong></td><td>31.00%</td><td>70.00%</td><td><strong>F / F</strong></td><td><span class="pill p-fail">FAIL</span></td><td class='mono'>—</td><td><span class='pill p-pass'>MATCH</span></td></tr><tr><td><strong>STU120</strong></td><td>Sai Mishra</td><td>CSE</td><td><span class='edge-tag'>Att 124→120</span></td><td class='mono sm'>66, 63, 64, 73, 67</td><td><strong>333</strong></td><td>66.60%</td><td>100.00%</td><td><strong>B / B</strong></td><td><span class="pill p-pass">PASS</span></td><td class='mono'>#67 (D#48)</td><td><span class='pill p-pass'>MATCH</span></td></tr><tr><td><strong>STU131</strong></td><td>Rohan Mishra</td><td>CSE</td><td><span class='edge-tag'>Mark 108→100</span></td><td class='mono sm'>52, 65, 108, 59, 54</td><td><strong>330</strong></td><td>66.00%</td><td>78.33%</td><td><strong>B / B</strong></td><td><span class="pill p-pass">PASS</span></td><td class='mono'>#68 (D#49)</td><td><span class='pill p-pass'>MATCH</span></td></tr></tbody>
+  </table>
+
+  <h3>7.2 Complete Low-Attendance Detention Alert Queue (&lt;75.0% &mdash; All 14 Students)</h3>
+  <p style="font-size:7.6px">Of 14 students below 75% attendance, <strong>13</strong> passed all subjects academically (detained solely on attendance) and <strong>1 (STU126)</strong> failed both academically and on attendance. Applying approved medical leaves rescues <strong>6 students</strong> immediately.</p>
+  <table class="tight">
+    <thead><tr><th>ID</th><th>Student</th><th>Dept-Sec</th><th>Attended</th><th>Raw Att%</th><th>Short</th><th>Med Leave</th><th>Eff Att%</th><th>Marks%</th><th>Current Status</th><th>ML Impact</th></tr></thead>
+    <tbody><tr><td><strong>STU178</strong></td><td>Siddharth Chopra</td><td>ECE-B</td><td>70/120</td><td class='txt-red'><strong>58.33%</strong></td><td>20 cls</td><td>0 cls</td><td><strong>58.33%</strong></td><td>80.4%</td><td><span class="pill p-det">DETAINED (&lt;75%)</span></td><td><span class="muted">No</span></td></tr><tr><td><strong>STU119</strong></td><td>Ayaan Patel</td><td>CSE-A</td><td>73/120</td><td class='txt-red'><strong>60.83%</strong></td><td>17 cls</td><td>0 cls</td><td><strong>60.83%</strong></td><td>71.8%</td><td><span class="pill p-det">DETAINED (&lt;75%)</span></td><td><span class="muted">No</span></td></tr><tr><td><strong>STU196</strong></td><td>Ishaan Bansal</td><td>IT-A</td><td>76/120</td><td class='txt-red'><strong>63.33%</strong></td><td>14 cls</td><td>4 cls</td><td><strong>66.67%</strong></td><td>77.0%</td><td><span class="pill p-det">DETAINED (&lt;75%)</span></td><td><span class="muted">No</span></td></tr><tr><td><strong>STU108</strong></td><td>Ira Agarwal</td><td>CSE-A</td><td>78/120</td><td class='txt-red'><strong>65.00%</strong></td><td>12 cls</td><td>2 cls</td><td><strong>66.67%</strong></td><td>82.0%</td><td><span class="pill p-det">DETAINED (&lt;75%)</span></td><td><span class="muted">No</span></td></tr><tr><td><strong>STU205</strong></td><td>Riya Rao</td><td>IT-B</td><td>81/120</td><td class='txt-red'><strong>67.50%</strong></td><td>9 cls</td><td>2 cls</td><td><strong>69.17%</strong></td><td>60.8%</td><td><span class="pill p-det">DETAINED (&lt;75%)</span></td><td><span class="muted">No</span></td></tr><tr><td><strong>STU104</strong></td><td>Kartik Patel</td><td>CSE-A</td><td>83/120</td><td class='txt-red'><strong>69.17%</strong></td><td>7 cls</td><td>0 cls</td><td><strong>69.17%</strong></td><td>85.2%</td><td><span class="pill p-det">DETAINED (&lt;75%)</span></td><td><span class="muted">No</span></td></tr><tr><td><strong>STU126</strong></td><td>Saanvi Pandey</td><td>CSE-B</td><td>84/120</td><td class='txt-red'><strong>70.00%</strong></td><td>6 cls</td><td>0 cls</td><td><strong>70.00%</strong></td><td>31.0%</td><td><span class="pill p-fail">FAIL</span></td><td><span class="muted">No</span></td></tr><tr><td><strong>STU166</strong></td><td>Vikram Bose</td><td>ECE-B</td><td>85/120</td><td class='txt-red'><strong>70.83%</strong></td><td>5 cls</td><td>0 cls</td><td><strong>70.83%</strong></td><td>49.0%</td><td><span class="pill p-det">DETAINED (&lt;75%)</span></td><td><span class="muted">No</span></td></tr><tr><td><strong>STU133</strong></td><td>Jahnvi Bose</td><td>CSE-B</td><td>86/120</td><td class='txt-red'><strong>71.67%</strong></td><td>4 cls</td><td>4 cls</td><td><strong>75.00%</strong></td><td>59.8%</td><td><span class="pill p-det">DETAINED (&lt;75%)</span></td><td><span class="pill p-pass">RECOVERED</span></td></tr><tr><td><strong>STU212</strong></td><td>Abhishek Saxena</td><td>IT-B</td><td>87/120</td><td class='txt-red'><strong>72.50%</strong></td><td>3 cls</td><td>4 cls</td><td><strong>75.83%</strong></td><td>77.0%</td><td><span class="pill p-det">DETAINED (&lt;75%)</span></td><td><span class="pill p-pass">RECOVERED</span></td></tr><tr><td><strong>STU145</strong></td><td>Priya Mishra</td><td>ECE-A</td><td>88/120</td><td class='txt-red'><strong>73.33%</strong></td><td>2 cls</td><td>2 cls</td><td><strong>75.00%</strong></td><td>70.0%</td><td><span class="pill p-det">DETAINED (&lt;75%)</span></td><td><span class="pill p-pass">RECOVERED</span></td></tr><tr><td><strong>STU163</strong></td><td>Aditi Kulkarni</td><td>ECE-B</td><td>88/120</td><td class='txt-red'><strong>73.33%</strong></td><td>2 cls</td><td>4 cls</td><td><strong>76.67%</strong></td><td>78.8%</td><td><span class="pill p-det">DETAINED (&lt;75%)</span></td><td><span class="pill p-pass">RECOVERED</span></td></tr><tr><td><strong>STU158</strong></td><td>Vikram Chopra</td><td>ECE-A</td><td>89/120</td><td class='txt-red'><strong>74.17%</strong></td><td>1 cls</td><td>3 cls</td><td><strong>76.67%</strong></td><td>74.2%</td><td><span class="pill p-det">DETAINED (&lt;75%)</span></td><td><span class="pill p-pass">RECOVERED</span></td></tr><tr><td><strong>STU199</strong></td><td>Gaurav Nair</td><td>IT-A</td><td>89/120</td><td class='txt-red'><strong>74.17%</strong></td><td>1 cls</td><td>2 cls</td><td><strong>75.83%</strong></td><td>53.0%</td><td><span class="pill p-det">DETAINED (&lt;75%)</span></td><td><span class="pill p-pass">RECOVERED</span></td></tr></tbody>
+  </table>
+  <div class="pg-ftr"><span>Python ETL &bull; Oracle 19c/21c PL/SQL &bull; SQLite 120/120 Parity &bull; Power BI &amp; Interactive Web BI</span><span>Page 10 of 18</span></div>
+</div>
+
+<!-- ==================== PAGE 11: STATS & FIGS 3-4 ==================== -->
+<div class="page">
+  <div class="pg-hdr"><span>STUDENT PERFORMANCE &amp; ATTENDANCE ANALYTICS WAREHOUSE &bull; V2.1</span><span>ANUJ KUMAR YADAV &bull; ROLL NO: 2500320100244</span></div>
+  <div class="sec-title" id="sec8"><span class="sec-num">08</span><h2>Statistical Analysis, Effect Sizes &amp; What-If Simulation</h2></div>
+  <p>Using <span class="code-inline">scipy.stats</span>, we rigorously test relationships rather than relying on visual intuition alone. Every test reports its statistic, <strong>effect size</strong>, <strong>p-value</strong>, and plain-English conclusion (enhanced in v2.1 with 95% confidence interval and Cohen&rsquo;s <em>d</em> / &eta;&sup2;).</p>
+
+  <table class="tight">
+    <thead><tr><th>Statistical Hypothesis Test</th><th>Statistic &amp; Effect Size</th><th>p-Value</th><th>Result (&alpha;=0.05)</th><th>Plain-English Interpretation</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Pearson Correlation</strong> (Att % vs Marks %)</td><td class="mono">r = 0.0894 (R&sup2;=0.008)<br>95% CI [-0.091, 0.264]</td><td>0.3315</td><td><span class="pill p-det">WEAK / FLAT</span></td><td>+10% att &approx; +1.17 pts; high-scoring detainees (STU104, STU108) flatten linear r</td></tr>
+      <tr><td><strong>One-Way ANOVA</strong> (CSE vs ECE vs IT)</td><td class="mono">F = 0.2520 (&eta;&sup2;=0.0043)</td><td>0.7777</td><td><span class="pill p-pass">NOT SIG.</span></td><td>Consistent dept means (68.5%&ndash;70.2%); no structural imbalance</td></tr>
+      <tr><td><strong>Welch t-Test</strong> (Section A vs B parity)</td><td class="mono">t = -0.8171 (d=-0.149)</td><td>0.4156</td><td><span class="pill p-pass">PARITY OK</span></td><td>Zero significant grading or allocation bias between Sec A &amp; B</td></tr>
+      <tr><td><strong>Paired t-Test</strong> (Sem-3 &rarr; Sem-4 Growth)</td><td class="mono">t = 1.2412 (d<sub>z</sub>=0.113)</td><td>0.2170</td><td><span class="pill sev-low">UPWARD TREND</span></td><td>Cohort rose 67.91% &rarr; 69.17% (+1.26 pp; IT led +2.81 pp)</td></tr>
+    </tbody>
+  </table>
+
+  <div class="fig"><img src="charts/fig3_dept_and_growth.png"><div class="fig-cap">Figure 3: Department-wise eligible pass rate, medical-leave recovery boost, average score, and longitudinal Sem-3 &rarr; Sem-4 slope growth.</div></div>
+  <div class="fig"><img src="charts/fig4_grades_and_eligibility.png"><div class="fig-cap">Figure 4: Final grade distribution and result eligibility breakdown across all 120 students (Term 2026-S4).</div></div>
+  <div class="pg-ftr"><span>Python ETL &bull; Oracle 19c/21c PL/SQL &bull; SQLite 120/120 Parity &bull; Power BI &amp; Interactive Web BI</span><span>Page 11 of 18</span></div>
+</div>
+
+<!-- ==================== PAGE 12: FIGS 5-7 ==================== -->
+<div class="page">
+  <div class="pg-hdr"><span>STUDENT PERFORMANCE &amp; ATTENDANCE ANALYTICS WAREHOUSE &bull; V2.1</span><span>ANUJ KUMAR YADAV &bull; ROLL NO: 2500320100244</span></div>
+  <div class="fig"><img src="charts/fig5_attendance_quadrant.png"><div class="fig-cap">Figure 5: Attendance Compliance vs. Overall Marks Quadrant with OLS regression line (r=0.09, R&sup2;=0.008), detained zone highlight, and key annotated edge cases.</div></div>
+  <div class="fig"><img src="charts/fig6_subject_breakdown_corr.png"><div class="fig-cap">Figure 6: Subject score decomposition into Internal (/30) &amp; External (/70) alongside 5&times;5 inter-subject correlation matrix (CS403 Operating Systems is the primary bottleneck).</div></div>
+  <div class="fig"><img src="charts/fig7_waterfall_whatif.png"><div class="fig-cap">Figure 7: Pass-to-detention waterfall highlighting 6 recoverable medical-leave students, paired with What-If attendance threshold sensitivity curve (60%&ndash;85%).</div></div>
+  <div class="pg-ftr"><span>Python ETL &bull; Oracle 19c/21c PL/SQL &bull; SQLite 120/120 Parity &bull; Power BI &amp; Interactive Web BI</span><span>Page 12 of 18</span></div>
+</div>
+
+<!-- ==================== PAGE 13: FIGS 8-9 ==================== -->
+<div class="page">
+  <div class="pg-hdr"><span>STUDENT PERFORMANCE &amp; ATTENDANCE ANALYTICS WAREHOUSE &bull; V2.1</span><span>ANUJ KUMAR YADAV &bull; ROLL NO: 2500320100244</span></div>
+  <div class="fig"><img src="charts/fig8_top10_leaderboard.png"><div class="fig-cap">Figure 8: Top 10 Merit Leaderboard illustrating Competition RANK() vs DENSE_RANK() tie handling at #1 (468/500), #3 (450/500), and #5 (436/500).</div></div>
+  <div class="fig"><img src="charts/fig9_risk_and_parity.png"><div class="fig-cap">Figure 9: Composite early-warning risk score distribution (LOW / MEDIUM / HIGH counseling tiers) and Section A vs Section B score parity boxplot.</div></div>
+
+  <div class="box" style="margin-top:8px">
+    <h4>Early-Warning Composite Risk Index Formula (Implemented identically in Python &amp; Oracle PL/SQL)</h4>
+    <p class="mono" style="margin:3px 0;font-size:7.6px">Risk = 0.40 &times; AttendanceGap + 0.35 &times; AcademicGap + 0.15 &times; FailAbsentPenalty + 0.10 &times; TermDeclinePenalty  (bounded 0&ndash;100)</p>
+    Any student with <span class="code-inline">score &ge; 55</span>, <span class="code-inline">attendance &lt; 75%</span>, or any subject fail/absent is flagged <strong>HIGH</strong> for immediate advisor intervention. Current cohort breakdown: <strong>89 LOW</strong>, <strong>1 MEDIUM</strong>, <strong>30 HIGH</strong>.
+  </div>
+  <div class="pg-ftr"><span>Python ETL &bull; Oracle 19c/21c PL/SQL &bull; SQLite 120/120 Parity &bull; Power BI &amp; Interactive Web BI</span><span>Page 13 of 18</span></div>
+</div>
+
+<!-- ==================== PAGE 14: POWER BI & DAX ==================== -->
+<div class="page">
+  <div class="pg-hdr"><span>STUDENT PERFORMANCE &amp; ATTENDANCE ANALYTICS WAREHOUSE &bull; V2.1</span><span>ANUJ KUMAR YADAV &bull; ROLL NO: 2500320100244</span></div>
+  <div class="sec-title" id="sec9"><span class="sec-num">09</span><h2>Power BI Executive Dashboard, 22 DAX &amp; Web BI</h2></div>
+  <p>The Power BI suite (<span class="code-inline">powerbi/</span>) delivers an importable corporate JSON theme (<span class="code-inline">theme_hcl_executive.json</span>), a <strong>22-measure DAX library</strong> (<span class="code-inline">dax_measures.dax</span>), and Star-Schema guidance (<span class="code-inline">MODEL_RELATIONSHIPS.md</span>). For zero-install exploration, an offline <strong>Interactive HTML5/SVG Dashboard</strong> (<span class="code-inline">dashboard/index.html</span>) ships inside the repo with live slicers, What-If slider (60%&ndash;85%), medical-leave toggle, clickable scatter drill-down modal, and CSV export.</p>
+
+  <div class="fig"><img src="charts/fig10_powerbi_canvas.png"><div class="fig-cap">Figure 10: Power BI Executive Overview Canvas rendered directly from verified 2026-S4 metrics, displaying KPI cards, Dept chart, Attendance quadrant, CS403 bottleneck, and DAX RANKX Top-5.</div></div>
+
+  <h3>9.1 Core DAX Measures Library Excerpt (<span class="code-inline">powerbi/dax_measures.dax</span> &mdash; 22 Total Measures)</h3>
+  <div class="code" style="font-size:6.1px;column-count:2;column-gap:12px">// ============================================================================
+// Student Performance &amp; Attendance Dashboard (v2.1) — Enterprise DAX Library
+// Author     : Anuj Kumar Yadav (Roll No: 2500320100244)
+// Repository : https://github.com/A-25B/HCL_project
+// Total      : 22 Production Measures
+// Import Target Tables:
+//   - student_summary_results (Current Term 2026-S4 Fact)
+//   - student_results_all_terms (Multi-Term Fact: 2025-S3 &amp; 2026-S4)
+//   - merged_subject_performance (Subject Grain Fact: 1,200 rows)
+//   - low_attendance_list (Detention Queue)
+//   - dim_student (1:* on student_id)
+//   - dim_subject (1:* on subject_code)
+//   - ThresholdParam (What-If Parameter: 60 to 85 step 1, default 75)
+// ============================================================================
+
+// ---------- 1. CORE KPI MEASURES ----------
+Total Students =
+DISTINCTCOUNT(student_summary_results[student_id])
+
+Passed Students =
+CALCULATE(
+    COUNTROWS(student_summary_results),
+    student_summary_results[result_status] = &quot;PASS&quot;
+)
+
+Eligible Pass Rate % =
+DIVIDE([Passed Students], [Total Students], 0)
+
+Academic Pass Rate % =
+DIVIDE(
+    CALCULATE(
+        COUNTROWS(student_summary_results),
+        student_summary_results[absent_subjects] = 0,
+        student_summary_results[failed_subjects] = 0,
+        student_summary_results[overall_pct] &gt;= 40
+    ),
+    [Total Students], 0
+)
+
+Detention Gap (pp) =
+([Academic Pass Rate %] - [Eligible Pass Rate %]) * 100
+
+Avg Overall Score % =
+AVERAGE(student_summary_results[overall_pct])
+
+Avg Attendance % =
+AVERAGE(student_summary_results[attendance_pct])
+
+Avg GPA (10-Pt Scale) =
+AVERAGE(student_summary_results[grade_points])
+
+// ---------- 2. ATTENDANCE &amp; DETENTION ALERTS ----------
+Low Attendance Count (&lt;75%) =
+CALCULATE(
+    COUNTROWS(student_summary_results),
+    student_summary_results[attendance_pct] &lt; 75
+)
+
+Detained Despite Passing Marks =
+CALCULATE(
+    COUNTROWS(student_summary_results),
+    student_summary_results[result_status] = &quot;DETAINED (LOW ATTENDANCE)&quot;
+... (87 more lines in repository file) ...</div>
+  <div class="pg-ftr"><span>Python ETL &bull; Oracle 19c/21c PL/SQL &bull; SQLite 120/120 Parity &bull; Power BI &amp; Interactive Web BI</span><span>Page 14 of 18</span></div>
+</div>
+
+<!-- ==================== PAGE 15: INSIGHTS, LIMITATIONS, DEPLOYMENT ==================== -->
+<div class="page">
+  <div class="pg-hdr"><span>STUDENT PERFORMANCE &amp; ATTENDANCE ANALYTICS WAREHOUSE &bull; V2.1</span><span>ANUJ KUMAR YADAV &bull; ROLL NO: 2500320100244</span></div>
+  <div class="sec-title" id="sec10"><span class="sec-num">10</span><h2>Strategic Insights, 30-60-90 Plan &amp; Limitations</h2></div>
+  <div class="cards2">
+    <div class="box"><h4>1. 10.8 pp Detention Gap</h4>While 103/120 (85.8%) passed all 5 subjects academically, only 90 (75.0%) cleared eligibility. 13 capable students (including STU104 at 85.2% and STU108 at 82.0%) were detained solely on attendance.</div>
+    <div class="box teal"><h4>2. Immediate +5.0 pp Recovery Opportunity</h4>Crediting documented medical leaves lifts <strong>6 borderline students</strong> (STU158, STU199, STU145, STU163, STU212, STU133) across 75%, raising eligible pass rate from <strong>75.0% &rarr; 80.0%</strong> immediately.</div>
+    <div class="box amber"><h4>3. Subject Bottleneck: CS403 Operating Systems</h4>CS403 posted the lowest average (<strong>64.73</strong>) and highest failure/absent load (6 fails + 2 absents = <strong>93.33% pass</strong>), trailing CS401 DBMS (<strong>72.86, 99.17%</strong>) by 8.1 marks.</div>
+    <div class="box red"><h4>4. Attendance&ndash;Score Nuance (r=0.09, p=0.332)</h4>Flat linear correlation occurs because high-scoring detainees (STU104, STU108, STU178) sit below 75% &mdash; proving attendance policy must pair with early advisor outreach, not blind penalties.</div>
+  </div>
+
+  <h3>10.1 Faculty &amp; HOD 30-60-90 Day Remediation Roadmap</h3>
+  <table class="tight">
+    <thead><tr><th>Horizon</th><th>Priority Action</th><th>Target Cohort</th><th>Owner</th><th>Success KPI</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Days 1&ndash;30</strong></td><td>Fast-track HOD verification of medical leaves; trigger SMS/email alerts at &lt;80% mid-sem attendance.</td><td>6 ML-recoverable + 14 &lt;75%</td><td>HOD &amp; Academic Cell</td><td>+5.0 pp pass recovery (75.0%&rarr;80.0%)</td></tr>
+      <tr><td><strong>Days 31&ndash;60</strong></td><td>Launch weekly CS403 Operating Systems remedial lab clinics &amp; peer mentoring led by Rank #1&ndash;#10 toppers.</td><td>CS403 &lt;50 &amp; HIGH risk</td><td>Dr. Sanjay Kulkarni</td><td>CS403 pass 93.3% &rarr; &ge;97.0%</td></tr>
+      <tr><td><strong>Days 61&ndash;90</strong></td><td>Automate nightly Python ETL &rarr; Oracle job + Power BI scheduled refresh ahead of Sem-5 mid-terms.</td><td>All 3 Depts (CSE, ECE, IT)</td><td>Data Eng. / IT Office</td><td>Zero manual CSV merges</td></tr>
+    </tbody>
+  </table>
+
+  <div class="box" style="margin-bottom:8px">
+    <h4>10.2 Known Limitations &amp; v3.0 Future Scope</h4>
+    <ul>
+      <li><strong>Synthetic Multi-Term Feed:</strong> Dataset is reproducibly generated (seed=244) to mirror real university dirty CSV patterns without exposing student PII.</li>
+      <li><strong>Single-Campus Schema:</strong> Current <span class="code-inline">DIM_STUDENT</span> models 3 departments; scaling to multi-campus requires adding <span class="code-inline">DIM_CAMPUS</span> and surrogate SCD-2 tracking.</li>
+      <li><strong>v3.0 Roadmap:</strong> Integrate a calibrated Logistic Regression / XGBoost dropout classifier, FastAPI REST ingestion, and automated SMTP/WhatsApp mid-sem alerts.</li>
+    </ul>
+  </div>
+
+  <div class="sec-title" id="sec11"><span class="sec-num">11</span><h2>Deployment Guide, GitHub Structure &amp; 3-Min Demo Script</h2></div>
+  <div class="cards2">
+    <div class="code" style="font-size:6.15px;margin:0">HCL_project/
+├── config/grading_policy.json
+├── data/raw/ &amp; processed/ &amp; warehouse.db
+├── logs/etl_run.log
+├── python/
+│   ├── generate_raw_data.py
+│   ├── clean_and_merge.py
+│   ├── verify_sql_parity.py
+│   ├── build_charts_and_dashboard.py
+│   └── build_pdf_report.py
+├── sql/
+│   ├── 01_ddl_star_schema.sql
+│   ├── 02_seed_and_load.sql
+│   ├── 03_pkg_student_grading.sql
+│   ├── 04_analytical_queries_and_views.sql
+│   └── loader/*.ctl
+├── tests/test_pipeline.py  (20/20 PASS)
+├── powerbi/  (22 DAX + Theme + Model Doc)
+├── dashboard/index.html  (Interactive BI)
+└── docs/  (Charts + Logs + This PDF)</div>
+    <table class="tight" style="margin:0">
+      <thead><tr><th>Time</th><th>Screen</th><th>Key Talking Point</th></tr></thead>
+      <tbody>
+        <tr><td><strong>0:00&ndash;0:30</strong></td><td>Cover &amp; Schema</td><td>Problem statement, 120-student multi-term scope, 9-table star schema &amp; stakeholders.</td></tr>
+        <tr><td><strong>0:30&ndash;1:05</strong></td><td>Terminal</td><td>Run <span class="code-inline">clean_and_merge.py</span> + 20/20 unit tests (30 anomalies, SHA-256).</td></tr>
+        <tr><td><strong>1:05&ndash;1:45</strong></td><td>SQL Parity</td><td>Run <span class="code-inline">verify_sql_parity.py</span>; show 120/120 parity, #1/#3/#5 ties &amp; LAG().</td></tr>
+        <tr><td><strong>1:45&ndash;2:35</strong></td><td>Web BI</td><td>Open <span class="code-inline">dashboard/index.html</span>; drag slider 75%&rarr;72%, toggle ML ON, click STU104!</td></tr>
+        <tr><td><strong>2:35&ndash;3:00</strong></td><td>Power BI &amp; ROI</td><td>Close with 25/25 hand-check match &amp; +5.0 pp medical-leave recovery plan.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>11.1 Quick-Start Reproduction Commands &amp; Repository Link</h3>
+  <div class="term-body" style="border-radius:6px;margin-top:3px;font-size:6.35px">git clone https://github.com/A-25B/HCL_project.git &amp;&amp; cd HCL_project &amp;&amp; pip install -r requirements.txt
+python3 python/clean_and_merge.py --data-dir data/raw --out-dir data/processed --config config/grading_policy.json --log-dir logs
+python3 python/verify_sql_parity.py --processed-dir data/processed --db-path data/warehouse.db
+python3 -m unittest discover -s tests -v    # Expected: Ran 20 tests ... OK</div>
+  <div class="pg-ftr"><span>Python ETL &bull; Oracle 19c/21c PL/SQL &bull; SQLite 120/120 Parity &bull; Power BI &amp; Interactive Web BI</span><span>Page 15 of 18</span></div>
+</div>
+
+<!-- ==================== PAGE 16: APPENDIX A PART 1 ==================== -->
+<div class="page">
+  <div class="pg-hdr"><span>STUDENT PERFORMANCE &amp; ATTENDANCE ANALYTICS WAREHOUSE &bull; V2.1</span><span>ANUJ KUMAR YADAV &bull; ROLL NO: 2500320100244</span></div>
+  <div class="sec-title" id="appa"><span class="sec-num">A</span><h2>Appendix A: Complete 120-Student Master Result Register (Term 2026-S4)</h2></div>
+  <p style="font-size:7.4px">Verified identically across both Python ETL (<span class="code-inline">student_summary_results.csv</span>) and SQLite Warehouse (<span class="code-inline">VW_CLASS_RESULTS</span>) with <strong>0 mismatches</strong>. Sorted by merit rank (ties broken by attendance DESC, student ID ASC). Showing rows 1&ndash;44 of 120.</p>
+  <table class="reg">
+    <thead><tr><th>Rank</th><th>ID</th><th>Student Name</th><th>Dept-Sec</th><th>Marks</th><th>Score%</th><th>&Delta; S3</th><th>Att%</th><th>ML</th><th>Grd</th><th>Result Status</th><th>Risk Index</th></tr></thead>
+    <tbody><tr><td class='mono'>#1 (D#1)</td><td><strong>STU101</strong></td><td>Omkar Kulkarni</td><td>CSE-A</td><td>468</td><td>93.6%</td><td class='txt-teal'>+28.8</td><td>96.7%</td><td>0</td><td><strong>A+</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">0.0 LOW</span></td></tr>
+<tr><td class='mono'>#1 (D#1)</td><td><strong>STU141</strong></td><td>Kunal Agarwal</td><td>ECE-A</td><td>468</td><td>93.6%</td><td class='txt-teal'>+29.0</td><td>92.5%</td><td>0</td><td><strong>A+</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">0.0 LOW</span></td></tr>
+<tr><td class='mono'>#3 (D#2)</td><td><strong>STU181</strong></td><td>Himanshu Malhotra</td><td>IT-A</td><td>450</td><td>90.0%</td><td class='txt-teal'>+20.4</td><td>94.2%</td><td>0</td><td><strong>A+</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">0.0 LOW</span></td></tr>
+<tr><td class='mono'>#3 (D#2)</td><td><strong>STU102</strong></td><td>Deepak Yadav</td><td>CSE-A</td><td>450</td><td>90.0%</td><td class='txt-teal'>+18.0</td><td>89.2%</td><td>0</td><td><strong>A+</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">0.0 LOW</span></td></tr>
+<tr><td class='mono'>#5 (D#3)</td><td><strong>STU182</strong></td><td>Sneha Joshi</td><td>IT-A</td><td>436</td><td>87.2%</td><td class='txt-teal'>+42.0</td><td>93.3%</td><td>0</td><td><strong>A</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">0.0 LOW</span></td></tr>
+<tr><td class='mono'>#5 (D#3)</td><td><strong>STU122</strong></td><td>Riya Sharma</td><td>CSE-B</td><td>436</td><td>87.2%</td><td class='txt-teal'>+20.4</td><td>88.3%</td><td>0</td><td><strong>A</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">0.0 LOW</span></td></tr>
+<tr><td class='mono'>#7 (D#4)</td><td><strong>STU130</strong></td><td>Swati Bose</td><td>CSE-B</td><td>413</td><td>82.6%</td><td class='txt-teal'>+1.4</td><td>87.5%</td><td>0</td><td><strong>A</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">0.0 LOW</span></td></tr>
+<tr><td class='mono'>#8 (D#5)</td><td><strong>STU210</strong></td><td>Kartik Sharma</td><td>IT-B</td><td>409</td><td>81.8%</td><td class='txt-teal'>+3.6</td><td>85.8%</td><td>0</td><td><strong>A</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">0.0 LOW</span></td></tr>
+<tr><td class='mono'>#9 (D#6)</td><td><strong>STU197</strong></td><td>Swati Kulkarni</td><td>IT-A</td><td>405</td><td>81.0%</td><td class='txt-teal'>+1.8</td><td>81.7%</td><td>2</td><td><strong>A</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">4.4 LOW</span></td></tr>
+<tr><td class='mono'>#10 (D#7)</td><td><strong>STU204</strong></td><td>Farhan Malhotra</td><td>IT-B</td><td>403</td><td>80.6%</td><td class='txt-teal'>+5.2</td><td>95.8%</td><td>1</td><td><strong>A</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">0.0 LOW</span></td></tr>
+<tr><td class='mono'>#11 (D#8)</td><td><strong>STU116</strong></td><td>Saanvi Kulkarni</td><td>CSE-A</td><td>402</td><td>80.4%</td><td class='txt-teal'>+4.0</td><td>91.7%</td><td>0</td><td><strong>A</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">0.0 LOW</span></td></tr>
+<tr><td class='mono'>#12 (D#9)</td><td><strong>STU218</strong></td><td>Karan Iyer</td><td>IT-B</td><td>401</td><td>80.2%</td><td class='txt-teal'>+4.4</td><td>78.3%</td><td>1</td><td><strong>A</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">8.9 LOW</span></td></tr>
+<tr><td class='mono'>#12 (D#9)</td><td><strong>STU161</strong></td><td>Ira Gupta</td><td>ECE-B</td><td>401</td><td>80.2%</td><td class='txt-teal'>+3.6</td><td>76.7%</td><td>0</td><td><strong>A</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">11.1 LOW</span></td></tr>
+<tr><td class='mono'>#14 (D#10)</td><td><strong>STU110</strong></td><td>Dev Sharma</td><td>CSE-A</td><td>400</td><td>80.0%</td><td class='txt-teal'>+19.0</td><td>90.8%</td><td>0</td><td><strong>A</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">0.0 LOW</span></td></tr>
+<tr><td class='mono'>#14 (D#10)</td><td><strong>STU207</strong></td><td>Chirag Menon</td><td>IT-B</td><td>400</td><td>80.0%</td><td class='txt-teal'>+3.8</td><td>86.7%</td><td>0</td><td><strong>A</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">0.0 LOW</span></td></tr>
+<tr><td class='mono'>#16 (D#11)</td><td><strong>STU123</strong></td><td>Kiara Verma</td><td>CSE-B</td><td>398</td><td>79.6%</td><td class='txt-teal'>+3.8</td><td>99.2%</td><td>0</td><td><strong>B+</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">0.0 LOW</span></td></tr>
+<tr><td class='mono'>#16 (D#11)</td><td><strong>STU146</strong></td><td>Udit Yadav</td><td>ECE-A</td><td>398</td><td>79.6%</td><td class='txt-teal'>+4.2</td><td>85.8%</td><td>1</td><td><strong>B+</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">0.0 LOW</span></td></tr>
+<tr><td class='mono'>#18 (D#12)</td><td><strong>STU183</strong></td><td>Qasim Singh</td><td>IT-A</td><td>397</td><td>79.4%</td><td class='txt-teal'>+5.4</td><td>93.3%</td><td>0</td><td><strong>B+</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">0.0 LOW</span></td></tr>
+<tr><td class='mono'>#18 (D#12)</td><td><strong>STU215</strong></td><td>Neha Nair</td><td>IT-B</td><td>397</td><td>79.4%</td><td class='txt-teal'>+3.0</td><td>81.7%</td><td>0</td><td><strong>B+</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">4.4 LOW</span></td></tr>
+<tr><td class='mono'>#20 (D#13)</td><td><strong>STU138</strong></td><td>Kritika Yadav</td><td>CSE-B</td><td>396</td><td>79.2%</td><td class='txt-teal'>+3.2</td><td>79.2%</td><td>0</td><td><strong>B+</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">7.8 LOW</span></td></tr>
+<tr><td class='mono'>#21 (D#14)</td><td><strong>STU114</strong></td><td>Vaishali Dubey</td><td>CSE-A</td><td>394</td><td>78.8%</td><td class='txt-red'>-0.4</td><td>96.7%</td><td>0</td><td><strong>B+</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">0.2 LOW</span></td></tr>
+<tr><td class='mono'>#22 (D#15)</td><td><strong>STU150</strong></td><td>Rohan Sharma</td><td>ECE-A</td><td>393</td><td>78.6%</td><td class='txt-teal'>+1.6</td><td>99.2%</td><td>1</td><td><strong>B+</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">0.0 LOW</span></td></tr>
+<tr><td class='mono'>#22 (D#15)</td><td><strong>STU194</strong></td><td>Swati Bansal</td><td>IT-A</td><td>393</td><td>78.6%</td><td class='txt-teal'>+3.8</td><td>99.2%</td><td>1</td><td><strong>B+</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">0.0 LOW</span></td></tr>
+<tr><td class='mono'>#22 (D#15)</td><td><strong>STU179</strong></td><td>Manish Desai</td><td>ECE-B</td><td>393</td><td>78.6%</td><td class='txt-red'>-0.2</td><td>89.2%</td><td>2</td><td><strong>B+</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">0.1 LOW</span></td></tr>
+<tr><td class='mono'>#25 (D#16)</td><td><strong>STU148</strong></td><td>Shreya Mehta</td><td>ECE-A</td><td>391</td><td>78.2%</td><td class='txt-teal'>+7.0</td><td>91.7%</td><td>0</td><td><strong>B+</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">0.0 LOW</span></td></tr>
+<tr><td class='mono'>#25 (D#16)</td><td><strong>STU134</strong></td><td>Ayaan Kapoor</td><td>CSE-B</td><td>391</td><td>78.2%</td><td class='txt-teal'>+1.6</td><td>83.3%</td><td>0</td><td><strong>B+</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">2.2 LOW</span></td></tr>
+<tr><td class='mono'>#25 (D#16)</td><td><strong>STU117</strong></td><td>Aarav Kumar</td><td>CSE-A</td><td>391</td><td>78.2%</td><td class='txt-teal'>+4.2</td><td>82.5%</td><td>0</td><td><strong>B+</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">3.3 LOW</span></td></tr>
+<tr><td class='mono'>#28 (D#17)</td><td><strong>STU177</strong></td><td>Priya Kumar</td><td>ECE-B</td><td>390</td><td>78.0%</td><td class='txt-teal'>+2.2</td><td>76.7%</td><td>3</td><td><strong>B+</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">11.1 LOW</span></td></tr>
+<tr><td class='mono'>#29 (D#18)</td><td><strong>STU219</strong></td><td>Aadhya Singh</td><td>IT-B</td><td>388</td><td>77.6%</td><td class='txt-teal'>+0.4</td><td>96.7%</td><td>0</td><td><strong>B+</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">0.0 LOW</span></td></tr>
+<tr><td class='mono'>#30 (D#19)</td><td><strong>STU206</strong></td><td>Harsh Menon</td><td>IT-B</td><td>386</td><td>77.2%</td><td class='txt-teal'>+2.6</td><td>98.3%</td><td>0</td><td><strong>B+</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">0.0 LOW</span></td></tr>
+<tr><td class='mono'>#31 (D#20)</td><td><strong>STU142</strong></td><td>Kabir Dubey</td><td>ECE-A</td><td>384</td><td>76.8%</td><td class='txt-teal'>+5.4</td><td>85.0%</td><td>2</td><td><strong>B+</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">0.0 LOW</span></td></tr>
+<tr><td class='mono'>#32 (D#21)</td><td><strong>STU124</strong></td><td>Priya Bhat</td><td>CSE-B</td><td>383</td><td>76.6%</td><td class='txt-teal'>+2.6</td><td>95.0%</td><td>2</td><td><strong>B+</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">0.0 LOW</span></td></tr>
+<tr><td class='mono'>#33 (D#22)</td><td><strong>STU136</strong></td><td>Harsh Desai</td><td>CSE-B</td><td>380</td><td>76.0%</td><td class='txt-teal'>+1.6</td><td>95.8%</td><td>0</td><td><strong>B+</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">0.0 LOW</span></td></tr>
+<tr><td class='mono'>#33 (D#22)</td><td><strong>STU211</strong></td><td>Nikhil Gupta</td><td>IT-B</td><td>380</td><td>76.0%</td><td class='txt-teal'>+1.4</td><td>91.7%</td><td>0</td><td><strong>B+</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">0.0 LOW</span></td></tr>
+<tr><td class='mono'>#35 (D#23)</td><td><strong>STU208</strong></td><td>Pooja Singh</td><td>IT-B</td><td>379</td><td>75.8%</td><td class='txt-teal'>+4.8</td><td>86.7%</td><td>0</td><td><strong>B+</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">0.0 LOW</span></td></tr>
+<tr><td class='mono'>#36 (D#24)</td><td><strong>STU154</strong></td><td>Gauri Joshi</td><td>ECE-A</td><td>373</td><td>74.6%</td><td class='txt-teal'>+2.4</td><td>99.2%</td><td>0</td><td><strong>B+</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">0.0 LOW</span></td></tr>
+<tr><td class='mono'>#36 (D#24)</td><td><strong>STU187</strong></td><td>Udit Pillai</td><td>IT-A</td><td>373</td><td>74.6%</td><td class='txt-teal'>+1.8</td><td>82.5%</td><td>0</td><td><strong>B+</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">3.3 LOW</span></td></tr>
+<tr><td class='mono'>#38 (D#25)</td><td><strong>STU167</strong></td><td>Rohan Chauhan</td><td>ECE-B</td><td>372</td><td>74.4%</td><td class='txt-teal'>+5.0</td><td>85.0%</td><td>0</td><td><strong>B+</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">0.0 LOW</span></td></tr>
+<tr><td class='mono'>#39 (D#26)</td><td><strong>STU175</strong></td><td>Abhishek Singh</td><td>ECE-B</td><td>371</td><td>74.2%</td><td class='txt-teal'>+0.6</td><td>91.7%</td><td>3</td><td><strong>B+</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">0.0 LOW</span></td></tr>
+<tr><td class='mono'>#40 (D#27)</td><td><strong>STU129</strong></td><td>Abhishek Kulkarni</td><td>CSE-B</td><td>370</td><td>74.0%</td><td class='txt-red'>-0.6</td><td>98.3%</td><td>0</td><td><strong>B+</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">0.3 LOW</span></td></tr>
+<tr><td class='mono'>#40 (D#27)</td><td><strong>STU118</strong></td><td>Esha Kumar</td><td>CSE-A</td><td>370</td><td>74.0%</td><td class='txt-teal'>+2.4</td><td>95.8%</td><td>3</td><td><strong>B+</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">0.0 LOW</span></td></tr>
+<tr><td class='mono'>#40 (D#27)</td><td><strong>STU214</strong></td><td>Sai Pillai</td><td>IT-B</td><td>370</td><td>74.0%</td><td class='txt-teal'>+3.4</td><td>81.7%</td><td>2</td><td><strong>B+</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">4.4 LOW</span></td></tr>
+<tr><td class='mono'>#43 (D#28)</td><td><strong>STU151</strong></td><td>Aadhya Kumar</td><td>ECE-A</td><td>369</td><td>73.8%</td><td class='txt-teal'>+3.4</td><td>85.0%</td><td>0</td><td><strong>B+</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">0.0 LOW</span></td></tr>
+<tr><td class='mono'>#44 (D#29)</td><td><strong>STU165</strong></td><td>Aadhya Kulkarni</td><td>ECE-B</td><td>368</td><td>73.6%</td><td class='txt-teal'>+1.0</td><td>77.5%</td><td>3</td><td><strong>B+</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">10.0 LOW</span></td></tr></tbody>
+  </table>
+  <div class="pg-ftr"><span>Python ETL &bull; Oracle 19c/21c PL/SQL &bull; SQLite 120/120 Parity &bull; Power BI &amp; Interactive Web BI</span><span>Page 16 of 18</span></div>
+</div>
+
+<!-- ==================== PAGE 17: APPENDIX A PART 2 ==================== -->
+<div class="page">
+  <div class="pg-hdr"><span>STUDENT PERFORMANCE &amp; ATTENDANCE ANALYTICS WAREHOUSE &bull; V2.1</span><span>ANUJ KUMAR YADAV &bull; ROLL NO: 2500320100244</span></div>
+  <p style="font-size:7.4px;margin-bottom:3px"><strong>Appendix A (Continued)</strong> &mdash; Term 2026-S4 Master Result Register (rows 45&ndash;88 of 120).</p>
+  <table class="reg">
+    <thead><tr><th>Rank</th><th>ID</th><th>Student Name</th><th>Dept-Sec</th><th>Marks</th><th>Score%</th><th>&Delta; S3</th><th>Att%</th><th>ML</th><th>Grd</th><th>Result Status</th><th>Risk Index</th></tr></thead>
+    <tbody><tr><td class='mono'>#45 (D#30)</td><td><strong>STU180</strong></td><td>Krishna Joshi</td><td>ECE-B</td><td>366</td><td>73.2%</td><td class='txt-teal'>+1.8</td><td>90.8%</td><td>0</td><td><strong>B+</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">0.0 LOW</span></td></tr>
+<tr><td class='mono'>#46 (D#31)</td><td><strong>STU172</strong></td><td>Swati Gupta</td><td>ECE-B</td><td>362</td><td>72.4%</td><td class='txt-teal'>+5.2</td><td>90.0%</td><td>1</td><td><strong>B+</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">0.0 LOW</span></td></tr>
+<tr><td class='mono'>#47 (D#32)</td><td><strong>STU169</strong></td><td>Mohit Chauhan</td><td>ECE-B</td><td>361</td><td>72.2%</td><td class='txt-teal'>+3.8</td><td>92.5%</td><td>0</td><td><strong>B+</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">0.0 LOW</span></td></tr>
+<tr><td class='mono'>#47 (D#32)</td><td><strong>STU213</strong></td><td>Kunal Menon</td><td>IT-B</td><td>361</td><td>72.2%</td><td class='txt-teal'>+0.2</td><td>78.3%</td><td>1</td><td><strong>B+</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">8.9 LOW</span></td></tr>
+<tr><td class='mono'>#49 (D#33)</td><td><strong>STU111</strong></td><td>Arjun Malhotra</td><td>CSE-A</td><td>360</td><td>72.0%</td><td class='txt-teal'>+2.0</td><td>95.0%</td><td>0</td><td><strong>B+</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">0.0 LOW</span></td></tr>
+<tr><td class='mono'>#50 (D#34)</td><td><strong>STU173</strong></td><td>Nandini Kulkarni</td><td>ECE-B</td><td>358</td><td>71.6%</td><td class='txt-teal'>+4.0</td><td>95.8%</td><td>2</td><td><strong>B+</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">0.0 LOW</span></td></tr>
+<tr><td class='mono'>#51 (D#35)</td><td><strong>STU160</strong></td><td>Kartik Singh</td><td>ECE-A</td><td>357</td><td>71.4%</td><td class='txt-teal'>+4.8</td><td>84.2%</td><td>0</td><td><strong>B+</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">1.1 LOW</span></td></tr>
+<tr><td class='mono'>#52 (D#36)</td><td><strong>STU140</strong></td><td>Karan Joshi</td><td>CSE-B</td><td>356</td><td>71.2%</td><td class='txt-teal'>+3.2</td><td>90.8%</td><td>0</td><td><strong>B+</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">0.0 LOW</span></td></tr>
+<tr><td class='mono'>#53 (D#37)</td><td><strong>STU174</strong></td><td>Siddharth Desai</td><td>ECE-B</td><td>355</td><td>71.0%</td><td class='txt-red'>-2.8</td><td>87.5%</td><td>0</td><td><strong>B+</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">1.4 LOW</span></td></tr>
+<tr><td class='mono'>#53 (D#37)</td><td><strong>STU162</strong></td><td>Aditi Bose</td><td>ECE-B</td><td>355</td><td>71.0%</td><td class='txt-teal'>+4.6</td><td>86.7%</td><td>0</td><td><strong>B+</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">0.0 LOW</span></td></tr>
+<tr><td class='mono'>#55 (D#38)</td><td><strong>STU121</strong></td><td>Sahil Iyer</td><td>CSE-B</td><td>354</td><td>70.8%</td><td class='txt-teal'>+2.8</td><td>92.5%</td><td>0</td><td><strong>B+</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">0.0 LOW</span></td></tr>
+<tr><td class='mono'>#56 (D#39)</td><td><strong>STU137</strong></td><td>Riya Iyer</td><td>CSE-B</td><td>353</td><td>70.6%</td><td class='txt-teal'>+1.2</td><td>93.3%</td><td>0</td><td><strong>B+</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">0.0 LOW</span></td></tr>
+<tr><td class='mono'>#57 (D#40)</td><td><strong>STU192</strong></td><td>Tarun Kulkarni</td><td>IT-A</td><td>352</td><td>70.4%</td><td class='txt-teal'>+3.6</td><td>82.5%</td><td>2</td><td><strong>B+</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">3.3 LOW</span></td></tr>
+<tr><td class='mono'>#57 (D#40)</td><td><strong>STU198</strong></td><td>Shreya Pandey</td><td>IT-A</td><td>352</td><td>70.4%</td><td class='txt-teal'>+1.0</td><td>78.3%</td><td>3</td><td><strong>B+</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">8.9 LOW</span></td></tr>
+<tr><td class='mono'>#59 (D#41)</td><td><strong>STU164</strong></td><td>Tarun Pillai</td><td>ECE-B</td><td>351</td><td>70.2%</td><td class='txt-teal'>+6.8</td><td>91.7%</td><td>0</td><td><strong>B+</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">0.0 LOW</span></td></tr>
+<tr><td class='mono'>#60 (D#42)</td><td><strong>STU189</strong></td><td>Dev Joshi</td><td>IT-A</td><td>347</td><td>69.4%</td><td class='txt-teal'>+2.2</td><td>80.0%</td><td>0</td><td><strong>B</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">7.2 LOW</span></td></tr>
+<tr><td class='mono'>#61 (D#43)</td><td><strong>STU105</strong></td><td>Sahil Bhat</td><td>CSE-A</td><td>346</td><td>69.2%</td><td class='txt-teal'>+2.6</td><td>82.5%</td><td>0</td><td><strong>B</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">4.0 LOW</span></td></tr>
+<tr><td class='mono'>#62 (D#44)</td><td><strong>STU139</strong></td><td>Dev Verma</td><td>CSE-B</td><td>345</td><td>69.0%</td><td class='txt-teal'>+3.2</td><td>93.3%</td><td>2</td><td><strong>B</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">0.9 LOW</span></td></tr>
+<tr><td class='mono'>#62 (D#44)</td><td><strong>STU220</strong></td><td>Manish Patel</td><td>IT-B</td><td>345</td><td>69.0%</td><td class='txt-teal'>+4.0</td><td>88.3%</td><td>2</td><td><strong>B</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">0.9 LOW</span></td></tr>
+<tr><td class='mono'>#64 (D#45)</td><td><strong>STU159</strong></td><td>Mohit Sharma</td><td>ECE-A</td><td>337</td><td>67.4%</td><td class='txt-teal'>+1.8</td><td>94.2%</td><td>3</td><td><strong>B</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">2.3 LOW</span></td></tr>
+<tr><td class='mono'>#65 (D#46)</td><td><strong>STU107</strong></td><td>Manish Kapoor</td><td>CSE-A</td><td>336</td><td>67.2%</td><td class='txt-teal'>+1.6</td><td>89.2%</td><td>3</td><td><strong>B</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">2.5 LOW</span></td></tr>
+<tr><td class='mono'>#66 (D#47)</td><td><strong>STU132</strong></td><td>Deepak Pillai</td><td>CSE-B</td><td>335</td><td>67.0%</td><td class='txt-teal'>+1.4</td><td>84.2%</td><td>0</td><td><strong>B</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">3.7 LOW</span></td></tr>
+<tr><td class='mono'>#67 (D#48)</td><td><strong>STU120</strong></td><td>Sai Mishra</td><td>CSE-A</td><td>333</td><td>66.6%</td><td class='txt-red'>-6.0</td><td>100.0%</td><td>0</td><td><strong>B</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">6.0 LOW</span></td></tr>
+<tr><td class='mono'>#68 (D#49)</td><td><strong>STU131</strong></td><td>Rohan Mishra</td><td>CSE-B</td><td>330</td><td>66.0%</td><td class='txt-teal'>+8.4</td><td>78.3%</td><td>0</td><td><strong>B</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">12.4 LOW</span></td></tr>
+<tr><td class='mono'>#69 (D#50)</td><td><strong>STU176</strong></td><td>Samarth Mishra</td><td>ECE-B</td><td>326</td><td>65.2%</td><td class='txt-teal'>+5.2</td><td>97.5%</td><td>2</td><td><strong>B</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">4.2 LOW</span></td></tr>
+<tr><td class='mono'>#70 (D#51)</td><td><strong>STU195</strong></td><td>Yash Mehta</td><td>IT-A</td><td>323</td><td>64.6%</td><td class='txt-teal'>+1.6</td><td>95.8%</td><td>2</td><td><strong>B</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">4.7 LOW</span></td></tr>
+<tr><td class='mono'>#71 (D#52)</td><td><strong>STU216</strong></td><td>Himanshu Yadav</td><td>IT-B</td><td>322</td><td>64.4%</td><td class='txt-teal'>+3.2</td><td>83.3%</td><td>2</td><td><strong>B</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">7.1 LOW</span></td></tr>
+<tr><td class='mono'>#71 (D#52)</td><td><strong>STU201</strong></td><td>Gaurav Agarwal</td><td>IT-B</td><td>322</td><td>64.4%</td><td class='txt-teal'>+7.0</td><td>77.5%</td><td>0</td><td><strong>B</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">14.9 LOW</span></td></tr>
+<tr><td class='mono'>#73 (D#53)</td><td><strong>STU103</strong></td><td>Sneha Mehta</td><td>CSE-A</td><td>321</td><td>64.2%</td><td class='txt-teal'>+4.0</td><td>84.2%</td><td>2</td><td><strong>B</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">6.2 LOW</span></td></tr>
+<tr><td class='mono'>#74 (D#54)</td><td><strong>STU127</strong></td><td>Yash Verma</td><td>CSE-B</td><td>320</td><td>64.0%</td><td class='txt-teal'>+1.8</td><td>86.7%</td><td>3</td><td><strong>B</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">5.2 LOW</span></td></tr>
+<tr><td class='mono'>#75 (D#55)</td><td><strong>STU157</strong></td><td>Kritika Kulkarni</td><td>ECE-A</td><td>317</td><td>63.4%</td><td class='txt-teal'>+3.0</td><td>80.0%</td><td>1</td><td><strong>B</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">12.4 LOW</span></td></tr>
+<tr><td class='mono'>#76 (D#56)</td><td><strong>STU200</strong></td><td>Mohit Desai</td><td>IT-A</td><td>316</td><td>63.2%</td><td class='txt-teal'>+7.0</td><td>76.7%</td><td>2</td><td><strong>B</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">17.1 LOW</span></td></tr>
+<tr><td class='mono'>#77 (D#57)</td><td><strong>STU153</strong></td><td>Aarav Pandey</td><td>ECE-A</td><td>315</td><td>63.0%</td><td class='txt-teal'>+3.6</td><td>87.5%</td><td>2</td><td><strong>B</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">6.1 LOW</span></td></tr>
+<tr><td class='mono'>#78 (D#58)</td><td><strong>STU125</strong></td><td>Tarun Kapoor</td><td>CSE-B</td><td>311</td><td>62.2%</td><td class='txt-red'>-1.8</td><td>94.2%</td><td>3</td><td><strong>B</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">7.7 LOW</span></td></tr>
+<tr><td class='mono'>#79 (D#59)</td><td><strong>STU143</strong></td><td>Sahil Mehta</td><td>ECE-A</td><td>307</td><td>61.4%</td><td class='txt-teal'>+0.2</td><td>92.5%</td><td>0</td><td><strong>B</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">7.5 LOW</span></td></tr>
+<tr><td class='mono'>#80 (D#60)</td><td><strong>STU147</strong></td><td>Muskan Mishra</td><td>ECE-A</td><td>299</td><td>59.8%</td><td class='txt-teal'>+3.4</td><td>84.2%</td><td>1</td><td><strong>C</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">10.0 LOW</span></td></tr>
+<tr><td class='mono'>#81 (D#61)</td><td><strong>STU185</strong></td><td>Gauri Mehta</td><td>IT-A</td><td>297</td><td>59.4%</td><td class='txt-red'>-0.8</td><td>85.0%</td><td>0</td><td><strong>C</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">9.7 LOW</span></td></tr>
+<tr><td class='mono'>#82 (D#62)</td><td><strong>STU202</strong></td><td>Ishaan Pillai</td><td>IT-B</td><td>292</td><td>58.4%</td><td class='txt-teal'>+6.4</td><td>89.2%</td><td>0</td><td><strong>C</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">10.2 LOW</span></td></tr>
+<tr><td class='mono'>#83 (D#63)</td><td><strong>STU186</strong></td><td>Sahil Nair</td><td>IT-A</td><td>291</td><td>58.2%</td><td class='txt-teal'>+2.8</td><td>89.2%</td><td>2</td><td><strong>C</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">10.3 LOW</span></td></tr>
+<tr><td class='mono'>#84 (D#64)</td><td><strong>STU184</strong></td><td>Pooja Bhat</td><td>IT-A</td><td>285</td><td>57.0%</td><td class='txt-teal'>+3.6</td><td>92.5%</td><td>0</td><td><strong>C</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">11.4 LOW</span></td></tr>
+<tr><td class='mono'>#85 (D#65)</td><td><strong>STU156</strong></td><td>Farhan Dubey</td><td>ECE-A</td><td>284</td><td>56.8%</td><td class='txt-teal'>+2.4</td><td>80.0%</td><td>0</td><td><strong>C</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">18.2 LOW</span></td></tr>
+<tr><td class='mono'>#86 (D#66)</td><td><strong>STU193</strong></td><td>Deepak Agarwal</td><td>IT-A</td><td>278</td><td>55.6%</td><td class='txt-teal'>+5.2</td><td>90.0%</td><td>0</td><td><strong>C</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">12.6 LOW</span></td></tr>
+<tr><td class='mono'>#87 (D#67)</td><td><strong>STU112</strong></td><td>Muskan Chauhan</td><td>CSE-A</td><td>271</td><td>54.2%</td><td class='txt-teal'>+2.8</td><td>96.7%</td><td>1</td><td><strong>C</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">13.8 LOW</span></td></tr>
+<tr><td class='mono'>#88 (D#68)</td><td><strong>STU170</strong></td><td>Rahul Kumar</td><td>ECE-B</td><td>268</td><td>53.6%</td><td class='txt-teal'>+1.8</td><td>96.7%</td><td>3</td><td><strong>C</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">14.3 LOW</span></td></tr></tbody>
+  </table>
+  <div class="pg-ftr"><span>Python ETL &bull; Oracle 19c/21c PL/SQL &bull; SQLite 120/120 Parity &bull; Power BI &amp; Interactive Web BI</span><span>Page 17 of 18</span></div>
+</div>
+
+<!-- ==================== PAGE 18: APPENDIX A PART 3 ==================== -->
+<div class="page">
+  <div class="pg-hdr"><span>STUDENT PERFORMANCE &amp; ATTENDANCE ANALYTICS WAREHOUSE &bull; V2.1</span><span>ANUJ KUMAR YADAV &bull; ROLL NO: 2500320100244</span></div>
+  <p style="font-size:7.4px;margin-bottom:3px"><strong>Appendix A (Continued)</strong> &mdash; Term 2026-S4 Master Result Register (rows 89&ndash;120 of 120, including FAIL, FAIL (ABSENT), and DETAINED cohorts).</p>
+  <table class="reg">
+    <thead><tr><th>Rank</th><th>ID</th><th>Student Name</th><th>Dept-Sec</th><th>Marks</th><th>Score%</th><th>&Delta; S3</th><th>Att%</th><th>ML</th><th>Grd</th><th>Result Status</th><th>Risk Index</th></tr></thead>
+    <tbody><tr><td class='mono'>#89 (D#69)</td><td><strong>STU190</strong></td><td>Kiara Bhat</td><td>IT-A</td><td>233</td><td>46.6%</td><td class=''>+0.0</td><td>83.3%</td><td>2</td><td><strong>D</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-pass">22.7 LOW</span></td></tr>
+<tr><td class='mono'>#90 (D#70)</td><td><strong>STU109</strong></td><td>Ira Mehta</td><td>CSE-A</td><td>200</td><td>40.0%</td><td class='txt-red'>-35.6</td><td>84.2%</td><td>0</td><td><strong>D</strong></td><td><span class="pill p-pass">PASS</span></td><td><span class="pill p-det">37.4 MEDIUM</span></td></tr>
+<tr><td class='mono'>—</td><td><strong>STU115</strong></td><td>Sai Patel</td><td>CSE-A</td><td>269</td><td>53.8%</td><td class='txt-red'>-13.8</td><td>95.8%</td><td>0</td><td><strong>F</strong></td><td><span class="pill p-abs">FAIL (ABSENT)</span></td><td><span class="pill p-fail">28.6 HIGH</span></td></tr>
+<tr><td class='mono'>—</td><td><strong>STU149</strong></td><td>Ira Malhotra</td><td>ECE-A</td><td>223</td><td>44.6%</td><td class='txt-red'>-27.8</td><td>93.3%</td><td>0</td><td><strong>F</strong></td><td><span class="pill p-abs">FAIL (ABSENT)</span></td><td><span class="pill p-fail">39.7 HIGH</span></td></tr>
+<tr><td class='mono'>—</td><td><strong>STU171</strong></td><td>Akash Mehta</td><td>ECE-B</td><td>269</td><td>53.8%</td><td class='txt-teal'>+0.2</td><td>91.7%</td><td>0</td><td><strong>F</strong></td><td><span class="pill p-fail">FAIL</span></td><td><span class="pill p-fail">21.7 HIGH</span></td></tr>
+<tr><td class='mono'>—</td><td><strong>STU113</strong></td><td>Neha Kapoor</td><td>CSE-A</td><td>283</td><td>56.6%</td><td class='txt-red'>-15.8</td><td>90.0%</td><td>0</td><td><strong>F</strong></td><td><span class="pill p-fail">FAIL</span></td><td><span class="pill p-fail">27.1 HIGH</span></td></tr>
+<tr><td class='mono'>—</td><td><strong>STU135</strong></td><td>Dev Pillai</td><td>CSE-B</td><td>317</td><td>63.4%</td><td class='txt-red'>-6.4</td><td>89.2%</td><td>0</td><td><strong>F</strong></td><td><span class="pill p-fail">FAIL</span></td><td><span class="pill p-fail">16.5 HIGH</span></td></tr>
+<tr><td class='mono'>—</td><td><strong>STU203</strong></td><td>Krishna Pandey</td><td>IT-B</td><td>253</td><td>50.6%</td><td class='txt-teal'>+1.8</td><td>89.2%</td><td>0</td><td><strong>F</strong></td><td><span class="pill p-abs">FAIL (ABSENT)</span></td><td><span class="pill p-fail">24.5 HIGH</span></td></tr>
+<tr><td class='mono'>—</td><td><strong>STU144</strong></td><td>Ishaan Bhat</td><td>ECE-A</td><td>214</td><td>42.8%</td><td class='txt-red'>-34.6</td><td>88.3%</td><td>0</td><td><strong>F</strong></td><td><span class="pill p-fail">FAIL</span></td><td><span class="pill p-fail">41.3 HIGH</span></td></tr>
+<tr><td class='mono'>—</td><td><strong>STU106</strong></td><td>Kiara Mishra</td><td>CSE-A</td><td>300</td><td>60.0%</td><td class='txt-red'>-19.6</td><td>86.7%</td><td>0</td><td><strong>F</strong></td><td><span class="pill p-abs">FAIL (ABSENT)</span></td><td><span class="pill p-fail">26.1 HIGH</span></td></tr>
+<tr><td class='mono'>—</td><td><strong>STU188</strong></td><td>Priya Kulkarni</td><td>IT-A</td><td>253</td><td>50.6%</td><td class='txt-red'>-22.6</td><td>86.7%</td><td>1</td><td><strong>F</strong></td><td><span class="pill p-fail">FAIL</span></td><td><span class="pill p-fail">34.5 HIGH</span></td></tr>
+<tr><td class='mono'>—</td><td><strong>STU152</strong></td><td>Ayaan Pillai</td><td>ECE-A</td><td>287</td><td>57.4%</td><td class='txt-red'>-18.2</td><td>85.8%</td><td>1</td><td><strong>F</strong></td><td><span class="pill p-fail">FAIL</span></td><td><span class="pill p-fail">27.6 HIGH</span></td></tr>
+<tr><td class='mono'>—</td><td><strong>STU155</strong></td><td>Nandini Saxena</td><td>ECE-A</td><td>273</td><td>54.6%</td><td class='txt-teal'>+0.6</td><td>85.8%</td><td>0</td><td><strong>F</strong></td><td><span class="pill p-fail">FAIL</span></td><td><span class="pill p-fail">21.0 HIGH</span></td></tr>
+<tr><td class='mono'>—</td><td><strong>STU168</strong></td><td>Sneha Sharma</td><td>ECE-B</td><td>285</td><td>57.0%</td><td class='txt-red'>-13.2</td><td>85.0%</td><td>0</td><td><strong>F</strong></td><td><span class="pill p-abs">FAIL (ABSENT)</span></td><td><span class="pill p-fail">25.5 HIGH</span></td></tr>
+<tr><td class='mono'>—</td><td><strong>STU191</strong></td><td>Akash Reddy</td><td>IT-A</td><td>262</td><td>52.4%</td><td class='txt-red'>-6.8</td><td>81.7%</td><td>0</td><td><strong>F</strong></td><td><span class="pill p-abs">FAIL (ABSENT)</span></td><td><span class="pill p-fail">30.7 HIGH</span></td></tr>
+<tr><td class='mono'>—</td><td><strong>STU209</strong></td><td>Pranav Nair</td><td>IT-B</td><td>277</td><td>55.4%</td><td class='txt-red'>-12.2</td><td>80.8%</td><td>2</td><td><strong>F</strong></td><td><span class="pill p-fail">FAIL</span></td><td><span class="pill p-fail">31.9 HIGH</span></td></tr>
+<tr><td class='mono'>—</td><td><strong>STU217</strong></td><td>Yash Kulkarni</td><td>IT-B</td><td>288</td><td>57.6%</td><td class='txt-red'>-5.8</td><td>79.2%</td><td>0</td><td><strong>F</strong></td><td><span class="pill p-fail">FAIL</span></td><td><span class="pill p-fail">29.0 HIGH</span></td></tr>
+<tr><td class='mono'>—</td><td><strong>STU128</strong></td><td>Ananya Bhat</td><td>CSE-B</td><td>314</td><td>62.8%</td><td class='txt-red'>-16.4</td><td>77.5%</td><td>0</td><td><strong>F</strong></td><td><span class="pill p-abs">FAIL (ABSENT)</span></td><td><span class="pill p-fail">32.0 HIGH</span></td></tr>
+<tr><td class='mono'>—</td><td><strong>STU158</strong></td><td>Vikram Chopra</td><td>ECE-A</td><td>371</td><td>74.2%</td><td class='txt-red'>-3.4</td><td>74.2%</td><td>3</td><td><strong>F</strong></td><td><span class="pill p-det">DETAINED (&lt;75%)</span></td><td><span class="pill p-fail">16.1 HIGH</span></td></tr>
+<tr><td class='mono'>—</td><td><strong>STU199</strong></td><td>Gaurav Nair</td><td>IT-A</td><td>265</td><td>53.0%</td><td class='txt-red'>-23.0</td><td>74.2%</td><td>2</td><td><strong>F</strong></td><td><span class="pill p-det">DETAINED (&lt;75%)</span></td><td><span class="pill p-fail">39.3 HIGH</span></td></tr>
+<tr><td class='mono'>—</td><td><strong>STU145</strong></td><td>Priya Mishra</td><td>ECE-A</td><td>350</td><td>70.0%</td><td class='txt-teal'>+12.8</td><td>73.3%</td><td>2</td><td><strong>F</strong></td><td><span class="pill p-det">DETAINED (&lt;75%)</span></td><td><span class="pill p-fail">15.6 HIGH</span></td></tr>
+<tr><td class='mono'>—</td><td><strong>STU163</strong></td><td>Aditi Kulkarni</td><td>ECE-B</td><td>394</td><td>78.8%</td><td class='txt-red'>-1.2</td><td>73.3%</td><td>4</td><td><strong>F</strong></td><td><span class="pill p-det">DETAINED (&lt;75%)</span></td><td><span class="pill p-fail">16.2 HIGH</span></td></tr>
+<tr><td class='mono'>—</td><td><strong>STU212</strong></td><td>Abhishek Saxena</td><td>IT-B</td><td>385</td><td>77.0%</td><td class='txt-teal'>+12.4</td><td>72.5%</td><td>4</td><td><strong>F</strong></td><td><span class="pill p-det">DETAINED (&lt;75%)</span></td><td><span class="pill p-fail">16.7 HIGH</span></td></tr>
+<tr><td class='mono'>—</td><td><strong>STU133</strong></td><td>Jahnvi Bose</td><td>CSE-B</td><td>299</td><td>59.8%</td><td class='txt-red'>-7.8</td><td>71.7%</td><td>4</td><td><strong>F</strong></td><td><span class="pill p-det">DETAINED (&lt;75%)</span></td><td><span class="pill p-fail">30.6 HIGH</span></td></tr>
+<tr><td class='mono'>—</td><td><strong>STU166</strong></td><td>Vikram Bose</td><td>ECE-B</td><td>245</td><td>49.0%</td><td class='txt-red'>-19.8</td><td>70.8%</td><td>0</td><td><strong>F</strong></td><td><span class="pill p-det">DETAINED (&lt;75%)</span></td><td><span class="pill p-fail">47.2 HIGH</span></td></tr>
+<tr><td class='mono'>—</td><td><strong>STU126</strong></td><td>Saanvi Pandey</td><td>CSE-B</td><td>155</td><td>31.0%</td><td class='txt-red'>-35.0</td><td>70.0%</td><td>0</td><td><strong>F</strong></td><td><span class="pill p-fail">FAIL</span></td><td><span class="pill p-fail">79.1 HIGH</span></td></tr>
+<tr><td class='mono'>—</td><td><strong>STU104</strong></td><td>Kartik Patel</td><td>CSE-A</td><td>426</td><td>85.2%</td><td class='txt-teal'>+18.0</td><td>69.2%</td><td>0</td><td><strong>F</strong></td><td><span class="pill p-det">DETAINED (&lt;75%)</span></td><td><span class="pill p-fail">21.1 HIGH</span></td></tr>
+<tr><td class='mono'>—</td><td><strong>STU205</strong></td><td>Riya Rao</td><td>IT-B</td><td>304</td><td>60.8%</td><td class='txt-teal'>+3.4</td><td>67.5%</td><td>2</td><td><strong>F</strong></td><td><span class="pill p-det">DETAINED (&lt;75%)</span></td><td><span class="pill p-fail">31.4 HIGH</span></td></tr>
+<tr><td class='mono'>—</td><td><strong>STU108</strong></td><td>Ira Agarwal</td><td>CSE-A</td><td>410</td><td>82.0%</td><td class='txt-teal'>+12.0</td><td>65.0%</td><td>2</td><td><strong>F</strong></td><td><span class="pill p-det">DETAINED (&lt;75%)</span></td><td><span class="pill p-fail">26.7 HIGH</span></td></tr>
+<tr><td class='mono'>—</td><td><strong>STU196</strong></td><td>Ishaan Bansal</td><td>IT-A</td><td>385</td><td>77.0%</td><td class='txt-teal'>+10.4</td><td>63.3%</td><td>4</td><td><strong>F</strong></td><td><span class="pill p-det">DETAINED (&lt;75%)</span></td><td><span class="pill p-fail">28.9 HIGH</span></td></tr>
+<tr><td class='mono'>—</td><td><strong>STU119</strong></td><td>Ayaan Patel</td><td>CSE-A</td><td>359</td><td>71.8%</td><td class='txt-teal'>+5.0</td><td>60.8%</td><td>0</td><td><strong>F</strong></td><td><span class="pill p-det">DETAINED (&lt;75%)</span></td><td><span class="pill p-fail">32.2 HIGH</span></td></tr>
+<tr><td class='mono'>—</td><td><strong>STU178</strong></td><td>Siddharth Chopra</td><td>ECE-B</td><td>402</td><td>80.4%</td><td class='txt-teal'>+6.4</td><td>58.3%</td><td>0</td><td><strong>F</strong></td><td><span class="pill p-det">DETAINED (&lt;75%)</span></td><td><span class="pill p-fail">35.6 HIGH</span></td></tr></tbody>
+  </table>
+  <div class="box teal" style="margin-top:12px">
+    <h4>Sign-Off &amp; Reproducibility Statement</h4>
+    Submitted by <strong>Anuj Kumar Yadav</strong> (Roll No: <strong>2500320100244</strong>) for HCLTech Career Shaper LMS Capstone Evaluation. Every table, statistic, SQL log, chart, and student row in this 18-page document was programmatically compiled from verified repository outputs at <a href="https://github.com/A-25B/HCL_project" style="color:#065F46;font-weight:700">https://github.com/A-25B/HCL_project</a>. Dataset SHA-256 prefix: <span class="code-inline">ec9f99f1c416b1b1</span>.
+  </div>
+  <div class="pg-ftr"><span>Python ETL &bull; Oracle 19c/21c PL/SQL &bull; SQLite 120/120 Parity &bull; Power BI &amp; Interactive Web BI</span><span>Page 18 of 18</span></div>
+</div>
+
+</body>
+</html>

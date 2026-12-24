@@ -1,0 +1,5 @@
+2026-12-24 11:12:32 | INFO    | Starting ETL run RUN-20261224-054232 | policy v2.1.0 | owner=Anuj Kumar Yadav (2500320100244)
+2026-12-24 11:12:32 | INFO    | Loaded raw_marks=1207 rows, raw_attendance=243 rows
+2026-12-24 11:12:32 | INFO    | Reconciliation PASS | marks: 1207 -> 1200 | att: 243 -> 240 | anomalies=30 | quarantined=3
+2026-12-24 11:12:32 | INFO    | Current term (2026-S4): N=120 | PASS=90 (75.0%) | DETAINED=13 (ML recoverable=6) | FAIL=10 | ABSENT=7
+2026-12-24 11:12:32 | INFO    | SHA-256 summary_results=ec9f99f1c416b1b1
